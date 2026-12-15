@@ -15,6 +15,8 @@ node tools/build.mjs     # reads ../ccar-p-portal and writes dist/
 node tools/serve.mjs     # http://localhost:4173
 ```
 
+If only `src/` changed, `node tools/build.mjs --shell` refreshes the app in a second and keeps the generated content.
+
 Open the URL in Chrome or Edge and choose "Install app". Once the first download ends, the app works with the server
 stopped.
 
@@ -28,6 +30,12 @@ so any subfolder works. The largest file is under 25 MB.
 
 The mirror contains third-party material (Anthropic docs, articles and exam PDFs). Keep the site behind a login unless
 you have confirmed that you may redistribute it.
+
+## Publish it
+
+Every push to `main` that touches `dist/` publishes it to GitHub Pages (`.github/workflows/pages.yml`). The workflow does
+not build anything: run the build and commit `dist/` first. The repository needs Settings > Pages > Source set to
+**GitHub Actions**.
 
 ## What works offline
 
@@ -50,10 +58,12 @@ on or, where the browser reports it, on mobile data.
 | `src/js/exam.js` | Ticket machine, exam runner, results and history |
 | `src/js/docs.js` | Reader for the official docs. Renders very large pages in pieces |
 | `src/js/offline.js` | Download manager |
+| `src/js/backup.js` | Validates a progress backup before restoring it |
 | `src/sw.js` | Service worker. The build fills in its version and file list |
 | `tools/build.mjs` | Packs the portal into `dist/` |
 | `tools/media.py` | Converts images to WebP |
-| `tools/icons.py` | Renders the PNG icons from the SVG (needs Playwright) |
+| `tools/icons.py` | Builds the icons from `branding/logo.png` (needs Pillow) |
+| `branding/` | Original logo. Not published |
 | `dist/` | Generated site, ready to host |
 
 After changing the portal or `src/`, run the build again. Installed apps show an "Actualizar" button when they find the

@@ -1,4 +1,7 @@
 /* Progress and settings, kept in localStorage only on this device. */
+import { cleanExam, cleanState } from "./backup.js";
+import { D } from "./data.js";
+
 const KEY = "ccarp.metro";
 const KEY_EXAM = `${KEY}.exam`;
 const DAY = 864e5;
@@ -78,10 +81,13 @@ export function exportText() {
 }
 export function importText(text) {
   const data = JSON.parse(text);
-  if (data?.app !== "ccar-p-metro" || typeof data.state !== "object") throw new Error("not a backup");
-  store.s = withDefaults(data.state);
+  if (data?.app !== "ccar-p-metro") throw new Error("not a backup");
+  // Both are validated before anything is replaced: a bad file leaves the current progress untouched.
+  const state = cleanState(data.state);
+  const exam = cleanExam(data.exam, D.byId);
+  store.s = withDefaults(state);
   save();
-  saveExam(data.exam ?? null);
+  saveExam(exam);
 }
 export function eraseProgress() {
   store.s = { ...blank(), set: store.s.set };

@@ -1,5 +1,6 @@
 /* Builds the installable PWA into dist/ from the study portal (../ccar-p-portal).
    Usage: node tools/build.mjs [--portal <path>] [--no-media]
+          node tools/build.mjs --shell   only src/ changed: keeps the generated content in dist/
 
    dist/            app shell, precached by the service worker on install
    dist/core/       lessons, question bank and guides (JSON), precached too
@@ -197,7 +198,22 @@ function buildServiceWorker() {
   return { version, files: files.length, bytes };
 }
 
+const mb = (n) => `${(n / 1048576).toFixed(1)} MB`;
+const reportCore = (sw) => console.log(`Core ${sw.version}: ${sw.files} files, ${mb(sw.bytes)}`);
+
+/** Refreshes the files that come from src/ and the service worker. Lessons, docs and media stay as they are. */
+function rebuildShell() {
+  if (!fs.existsSync(path.join(DIST, "core", "packs.json"))) throw new Error("dist/ is incomplete: run a full build first");
+  for (const dir of ["css", "fonts", "icons", "js"]) fs.rmSync(path.join(DIST, dir), { recursive: true, force: true });
+  copyShell();
+  reportCore(buildServiceWorker());
+}
+
 // ------------------------------------------------------------------ main
+if (args.includes("--shell")) {
+  rebuildShell();
+  process.exit(0);
+}
 fs.rmSync(DIST, { recursive: true, force: true });
 const study = buildStudy();
 const media = buildMedia();
@@ -215,8 +231,7 @@ write("core/packs.json", JSON.stringify(groups.map((g) => ({ ...g, files: g.file
 copyShell();
 const sw = buildServiceWorker();
 
-const mb = (n) => `${(n / 1048576).toFixed(1)} MB`;
 console.log(`Study: ${study.lessons} lessons, ${study.questions} questions, ${study.modules} course files`);
 console.log(`Docs: ${docs.pages} pages in ${docs.shards.length} shards`);
 for (const g of groups) console.log(`  ${g.id.padEnd(6)} ${g.files.length} files, ${mb(g.files.reduce((a, f) => a + f.size, 0))}`);
-console.log(`Core ${sw.version}: ${sw.files} files, ${mb(sw.bytes)}`);
+reportCore(sw);
