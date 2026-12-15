@@ -78,6 +78,8 @@ mark{background:var(--hl);color:inherit;border-radius:2px}
 #signal[data-s=off] i{background:var(--acc-ink)}
 .tool{border:0;background:none;padding:0;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%}
 .tool:hover,.tool[aria-current]{background:rgb(255 255 255/.18)}
+#switch{text-decoration:none;font-size:.875rem;font-weight:600}
+@media(min-width:40.01rem){#switch{display:flex;align-items:center;gap:.5rem;width:auto;padding:0 .8rem;border-radius:99px;border:1px solid rgb(255 255 255/.4);margin-right:.35rem}}
 .reader{position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--bc,var(--acc));transform-origin:0 0;transform:scaleX(var(--read,0));display:none}
 .reading .reader{display:block}
 #tabs{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--rule);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -282,7 +284,7 @@ dt{font-weight:700;margin-top:.7rem}dd{margin:0;color:var(--mut)}
 .fold{border-left:4px solid var(--rule);padding-left:.8rem;margin:.6rem 0}.fold>summary p{display:inline}.fold[open]>summary{margin-bottom:.6rem}
 
 /* ---- exams ---- */
-.resume{display:flex;gap:1rem;align-items:center;background:var(--acc);color:var(--acc-ink);border-radius:.9rem;padding:1rem 1.2rem;text-decoration:none;margin-bottom:1rem}
+.resume{display:flex;gap:1rem;align-items:center;background:var(--navy) var(--bandeau);color:#fff;border-radius:.9rem;padding:1rem 1.2rem;text-decoration:none;margin-bottom:1rem}
 .resume b{display:block;font:700 1.2rem var(--sign)}
 .presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem}
 .preset{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:.9rem;padding:1rem 1.1rem}
@@ -396,7 +398,9 @@ figcaption{font-size:.92rem;color:var(--mut)}
   .dep{grid-template-columns:auto 1fr auto}.dep .inf{display:block;grid-column:3;min-width:8rem}
   .flaps i{height:1.75rem}
 }
+@media(max-width:40rem){#switch span{display:none}}
 @media(max-width:30rem){
+  .topbar{gap:0}.brand span{display:none}
   #signal span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #signal[data-s=off] span{position:static;width:auto;height:auto;clip-path:none}
   .brand:has(+#signal[data-s=off]) b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -406,7 +410,7 @@ figcaption{font-size:.92rem;color:var(--mut)}
   .bars.wide li{grid-template-columns:1fr auto}.bars.wide .bar{grid-column:1/-1;grid-row:2}
   .hist .btn{padding:.4rem .7rem}
 }
-@media(max-width:24rem){.topbar{gap:0}.brand b{font-size:1.05rem}.brand{gap:.4rem}}
+@media(max-width:24rem){.brand b{font-size:1.05rem}.brand{gap:.4rem}.tool{width:2.5rem}}
 @media(max-width:21rem){.brand b{display:none}}
 @media(min-width:62rem){
   :root{--tabs:0rem}
