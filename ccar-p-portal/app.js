@@ -14,6 +14,29 @@ let X = null;
 try { X = JSON.parse(localStorage.getItem(KEY + '.x') || 'null'); } catch (e) { X = null; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const saveX = () => { try { X ? localStorage.setItem(KEY + '.x', JSON.stringify(X)) : localStorage.removeItem(KEY + '.x'); } catch (e) {} };
+/* Rebuild a progress object from an imported file. Nothing is copied as-is: every field is
+   re-created with the expected type, so a malformed or hostile file cannot break the views
+   or inject markup (numbers stay numbers, strings are still escaped by esc() when rendered). */
+function cleanState(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('bad state');
+  const num = (v, lo, hi) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : 0; };
+  const str = (v, max) => String(v ?? '').slice(0, max);
+  const entries = o => (o && typeof o === 'object' && !Array.isArray(o) ? Object.entries(o) : []).filter(([k]) => k !== '__proto__');
+  const out = blank();
+  for (const [id, r] of entries(raw.q)) if (Object.hasOwn(byId, id) && r && typeof r === 'object') out.q[id] = {n: num(r.n, 0, 1e4), k: num(r.k, 0, 1e4), last: r.last ? 1 : 0};
+  for (const [k, v] of entries(raw.plan)) if (/^\d{1,2}-\d{1,2}$/.test(k) && v) out.plan[k] = true;
+  for (const [k, v] of entries(raw.conf)) if (k.length <= 200) out.conf[str(k, 200)] = num(v, 0, 5);
+  for (const [k, v] of entries(raw.cards)) if (/^\d{1,5}$/.test(k)) out.cards[k] = !!v;
+  for (const [k, v] of entries(raw.read)) if (k.length <= 200 && v) out.read[str(k, 200)] = true;
+  out.date = typeof raw.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : '';
+  // No cap on history: the file is already limited to 2 MB, and truncating would drop legitimate records.
+  out.hist = (Array.isArray(raw.hist) ? raw.hist : []).filter(h => h && typeof h === 'object').map(h => ({
+    ts: num(h.ts, 0, 8.64e15), mode: str(h.mode, 20), title: str(h.title, 200),
+    n: num(h.n, 0, 1000), ok: num(h.ok, 0, 1000), pct: num(h.pct, 0, 100),
+    dom: Object.fromEntries(entries(h.dom).filter(([d, v]) => /^[1-7]$/.test(d) && Array.isArray(v)).map(([d, v]) => [d, [num(v[0], 0, 1000), Math.max(1, num(v[1], 0, 1000))]]))
+  }));
+  return out;
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const dname = n => DOM[n - 1];
@@ -251,7 +274,8 @@ function exams() {
     const worst = Object.entries(h.dom || {}).map(([d, v]) => [d, v[0] / v[1]]).sort((a, b) => a[1] - b[1])[0];
     return `<tr><td data-l="Date">${esc(new Date(h.ts).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))}</td><td data-l="Mode">${esc(h.title)}</td><td data-l="Correct" class="val">${h.ok}/${h.n}</td><td data-l="%" class="val ${h.pct >= 90 ? 'ok' : h.pct < 75 ? 'ko' : ''}">${h.pct}%</td><td data-l="Weakest">${worst ? 'D' + esc(worst[0]) + ' (' + Math.round(worst[1] * 100) + '%)' : '—'}</td></tr>`;
   }).join('')}</tbody></table></div>` : '<p class="muted">No finished exams yet. Start with the diagnostic.</p>'}
-  <div class="row" style="margin-top:20px"><button data-act="reset">Erase all progress</button></div>`;
+  <div class="row" style="margin-top:20px"><button data-act="pexport">Export progress</button><button data-act="pimport">Import progress</button><input type="file" id="pfile" accept="application/json,.json" hidden><button data-act="reset">Erase all progress</button></div>
+  <p class="note" id="pmsg" role="status" style="margin-top:8px">Progress lives only on this device. Export it here and import it on your phone (or the other way round) to move it.</p>`;
 }
 
 function start(mode, ids, opt) {
@@ -420,6 +444,20 @@ view.addEventListener('change', e => {
   if (t.dataset.plan) { S.plan[t.dataset.plan] = t.checked; save(); render(); }
   if (t.id === 'fonly') { F.only = t.checked; F.i = 0; F.show = false; render(); }
   if (t.id === 'lread') { S.read[t.dataset.k] = t.checked; save(); const y = window.scrollY; render(); window.scrollTo(0, y); }
+  if (t.id === 'pfile' && t.files[0]) {
+    const msg = text => { const m = document.getElementById('pmsg'); if (m) m.textContent = text; };
+    const file = t.files[0];
+    t.value = '';
+    if (file.size > 2e6) return msg('That file is too large to be a progress export. Nothing was changed.');
+    file.text().then(txt => {
+      const d = JSON.parse(txt);
+      if (!d || d.app !== 'ccarp' || d.v !== 1) throw new Error('not a CCAR-P progress file');
+      const clean = cleanState(d.state);                      // rebuild from validated pieces only
+      localStorage.setItem(KEY, JSON.stringify(clean));       // throws if storage is full: nothing changes
+      S = clean; render();
+      msg('Progress imported.');
+    }).catch(() => msg('Could not import that file: it is not a valid CCAR-P progress export, or the browser storage is full. Nothing was changed.'));
+  }
 });
 view.addEventListener('click', e => {
   const b = e.target.closest('button,[data-act]'); if (!b || b.disabled) return;
@@ -446,6 +484,13 @@ view.addEventListener('click', e => {
   if (a === 'jump') document.getElementById('dom-' + b.dataset.d)?.scrollIntoView({behavior:'smooth'});
   if (a === 'conf') { const k = b.dataset.k, v = +b.dataset.v; S.conf[k] = S.conf[k] === v ? 0 : v; save(); const y = window.scrollY; render(); window.scrollTo(0, y); }
   if (a === 'skill') start('skill', shuffle(QB.filter(q => q.s === b.dataset.k)).map(q => q.id), {imm:true, title:'Skill: ' + b.dataset.k});
+  if (a === 'pexport') {
+    const blob = new Blob([JSON.stringify({app: 'ccarp', v: 1, exported: new Date().toISOString(), state: S}, null, 1)], {type: 'application/json'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob); link.download = 'ccarp-progress-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+  if (a === 'pimport') document.getElementById('pfile').click();
   if (a === 'reset') { if (b.dataset.arm) { S = blank(); X = null; save(); saveX(); render(); } else { b.dataset.arm = '1'; b.textContent = 'Click again to erase everything'; b.classList.add('pri'); } }
   if (a === 'flip') { F.show = !F.show; render(); }
   if (a === 'fnext' || a === 'fprev') { const n = F.order.filter(i => !F.only || !S.cards[i]).length || 1; F.i = (F.i + (a === 'fnext' ? 1 : n - 1)) % n; F.show = false; render(); }

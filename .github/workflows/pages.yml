@@ -1,9 +1,15 @@
-name: Deploy Metro CCAR-P to GitHub Pages
+name: Deploy the study apps to GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ["ccar-p-pwa/dist/**", ".github/workflows/pages.yml"]
+    paths:
+      - "site/**"
+      - "ccar-p-pwa/dist/**"
+      - "ccar-p-portal/*"
+      - "ccar-p-portal/data/**"
+      - "ccar-p-portal/icons/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -24,11 +30,32 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          sparse-checkout: ccar-p-pwa/dist
+          sparse-checkout: |
+            site
+            ccar-p-pwa/dist
+            ccar-p-portal/data
+            ccar-p-portal/icons
+
+      # /         cover page (site/)
+      # /metro/   Metro CCAR-P, built locally and committed in ccar-p-pwa/dist
+      # /portal/  the study portal, only the files it loads
+      # Each app has its own folder: a service worker controls everything below its own path.
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+          cp -r site _site
+          cp -r ccar-p-pwa/dist _site/metro
+          mkdir _site/portal
+          cd ccar-p-portal
+          cp index.html app.js sw.js manifest.webmanifest ../_site/portal/
+          cp -r data icons ../_site/portal/
+          # A new cache name per commit makes installed copies pick up the new files.
+          sed -i "s/'ccarp-v1'/'ccarp-${GITHUB_SHA::7}'/" ../_site/portal/sw.js
+          grep -q "'ccarp-${GITHUB_SHA::7}'" ../_site/portal/sw.js
+
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      # dist/ is built locally and committed: only that folder is published.
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          path: ccar-p-pwa/dist
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
