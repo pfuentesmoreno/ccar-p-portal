@@ -58,7 +58,8 @@ window.QB.push(
     "Models do not learn from inference calls; the promise has no basis.",
     "Meets the letter and destroys usefulness: precision collapses.",
     "A larger model does not guarantee 100% and the promise remains unsupportable."],
- trap:"bigger-model-fix"},
+ trap:"bigger-model-fix",
+ es:{"q":"El chief risk officer de un banco quiere que el contrato diga: «El sistema de detección de fraude basado en Claude va a identificar el 100% de las transacciones fraudulentas.» La evaluación muestra 91% de recall con 80% de precision en el umbral actual. ¿Cuál es la mejor respuesta?","o":["Mostrar la curva de precision/recall medida, acordar un umbral de operación y mandar los casos dudosos a revisión humana.","Aceptar el 100%, porque el modelo va a mejorar con el uso a medida que procese más transacciones.","Bajar el umbral de detección hasta marcar toda transacción como sospechosa, para cumplir formalmente el 100% del contrato.","Prometer 100% de recall y pasar al modelo más grande disponible para cerrar los nueve puntos que faltan."],"e":"La respuesta correcta alinea expectativas con evidencia: mostrar el trade-off medido, elegir un punto de operación (operating threshold) con el negocio y diseñar contención (revisión humana, monitoreo) para el error residual.","w":["Correcto: un compromiso basado en datos, con contención del error residual.","Los modelos no aprenden de las llamadas de inferencia; la promesa no tiene base.","Cumple la letra y destruye la utilidad: la precision se derrumba.","Un modelo más grande no garantiza el 100% y la promesa sigue siendo insostenible."]}},
 
 {id:"D6-05", d:6, s:"Architecture Decision Records", t:"single", lv:3,
  q:"Review this draft ADR. During discovery the security team stated in writing that customer data may only be processed inside the company's Azure tenant. Which revision is correct?",
