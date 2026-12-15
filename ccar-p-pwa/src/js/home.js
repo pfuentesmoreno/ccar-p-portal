@@ -2,6 +2,7 @@
 import { board, spin, startClock } from "./board.js";
 import { D } from "./data.js";
 import { mapLegend, networkMap } from "./map.js";
+import { anchored } from "./material.js";
 import {
   accuracy, allSkills, daysToExam, dueCards, dueQuestions, nextLesson, nextPlanDay, readCount, weakestDomain,
 } from "./progress.js";
@@ -56,13 +57,14 @@ function figures() {
 
 export function home() {
   const next = nextLesson();
+  const [anch, matTotal] = anchored();
   return {
     title: "Andén", tab: "home",
     html: `<div class="home"><div class="homeb">
       ${board("Salidas", [planRow(), lessonRow(next), reviewRow(), examRow(), dateRow()])}
       <div class="paving" aria-hidden="true"></div></div><section class="homer" aria-label="Plano de la red"><h1>Plano de la red</h1><p class="lede">Todo el examen en siete líneas. Toca una estación para abrir su lección.</p>
       ${networkMap(next)}${mapLegend}</section>
-      <div class="homes">${figures()}${pass()}</div></div>`,
+      <div class="homes">${figures()}${pass()}<p class="muted matline"><a href="#/material">Material propio: <b>${anch}/${matTotal}</b> estaciones con práctica anclada</a></p></div></div>`,
     mount(root) {
       const stops = [spin(root), startClock($("#now", root))];
       return () => stops.forEach((stop) => stop());
