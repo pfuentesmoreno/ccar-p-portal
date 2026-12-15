@@ -1,8 +1,8 @@
 /* Service worker. Two caches:
    - core-<version>: app shell, lessons, question bank and guides. Replaced as a unit on update.
    - luggage: docs, images, videos and PDFs. File names are stable or hashed, so they survive updates. */
-const VERSION = "9af424be13";
-const CORE = ["./","core/bank.json","core/docs.bin","core/guides.json","core/packs.json","core/study.json","css/app.css","fonts/hammersmith.woff2","fonts/overpass-italic.woff2","fonts/overpass-mono.woff2","fonts/overpass.woff2","icons/apple-touch.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/star.png","js/app.js","js/backup.js","js/board.js","js/data.js","js/docs.js","js/exam.js","js/generator.js","js/glossary.js","js/home.js","js/learn.js","js/library.js","js/map.js","js/md.js","js/offline.js","js/progress.js","js/review.js","js/search-worker.js","js/search.js","js/settings.js","js/speech.js","js/store.js","js/theme.js","js/translate-worker.js","js/translate.js","js/ui.js","vendor/bergamot.js","vendor/marked.min.js","vendor/purify.min.js"];
+const VERSION = "65b6c19216";
+const CORE = ["./","core/bank.json","core/docs.bin","core/guides.json","core/index.c3f9c13238.bin","core/packs.json","core/search.json","core/study.json","css/app.css","fonts/hammersmith.woff2","fonts/overpass-italic.woff2","fonts/overpass-mono.woff2","fonts/overpass.woff2","icons/apple-touch.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/star.png","js/app.js","js/backup.js","js/board.js","js/data.js","js/docs.js","js/exam.js","js/generator.js","js/glossary.js","js/home.js","js/learn.js","js/library.js","js/map.js","js/md.js","js/offline.js","js/progress.js","js/review.js","js/search-worker.js","js/search.js","js/settings.js","js/speech.js","js/store.js","js/theme.js","js/translate-worker.js","js/translate.js","js/ui.js","vendor/bergamot.js","vendor/marked.min.js","vendor/purify.min.js"];
 const CORE_CACHE = `core-${VERSION}`;
 const LUGGAGE = "luggage";
 const LUGGAGE_PATH = /\/(packs|media|pdf)\//;
