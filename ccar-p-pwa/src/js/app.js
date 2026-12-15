@@ -12,6 +12,7 @@ import { cards, drill, review } from "./review.js";
 import { search } from "./search.js";
 import { applyLook, install, settings } from "./settings.js";
 import { stopSpeech, toggleSpeech } from "./speech.js";
+import { store } from "./store.js";
 import { $, $$, each, icon, pct, toast } from "./ui.js";
 
 const EXAM = { curso: run, resultado: results, historial: examHistory };
@@ -86,6 +87,7 @@ async function render(keep = false) {
   }
   const stop = view.mount?.(main);
   leave = typeof stop === "function" ? stop : null;
+  if (store.s.set.lang === "es") translatePainted();
   if (!keep) return;
   scrollTo(0, y);
   if (focused) $$(CONTROLS, main).find((el) => keyOf(el) === focused)?.focus({ preventScroll: true });
@@ -98,19 +100,34 @@ function showError(e) {
 // ------------------------------------------------------------------ translation
 /* Loaded on first use: it needs a newer browser than the rest of the app. */
 const translator = () => import("./translate.js");
-let marked = "";
-function selectedText() {
-  const selection = getSelection();
-  return selection.rangeCount && main.contains(selection.anchorNode) ? selection.toString() : "";
+
+/** The top-bar button is a language switch: its label says what the next press does. */
+function paintLangButton() {
+  const es = store.s.set.lang === "es";
+  const b = $("#trbtn");
+  b.setAttribute("aria-pressed", String(es));
+  const label = es ? "Ver en inglés" : "Ver en castellano";
+  b.setAttribute("aria-label", label);
+  b.setAttribute("title", `${label} (T)`);
 }
-// Read before the click, because pressing a button can clear the selection.
-$("#trbtn").addEventListener("pointerdown", () => { marked = selectedText(); });
+document.addEventListener("langchange", paintLangButton);
+paintLangButton();
+
+/** With Spanish on, every view comes out translated as it is painted. */
+async function translatePainted() {
+  try { await (await translator()).applyPageLang(); } catch (e) { console.warn("Translator:", e.message); }
+}
+
 async function translateView() {
-  const text = marked;
-  marked = "";
+  const toEs = store.s.set.lang !== "es";
   try {
-    const { openTranslation } = await translator();
-    await openTranslation(text);
+    const mod = await translator();
+    if (await mod.setPageLang(toEs ? "es" : "en")) return;
+    // The engine could not start: undo the switch and say why.
+    await mod.setPageLang("en");
+    toast(navigator.onLine
+      ? "Este navegador no puede usar el traductor."
+      : "El traductor aún no está descargado. Conéctate una vez y se guardará para usarlo sin conexión.");
   } catch (e) {
     console.warn("Translator:", e.message);
     toast("Este navegador no puede usar el traductor.");
@@ -159,7 +176,6 @@ document.addEventListener("input", (e) => { if (e.target.dataset.input) perform(
 document.addEventListener("keydown", (e) => {
   if ($("dialog[open]") || e.ctrlKey || e.metaKey || e.altKey || e.target.matches("input,textarea,select")) return;
   if (e.key.toLowerCase() === "t") {
-    marked = selectedText();
     translateView();
     return;
   }

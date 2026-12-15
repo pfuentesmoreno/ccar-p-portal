@@ -3,6 +3,7 @@
 import { packs } from "./data.js";
 import { protect, spanish } from "./glossary.js";
 import { inspect } from "./offline.js";
+import { save, store } from "./store.js";
 import { $, $$, esc, pct } from "./ui.js";
 
 const DROP = "nav,form,input,script,audio,video,iframe,.strip,.runh,.rail,.ctrl,.jump,.row,.seg,.toc,#toc,#refs,.pn,.btn:not(.sent),.sr";
@@ -239,10 +240,10 @@ let original = false;
 
 const dialog = () => $("#tr");
 const note = (html) => { $(".trn", dialog()).innerHTML = html; };
-const paintUnit = (u) => {
+const paintUnit = (u, en = original) => {
   if (u.es === undefined) return;
-  u.box.innerHTML = original ? u.en : u.es;
-  u.box.lang = original ? "en" : "es";
+  u.box.innerHTML = en ? u.en : u.es;
+  u.box.lang = en ? "en" : "es";
 };
 const words = (u) => u.box.textContent.split(/\s+/).length;
 
@@ -255,7 +256,7 @@ function takeBatch(queue) {
   }
   return list;
 }
-async function translateBatch(list) {
+async function translateBatch(list, alive = () => true) {
   // Units with their own Spanish (data-es) skip the engine entirely; the rest keep
   // translating exactly as before. `es === undefined` means "needs a translation".
   const texts = list.filter((u) => !u.exhibit && u.es === undefined);
@@ -263,7 +264,7 @@ async function translateBatch(list) {
   texts.forEach((u, i) => { u.es = out[i]; });
   for (const u of list.filter((x) => x.exhibit && x.es === undefined)) u.es = await translateExhibit(u.box.textContent);
   for (const u of list) {
-    paintUnit(u);
+    if (alive()) paintUnit(u);
     u.box.classList.remove("wait");
   }
 }
@@ -365,6 +366,8 @@ function paintToggle() {
 export function showOriginal(el) {
   original = el.dataset.v === "en";
   paintToggle();
+  setLang(original ? "en" : "es"); // the switch and the page behind the dialog follow
+  applyPageLang().catch(() => {});
   dialog().units?.forEach(paintUnit);
 }
 export function closeTranslation() {
@@ -380,3 +383,118 @@ $("#tr").addEventListener("close", () => {
   clearTimeout(engine.idle);
   engine.idle = setTimeout(stopEngine, IDLE);
 });
+
+// ------------------------------------------------------------------ page switch
+/* The top-bar button is a language switch, not a dialog opener: the real view is
+   repainted in Spanish (and back) in place, and the choice is kept in the settings.
+   It reuses the dialog machinery: unitsIn, isEnglish, ready, translateBatch, paintUnit. */
+
+const setLang = (lang) => {
+  if (store.s.set.lang === lang) return;
+  store.s.set.lang = lang;
+  save();
+  document.dispatchEvent(new CustomEvent("langchange")); // the shell repaints its button
+};
+
+let pageUnits = [];
+let pageTurn = 0;
+let pageStop = () => {};
+
+const idleOff = () => {
+  clearTimeout(engine.idle);
+  engine.idle = setTimeout(stopEngine, IDLE);
+};
+
+/** Removes the inline wrappers, leaving the text exactly as it came. */
+const unwrap = (root) => { for (const box of $$(".tu", root)) box.replaceWith(...box.childNodes); };
+
+/** English inline runs of the real view; buttons, rails and other controls stay as they are. */
+function pageUnitsIn() {
+  return unitsIn($("#main")).filter((u) => !u.box.closest(DROP) && isEnglish(u.box.textContent, u.lang));
+}
+
+function pageFailed(e) {
+  console.warn("Translator:", e.message);
+  pageStop();
+  pageStop = () => {};
+  for (const u of pageUnits) u.box.classList.remove("wait");
+  pageUnits = [];
+}
+
+/** Translates what is in sight or near it, in reading order, until the language changes. */
+function pageFollow(units, mine) {
+  const byBox = new Map(units.map((u) => [u.box, u]));
+  const queue = [];
+  let busy = false;
+  const work = async () => {
+    if (busy) return;
+    busy = true;
+    clearTimeout(engine.idle);
+    try {
+      while (queue.length && mine === pageTurn) await translateBatch(takeBatch(queue), () => mine === pageTurn);
+    } catch (e) {
+      if (mine === pageTurn) pageFailed(e);
+    }
+    if (mine === pageTurn) idleOff();
+    busy = false;
+  };
+  const eye = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      eye.unobserve(target);
+      queue.push(byBox.get(target));
+    }
+    queue.sort((a, b) => a.n - b.n);
+    work();
+  }, { rootMargin: "700px 0px" });
+  units.forEach((u) => eye.observe(u.box));
+  return () => eye.disconnect();
+}
+
+/** Paints the current view in Spanish, in place. Resolves to false when the engine cannot start. */
+async function paintPage() {
+  if (store.s.set.lang !== "es") return true;
+  if (pageUnits.some((u) => $("#main").contains(u.box))) return true; // this view is already painted or being painted
+  clearTimeout(engine.idle);
+  pageTurn += 1;
+  const mine = pageTurn;
+  pageStop();
+  unwrap($("#main")); // wrappers of a failed attempt go: units are cut from clean text
+  const units = pageUnitsIn();
+  pageUnits = units;
+  units.forEach((u, n) => Object.assign(u, { n, en: u.box.innerHTML }));
+  units.forEach((u) => u.box.classList.add("wait"));
+  try { await ready(); } catch (e) {
+    if (mine === pageTurn) pageFailed(e);
+    return false;
+  }
+  if (mine !== pageTurn) {
+    idleOff(); // the view was left before the engine was up: let it go idle
+    return false;
+  }
+  pageStop = pageFollow(units, mine);
+  return true;
+}
+
+/** Back to English: each painted unit gets its original text and its wrapper goes away. */
+function restorePage() {
+  pageTurn += 1;
+  pageStop();
+  pageStop = () => {};
+  for (const u of pageUnits) if ($("#main").contains(u.box)) paintUnit(u, true);
+  pageUnits = [];
+  unwrap($("#main"));
+}
+
+/** Paints or restores the real view according to the stored language. */
+export async function applyPageLang() {
+  if (store.s.set.lang === "es") return paintPage();
+  restorePage();
+  return true;
+}
+
+/** Sets the stored language and repaints the real view accordingly. */
+export function setPageLang(lang) {
+  setLang(lang);
+  return applyPageLang();
+}
