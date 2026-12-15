@@ -118,7 +118,7 @@ function home() {
     <h1>Claude Certified Architect – Professional</h1>
     <p class="lede">Exam guide v1.1, in force from December 7: 70 items in 120 minutes, pass at 720/1,000. Integration, design, evaluation and governance make up 72% of the exam. That is where you pass.</p>
     <div class="panel light"><h3>Blueprint and your mastery</h3><div class="bp">${rows}</div>
-    <div class="legend"><span><i class="sw" style="background:var(--sl)"></i>Exam weight (bar up to 25%)</span><span><i class="sw" style="background:var(--red)"></i>Your accuracy in the domain (0–100%)</span></div></div>
+    <div class="legend"><span><i class="sw" style="background:var(--fill)"></i>Exam weight (bar up to 25%)</span><span><i class="sw" style="background:var(--hi)"></i>Your accuracy in the domain (0–100%)</span></div></div>
   </section><aside class="panel">
     <h3>Your exam</h3>
     <label for="xd">Exam date</label>
@@ -361,7 +361,7 @@ function results() {
     ${missedSkills.length ? `<h3>Lessons to re-read</h3><ul>${missedSkills.map(s => `<li><a href="${lessonHref(s)}">${esc(s)}</a></li>`).join('')}</ul>` : ''}
   </section><aside class="panel"><h3>By domain</h3><div class="bp">${Object.keys(r.dom).sort().map(d => {
     const [o, n] = r.dom[d], p = Math.round(o / n * 100);
-    return `<div class="bprow"><div class="nm"><b>D${d} · ${esc(dname(+d).name)}</b></div><div class="track"><div class="wbar" style="width:${p}%;background:${p >= 90 ? 'var(--ok)' : p >= 75 ? 'var(--sl)' : 'var(--red)'}"></div></div><div class="val">${o}/${n}</div></div>`;
+    return `<div class="bprow"><div class="nm"><b>D${d} · ${esc(dname(+d).name)}</b></div><div class="track"><div class="wbar" style="width:${p}%;background:${p >= 90 ? 'var(--ok)' : p >= 75 ? 'var(--fill)' : 'var(--red)'}"></div></div><div class="val">${o}/${n}</div></div>`;
   }).join('')}</div></aside></div>
   <div class="row" style="margin:20px 0"><button class="pri" data-act="retrybad"${r.ok < r.n ? '' : ' disabled'}>Retry the misses</button><button data-act="close">Close and return to exams</button></div>
   <h2 class="sec-h">Question-by-question review</h2>
@@ -498,8 +498,13 @@ view.addEventListener('click', e => {
   if (a === 'fshuf') { F.order = shuffle(F.order); F.i = 0; F.show = false; render(); }
   if (a === 'freset') { S.cards = {}; save(); F.i = 0; F.show = false; render(); }
 });
+/* On phones the secondary sections live in a menu behind the "More" button. */
+const more = document.getElementById('more');
+const openMore = on => more.setAttribute('aria-expanded', String(on));
+document.addEventListener('click', e => { openMore(Boolean(e.target.closest('#more')) && more.getAttribute('aria-expanded') !== 'true'); });
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input,select,textarea')) return;
+  if (e.key === 'Escape') openMore(false);
+  if (e.target.matches('input,select,textarea,#more')) return;
   const h = location.hash.slice(1);
   if (h === 'flashcards' && e.key === ' ') { e.preventDefault(); F.show = !F.show; render(); }
   if (h === 'exams' && X && !X.done) {

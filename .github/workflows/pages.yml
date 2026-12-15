@@ -8,6 +8,7 @@ on:
       - "ccar-p-pwa/dist/**"
       - "ccar-p-portal/*"
       - "ccar-p-portal/data/**"
+      - "ccar-p-portal/fonts/**"
       - "ccar-p-portal/icons/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -34,6 +35,7 @@ jobs:
             site
             ccar-p-pwa/dist
             ccar-p-portal/data
+            ccar-p-portal/fonts
             ccar-p-portal/icons
 
       # /         cover page (site/)
@@ -48,7 +50,7 @@ jobs:
           mkdir _site/portal
           cd ccar-p-portal
           cp index.html app.js sw.js manifest.webmanifest ../_site/portal/
-          cp -r data icons ../_site/portal/
+          cp -r data fonts icons ../_site/portal/
           # A new cache name per commit makes installed copies pick up the new files.
           sed -i "s/'ccarp-v1'/'ccarp-${GITHUB_SHA::7}'/" ../_site/portal/sw.js
           grep -q "'ccarp-${GITHUB_SHA::7}'" ../_site/portal/sw.js
