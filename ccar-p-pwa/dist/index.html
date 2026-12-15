@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metro CCAR-P</title>
+<meta name="description" content="Temario, exámenes y documentación oficial para preparar el CCAR-P, también sin conexión.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch.png">
+<meta name="apple-mobile-web-app-title" content="Metro CCAR-P">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="fonts/hammersmith.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="topbar">
+  <a class="brand" href="#/"><img src="icons/icon.svg" alt="" width="34" height="34"><b>Metro <span>CCAR-P</span></b></a>
+  <a id="signal" href="#/ajustes" data-s="on"><i aria-hidden="true"></i><span>En línea</span></a>
+  <button class="tool" id="trbtn" data-act="translate" aria-haspopup="dialog" aria-label="Ver en castellano" title="Ver en castellano (T)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h10M8 3.5V6M11 6c-.6 3.6-3.2 6.5-7 8M5.5 8.5c1 2.3 3 4.2 5.5 5M12.5 20.5l4-10 4 10M13.9 17h5.2"/></svg></button>
+  <a class="tool" href="#/buscar" data-tab="search" aria-label="Buscar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20"/></svg></a>
+  <a class="tool" href="#/ajustes" data-tab="settings" aria-label="Taquilla: descargas y ajustes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg></a>
+  <div class="reader" aria-hidden="true"></div>
+</header>
+<nav id="tabs" aria-label="Principal"></nav>
+<main id="main" tabindex="-1"><p class="muted boot">Abriendo estación…</p></main>
+<div id="update" role="status" hidden><span>Hay una versión nueva.</span><button class="btn sig">Actualizar</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="ask"></dialog>
+<dialog id="tr" aria-labelledby="trh">
+  <header><h2 id="trh">En castellano</h2>
+    <div class="seg" role="group" aria-label="Idioma del texto"><button data-act="translate-mode" data-v="es" aria-pressed="true">Español</button><button data-act="translate-mode" data-v="en" aria-pressed="false">Original</button></div>
+    <button class="btn sq" data-act="translate-close" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="trn"></div>
+  <div class="trb" tabindex="0"></div>
+  <footer>Traducción automática hecha en este dispositivo. Si algo no cuadra, manda el original.</footer>
+</dialog>
+<noscript>Esta aplicación necesita JavaScript.</noscript>
+<script src="vendor/marked.min.js" defer></script>
+<script src="vendor/purify.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

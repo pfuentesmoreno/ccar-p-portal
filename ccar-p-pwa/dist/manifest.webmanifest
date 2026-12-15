@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "Metro CCAR-P",
+  "short_name": "Metro CCAR-P",
+  "description": "Temario, generador de exámenes y documentación oficial para preparar el CCAR-P, también sin conexión.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e13",
+  "theme_color": "#0b0e13",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Simulacro de 70 preguntas", "short_name": "Simulacro", "url": "./?ir=simulacro", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Repaso de hoy", "short_name": "Repaso", "url": "./#/repaso", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Buscar en el temario", "short_name": "Buscar", "url": "./#/buscar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
