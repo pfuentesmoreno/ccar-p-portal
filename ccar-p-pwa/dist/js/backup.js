@@ -46,6 +46,7 @@ function settings(raw) {
     theme: oneOf(set.theme, ["auto", "light", "dark"], "auto"),
     size: oneOf(set.size, [0.92, 1, 1.12, 1.25], 1),
     auto: set.auto !== false,
+    lang: oneOf(set.lang, ["en", "es"], "en"),
     ...(isObject(set.exam) ? { exam: examOptions(set.exam) } : {}),
   };
 }

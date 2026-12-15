@@ -78,6 +78,7 @@ mark{background:var(--hl);color:inherit;border-radius:2px}
 #signal[data-s=off] i{background:var(--acc-ink)}
 .tool{border:0;background:none;padding:0;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%}
 .tool:hover,.tool[aria-current]{background:rgb(255 255 255/.18)}
+.tool[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
 .reader{position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--bc,var(--acc));transform-origin:0 0;transform:scaleX(var(--read,0));display:none}
 .reading .reader{display:block}
 #tabs{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--rule);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
