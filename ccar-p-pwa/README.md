@@ -63,6 +63,7 @@ on or, where the browser reports it, on mobile data.
 | `src/js/backup.js` | Validates a progress backup before restoring it |
 | `src/sw.js` | Service worker. The build fills in its version and file list |
 | `tools/build.mjs` | Packs the portal into `dist/` |
+| `tools/index-docs.mjs` | Builds the BM25 inverted index for the docs search (`dist/core/index.<hash>.bin`) |
 | `tools/media.py` | Converts images to WebP |
 | `tools/icons.py` | Builds the icons from `branding/logo.png` (needs Pillow) |
 | `branding/` | Original logo. Not published |
