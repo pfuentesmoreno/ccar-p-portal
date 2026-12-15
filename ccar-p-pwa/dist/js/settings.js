@@ -23,7 +23,7 @@ function bagHtml() {
 }
 function installHtml() {
   if (standalone()) return `<p>La app ya está instalada en este dispositivo.</p>`;
-  if (install.prompt) return `<p>Se abre en su propia ventana y funciona sin conexión.</p><button class="btn pri" data-act="install">Instalar</button>`;
+  if (install.prompt) return `<p>Metro y Portal en un solo icono. Se abre en su propia ventana y funciona sin conexión.</p><button class="btn pri" data-act="install">Instalar</button>`;
   return `<p>En iPhone o iPad: botón Compartir y "Añadir a pantalla de inicio". En Android o en el ordenador: menú del navegador, "Instalar app".</p>`;
 }
 function saveFile(name, text) {
@@ -96,6 +96,7 @@ export function settings() {
     html: `<header class="head"><h1>Taquilla</h1></header><div class="sets">
       <section class="wide"><h2>Modo túnel</h2><p>Guarda todo el contenido en el dispositivo para estudiar sin conexión.</p><div id="bag">${bagHtml()}</div></section>
       <section><h2>Instalar</h2>${installHtml()}</section>
+      <section><h2>Cambiar de app</h2><p>Portal tiene las mismas lecciones y preguntas, en inglés. Cada app guarda su propio progreso.</p><div class="row"><a class="btn" href="../index.html">Cambiar de app</a></div></section>
       <section><h2>Lectura</h2><div class="seg" role="group" aria-label="Tema">${each(Object.entries(THEMES), themeButton)}</div>
         <div class="seg" role="group" aria-label="Tamaño del texto">${each(SIZES, sizeButton)}</div></section>
       <section><h2>Tu progreso</h2><p>Se guarda solo en este dispositivo. Para llevarlo a otro, guarda una copia y restáurala allí.</p><div class="row"><button class="btn" data-act="export">Guardar copia</button><label class="btn">Restaurar copia<input class="sr" type="file" accept="application/json,.json" data-change="import"></label><button class="btn" data-act="erase">Borrar progreso</button></div></section>

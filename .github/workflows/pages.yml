@@ -38,7 +38,7 @@ jobs:
             ccar-p-portal/fonts
             ccar-p-portal/icons
 
-      # /         cover page (site/)
+      # /         cover page and the manifest of the installable app, which holds both (site/)
       # /metro/   Metro CCAR-P, built locally and committed in ccar-p-pwa/dist
       # /portal/  the study portal, only the files it loads
       # Each app has its own folder: a service worker controls everything below its own path.
@@ -49,11 +49,13 @@ jobs:
           cp -r ccar-p-pwa/dist _site/metro
           mkdir _site/portal
           cd ccar-p-portal
-          cp index.html app.js sw.js manifest.webmanifest ../_site/portal/
+          cp index.html app.js sw.js ../_site/portal/
           cp -r data fonts icons ../_site/portal/
           # A new cache name per commit makes installed copies pick up the new files.
           sed -i "s/'ccarp-v1'/'ccarp-${GITHUB_SHA::7}'/" ../_site/portal/sw.js
           grep -q "'ccarp-${GITHUB_SHA::7}'" ../_site/portal/sw.js
+          sed -i "s/\"ccar-cover-v1\"/\"ccar-cover-${GITHUB_SHA::7}\"/" ../_site/cover-sw.js
+          grep -q "\"ccar-cover-${GITHUB_SHA::7}\"" ../_site/cover-sw.js
 
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

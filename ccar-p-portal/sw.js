@@ -9,7 +9,7 @@
 const PREFIX = 'ccarp-';          // only caches with this prefix belong to this app
 const VERSION = 'ccarp-v1';
 const PRECACHE = [
-  './', 'index.html', 'app.js', 'manifest.webmanifest',
+  './', 'index.html', 'app.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/star.png',
   'fonts/poppins-500.woff2', 'fonts/poppins-600.woff2', 'fonts/poppins-700.woff2',
   'data/content.js', 'data/master.js',

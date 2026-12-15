@@ -34,7 +34,8 @@ you have confirmed that you may redistribute it.
 ## Publish it
 
 Every push to `main` that touches `dist/` publishes it to GitHub Pages, under `/metro/` (`.github/workflows/pages.yml`).
-The same site serves the original portal under `/portal/` and a cover page from `../site`. The workflow does not build
+The same site serves the original portal under `/portal/` and a cover page from `../site`. The cover page holds the only
+manifest, so the two apps install together as one and "Cambiar de app" goes back to the cover. The workflow does not build
 anything: run the build and commit `dist/` first. The repository needs Settings > Pages > Source set to
 **GitHub Actions**.
 
