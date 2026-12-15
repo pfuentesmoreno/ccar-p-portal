@@ -1,0 +1,88 @@
+<svg lang="en" width="400" height="430" viewBox="0 0 400 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="How Claude organizations are arranged: With Claude Enterprise, a parent organization holds Claude Enterprise and Claude Console organizations, and a Claude Console organization holds workspaces">
+  <desc>The outer box is the parent organization, which comes with Claude Enterprise and is where single sign-on is set. It holds two boxes: a Claude Enterprise organization, with members, chats, projects, and files, and a Claude Console organization, with members, service accounts, and Developer API keys. The Claude Console organization holds two more: the default workspace, with files, batches, and limits, and other workspaces, with members, files, batches, and limits.</desc>
+  <style>
+    .sans { font-family: var(--cds-font-sans, "Anthropic Sans", system-ui, -apple-system, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif); }
+    /* Colors: the docs theme's CSS variables when the page inlines this diagram; the light values otherwise. Only grays, so that nothing depends on telling colors apart. Each level of nesting differs in shade from the one around it. */
+    .canvas { fill: var(--cds-surface-1, #fcfcfb); }
+    .level-1 { fill: var(--cds-alpha-1, #f0f0ee); stroke: var(--cds-border-stronger, #9c9c9b); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .level-2 { fill: var(--cds-surface-2, #ffffff); stroke: var(--cds-border-stronger, #9c9c9b); stroke-width: 1.5; }
+    .level-3 { fill: var(--cds-alpha-2, #e4e4e3); stroke: var(--cds-border-stronger, #9c9c9b); stroke-width: 1.5; }
+    /* Labels are HTML text in an area, so that a longer translation wraps inside it */
+    :where(foreignObject) { overflow: visible; }
+    .area { box-sizing: border-box; width: 100%; height: 100%; display: flex; align-items: center; padding: 4px 6px; }
+    .area.start { justify-content: flex-start; text-align: start; }
+    .area.top { align-items: flex-start; }
+    .area.column { flex-direction: column; gap: 3px; } /* a title and the line under it, so that a title that wraps moves the line down */
+    .area.pad-x-12 { padding-left: 12px; padding-right: 12px; } /* room from the box's left edge, as drawn */
+    .area.pad-top-10 { padding-top: 10px; } /* room from the box's top edge, as drawn */
+    .label { line-height: 1.3; overflow-wrap: anywhere; }
+    .label:not(:lang(en)) { hyphens: auto; hyphenate-limit-chars: 10 5 5; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; }
+    .label:not(:lang(en)):not(.balance) { text-wrap: pretty; }
+    .label .mono, .label .code, .label code { hyphens: none; overflow-wrap: normal; }
+    .label code { color: inherit; background: none; border: 0; border-radius: 0; padding: 0; white-space: inherit; }
+    .label:is(:lang(ja), :lang(ko), :lang(zh)) { word-break: keep-all; }
+    :is(:lang(ja), :lang(ko), :lang(zh)) { font-style: normal !important; }
+    .size-13 { font-size: 13px; }
+    .size-14 { font-size: 14px; }
+    /* Bold text sets its weight axis too: in dark mode the page sets "wght" 360, which this text inherits and which overrides font-weight */
+    .weight-600 { font-weight: 600; font-variation-settings: var(--cds-font-wght-bold, normal); }
+    .label.primary { color: var(--cds-text-primary, #0b0b0b); }
+    .label.secondary { color: var(--cds-text-secondary, #52514e); }
+  </style>
+
+  <!-- Background -->
+  <rect class="canvas" width="400" height="430" rx="6" aria-hidden="true"/>
+
+  <!-- Each box holds the boxes drawn inside it. The lists nest the same way, for screen readers. -->
+  <g role="list" aria-label="What holds what">
+    <g role="listitem">
+      <rect class="level-1" x="8" y="8" width="384" height="414" rx="8"/>
+      <foreignObject x="8" y="8" width="384" height="72">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="area start column top pad-x-12 pad-top-10">
+          <span class="label sans size-14 weight-600 primary">Parent organization (Claude Enterprise)</span>
+          <span class="label sans size-13 secondary">Single sign-on</span>
+        </div>
+      </foreignObject>
+      <g role="list">
+        <g role="listitem">
+          <rect class="level-2" x="20" y="84" width="360" height="76" rx="6"/>
+      <foreignObject x="20" y="84" width="360" height="76">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="area start column top pad-x-12 pad-top-10">
+          <span class="label sans size-14 weight-600 primary">Claude Enterprise organization</span>
+          <span class="label sans size-13 secondary">Members, chats, projects, and files</span>
+        </div>
+      </foreignObject>
+        </g>
+        <g role="listitem">
+          <rect class="level-2" x="20" y="172" width="360" height="238" rx="6"/>
+      <foreignObject x="20" y="172" width="360" height="72">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="area start column top pad-x-12 pad-top-10">
+          <span class="label sans size-14 weight-600 primary">Claude Console organization</span>
+          <span class="label sans size-13 secondary">Members, service accounts, and Developer API keys</span>
+        </div>
+      </foreignObject>
+          <g role="list">
+            <g role="listitem">
+              <rect class="level-3" x="32" y="248" width="336" height="74" rx="6"/>
+      <foreignObject x="32" y="248" width="336" height="74">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="area start column top pad-x-12 pad-top-10">
+          <span class="label sans size-14 weight-600 primary">Default workspace</span>
+          <span class="label sans size-13 secondary">Files, batches, and limits</span>
+        </div>
+      </foreignObject>
+            </g>
+            <g role="listitem">
+              <rect class="level-3" x="32" y="328" width="336" height="74" rx="6"/>
+      <foreignObject x="32" y="328" width="336" height="74">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="area start column top pad-x-12 pad-top-10">
+          <span class="label sans size-14 weight-600 primary">Other workspaces</span>
+          <span class="label sans size-13 secondary">Members, files, batches, and limits</span>
+        </div>
+      </foreignObject>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

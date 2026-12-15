@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primera lectura CCAR-P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a patient first-read primer: plain Spanish, English terms kept, calm and ordered
+   IDEA the reading route as a metro line: eight stations from Foundations to D7
+   PICTURE the route line on the start page; each page draws its own mental-model flow in its line colour
+   COLOUR white, line colours (grey, blue, amber, red, green, ink, pink, teal), black; night #0e1116
+   TYPE Figtree 800 + Figtree
+   LAYOUT one page per block via #hash; gist, why, flow, key ideas, decide-rules, terms, self-check, prev/next */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eceff3);--mut:light-dark(#5b636b,#9aa6b2);--pan:light-dark(#f2f4f6,#171c22);--rule:light-dark(#d9dee3,#2a323b);--ok:light-dark(#00804a,#3ccf8a);
+--f:light-dark(#6f7b87,#9aa6b2);--d1:light-dark(#0a5cff,#4d8bff);--d2:#ffb400;--d3:#e6261f;--d4:#00a05a;--d5:light-dark(#14171c,#e8ecf1);--d6:#e2549a;--d7:#0096a6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(24px,3vw,32px);margin-top:1.4em}h3{font-size:19px;line-height:1.25;margin:0 0 4px}
+p{margin:.3em 0 .9em;max-width:70ch}
+a{color:var(--d1)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+.lede{font-size:19px;color:var(--mut);max-width:64ch}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule)}
+.top a.home{font-weight:800;color:var(--ink);text-decoration:none}
+.mini{display:flex;gap:6px;flex-wrap:wrap}
+.mini a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 12px Figtree,sans-serif;text-decoration:none;color:var(--ink);border:4px solid var(--c)}
+.mini a.on{background:var(--c);color:#fff}.mini a.dn{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ok)}
+/* route */
+.route{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:30px 0 10px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--f),var(--d1),var(--d2),var(--d3),var(--d4),var(--d5),var(--d6),var(--d7))}
+.stn{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;text-decoration:none;color:var(--ink);min-height:44px}
+.stn i{width:54px;height:54px;border-radius:50%;background:var(--bg);border:8px solid var(--c);display:grid;place-items:center;font:800 14px Figtree,sans-serif;font-style:normal;transition:transform .15s}
+.stn:hover i{transform:scale(1.08)}
+.stn span{display:flex;flex-direction:column;align-items:center}
+.stn b{font-size:15px;line-height:1.2}.stn small{color:var(--mut);font-size:13px}
+.stn.dn i{background:var(--c);color:#fff}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:4px}.route::before{left:22px;right:auto;top:10px;bottom:10px;width:10px;height:auto;background:linear-gradient(180deg,var(--f),var(--d1),var(--d2),var(--d3),var(--d4),var(--d5),var(--d6),var(--d7))}
+.stn{flex-direction:row;text-align:left;gap:14px}.stn i{flex:none}.stn span{align-items:flex-start}}
+.howto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
+.howto div{background:var(--pan);border-radius:12px;padding:14px 16px;font-size:16px}
+/* page */
+.hd{border-top:12px solid var(--c);padding-top:clamp(20px,3vw,40px)}
+.kick{display:flex;gap:10px;align-items:center;color:var(--mut);font-weight:600;font-size:15px;flex-wrap:wrap}
+.kick .w{background:var(--c);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800}
+.gist{font-size:clamp(21px,2.4vw,27px);font-weight:600;line-height:1.35;max-width:46ch;margin:14px 0 10px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:18px 0 4px}
+.flow div{background:var(--pan);border:3px solid var(--c);border-radius:12px;padding:10px 14px;font-weight:700;font-size:15.5px;display:flex;align-items:center}
+.flow span{display:flex;align-items:center;padding:0 8px;color:var(--c);font-weight:800;font-size:22px}
+.ideas{display:grid;gap:12px;margin-top:8px}
+.idea{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--rule)}
+.idea>i{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 14px Figtree,sans-serif;font-style:normal}
+.idea p{margin:0;max-width:72ch}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:16px}th{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.dec td:first-child{width:46%}
+.dec td:nth-child(2){color:var(--c);font-weight:800;width:2em;text-align:center}
+details{border:2px solid var(--rule);border-radius:12px;padding:12px 16px;margin:10px 0;max-width:820px}
+details[open]{border-color:var(--c)}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:10px 0 0}
+.done{display:flex;gap:10px;align-items:center;margin:26px 0 0;padding:16px;background:var(--pan);border-radius:12px;font-weight:600}
+.done input{width:22px;height:22px;accent-color:var(--ok)}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{font:700 16px Figtree,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--ink)}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-weight:600}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--d1);outline-offset:2px}
+.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){.stn i{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}
+.dec td:first-child,.dec td:nth-child(2){width:auto}.dec tr{display:grid;padding:8px 0}.dec td{border:0;padding:2px 0;text-align:left}.dec td:nth-child(2){text-align:left}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><a class="home" href="#inicio">Primera lectura CCAR-P</a><nav class="mini" id="mini" aria-label="Páginas"></nav></div>
+<main id="view"></main>
+<footer class="band in foot"><p>Material de estudio propio basado en la guía oficial del examen CCAR-P v1.1. Para profundizar: <a href="https://claude.ai/artifact/WVYBKWmnc1AA4qFLbLLb18" target="_blank" rel="noopener">portal CCAR-P</a> (lecciones completas en inglés y simulacros) y <a href="https://claude.ai/artifact/WKdu4W2obcP5Gbm5uxpWmo" target="_blank" rel="noopener">guía de trucos</a>.</p></footer>
+<script>
+{
+const PORTAL = "https://claude.ai/artifact/WVYBKWmnc1AA4qFLbLLb18", GUIDE = "https://claude.ai/artifact/WKdu4W2obcP5Gbm5uxpWmo";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "ccarp.lectura";
+let RD = {};
+try { RD = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { RD = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(RD)); } catch (e) {} };
+
+const P = [
+{id:"f", tag:"F", n:0, c:"var(--f)", title:"Lo que se da por sabido", w:"Base", short:"Fundamentos",
+ gist:"El examen no te pregunta qué es un agente o MCP: da por hecho que lo sabes y construye los escenarios encima.",
+ why:"Los enunciados mencionan tool use, MCP, Skills, Claude Code, el Agent SDK o Managed Agents sin explicarlos. Si un término te frena, pierdes tiempo y te confundes con las opciones. Esta página es el mínimo para leer cualquier escenario sin tropezar. Léela primero.",
+ flow:["Petición","Claude decide","Pide una herramienta (tool_use)","Tu código la ejecuta","Devuelve el resultado (tool_result)","Repite o responde"],
+ flowCap:"El bucle agéntico: así funciona cualquier agente de Claude.",
+ ideas:[
+  ["Modelo, contexto y tokens","Claude solo «ve» lo que hay en su ventana de contexto en esa llamada: el system prompt, las definiciones de herramientas, el historial, los documentos y los resultados de herramientas. Todo eso son tokens, y los tokens son coste y latencia. Muchas preguntas del examen son, en el fondo, sobre qué meter y qué no en el contexto."],
+  ["Tool use: Claude pide, tu código ejecuta","Tú defines herramientas con nombre, descripción y un esquema JSON de parámetros. Claude no ejecuta nada por sí mismo: emite una petición (tool_use), tu código o el runtime la ejecuta y le devuelve el resultado (tool_result). Consecuencia clave para el examen: los permisos y límites se aplican en la herramienta, no en el prompt."],
+  ["El bucle agéntico","Un agente es ese ciclo repetido: el modelo decide el siguiente paso, usa herramientas, mira el resultado y sigue hasta terminar. Por eso necesita límites: número máximo de iteraciones, presupuesto de tokens y condiciones de parada claras."],
+  ["Workflow frente a agente","En un workflow tú fijas los pasos en código (encadenar llamadas, enrutar, paralelizar). En un agente el modelo elige el camino. El workflow es previsible, barato y fácil de probar; el agente es flexible para caminos que no conoces de antemano. El examen premia elegir el más simple que funcione."],
+  ["MCP (Model Context Protocol)","Un protocolo estándar para conectar herramientas y datos. Un servidor MCP expone tools (acciones), resources (datos) y prompts (plantillas). Cualquier cliente compatible lo puede usar: Claude Code, Claude Desktop, tus apps o el Agent SDK. Puede ser local (stdio) o remoto (HTTP, con OAuth). Su valor: escribes la integración una vez y la reutilizan muchas apps y equipos."],
+  ["Agent Skills","Carpetas con un archivo SKILL.md (instrucciones) y, si hace falta, scripts y recursos. Solo el nombre y la descripción están siempre en el contexto; el resto se carga cuando la tarea lo necesita. A eso se le llama divulgación progresiva (progressive disclosure). Sirven para empaquetar know-how reutilizable sin llenar el contexto."],
+  ["Claude Code","El agente de programación de Anthropic, en terminal, IDE o web. Se configura con CLAUDE.md (memoria e instrucciones del proyecto), settings.json (permisos), hooks (scripts deterministas que se ejecutan antes o después de usar herramientas), subagentes, skills, plugins y servidores MCP. Puede funcionar sin interfaz (claude -p) dentro de un pipeline de CI."],
+  ["Agent SDK y Managed Agents","El Agent SDK te da el mismo bucle que usa Claude Code como librería para construir tus propios agentes; tú alojas el bucle, las sesiones y el sandbox. Con Claude Managed Agents es Anthropic quien aloja el bucle, las sesiones y el sandbox. La elección depende de quién debe custodiar los datos y la ejecución."]],
+ dec:[
+  ["Algo debe cumplirse siempre","Va en código, en la herramienta o en un hook: el modelo solo pide acciones."],
+  ["Los pasos se conocen de antemano","Workflow (o una sola llamada), no un agente."],
+  ["El camino no se conoce","Agente, con límite de iteraciones y trazas."],
+  ["Varias apps o equipos reutilizan la misma integración","Servidor MCP."],
+  ["Un procedimiento o conocimiento se repite","Una Skill."]],
+ terms:[["context window","Ventana de contexto: todo lo que el modelo ve en una llamada."],["token","Unidad de texto; mide coste y latencia."],["system prompt","Instrucciones de base que fijan el papel, el alcance y las reglas."],["tool_use / tool_result","Petición de herramienta del modelo y respuesta de tu código."],["MCP server","Programa que expone herramientas y datos por el protocolo MCP."],["SKILL.md","Archivo principal de una Skill: nombre, descripción e instrucciones."],["CLAUDE.md","Instrucciones y memoria de proyecto para Claude Code."],["hook","Script determinista que Claude Code ejecuta en ciertos eventos; puede bloquear acciones."],["subagent","Agente con su propio contexto y herramientas al que se delega una subtarea."],["headless","Sin interfaz: por ejemplo, Claude Code en CI con claude -p."]],
+ check:[
+  ["Cuando Claude «usa» una herramienta, ¿quién la ejecuta realmente?","Tu código o el runtime. Claude solo emite la petición tool_use. Por eso los controles de seguridad van en la herramienta, donde no dependen de lo que el modelo decida."],
+  ["¿Qué parte de una Skill está siempre cargada en el contexto?","Solo el nombre y la descripción del SKILL.md. El cuerpo, los scripts y los recursos se cargan cuando la tarea los necesita."],
+  ["¿Qué diferencia hay entre el Agent SDK y Claude Managed Agents?","Con el SDK tú alojas el bucle, las sesiones y el sandbox. Con Managed Agents los aloja Anthropic."]],
+ lesson:"#reference"},
+
+{id:"d1", tag:"D1", n:1, c:"var(--d1)", title:"Diseño de soluciones y arquitectura", w:"18%", short:"Diseño",
+ gist:"Elegir la arquitectura más simple que cumple la restricción que manda, y poner a los humanos donde las acciones no tienen vuelta atrás.",
+ why:"Es el dominio del arquitecto. Te dan un proceso de negocio y tienes que decidir qué hace Claude y qué hace una persona, qué patrón usar, cómo dividir el trabajo, dónde desplegarlo y si aporta valor. Las preguntas suelen ofrecer cuatro diseños posibles: gana el que cumple la restricción con menos complejidad.",
+ flow:["Proceso de negocio","¿Qué delego?","¿Qué patrón?","¿Cómo lo divido?","¿Dónde lo despliego?","¿Aporta valor?"],
+ flowCap:"Las seis decisiones del dominio, en el orden en que las tomarías.",
+ ideas:[
+  ["Delegar según reversibilidad y riesgo","Para cada paso pregunta: ¿se puede deshacer?, ¿cuánto hay en juego?, ¿quién responde si sale mal? Lo reversible, verificable y de mucho volumen lo hace Claude. La firma final con responsabilidad legal la hace una persona. En los pasos compartidos se registran por separado la recomendación del modelo y la decisión humana."],
+  ["Revisar de punta a punta","Recorre entrada → contexto → modelo → herramientas → salida → feedback y pregunta qué falla primero con 10 veces más carga o con una entrada maliciosa. Suele ser un límite de peticiones en un camino síncrono, un historial sin límite que llena el contexto, el control de acceso aplicado después de recuperar los documentos o un bucle de feedback sin dueño. Casi nunca es «el modelo»."],
+  ["La escalera de patrones","Llamada aumentada (una llamada con recuperación y herramientas) → workflow (encadenar, enrutar, paralelizar, orquestador-trabajadores, evaluador-optimizador) → agente → multiagente. Solo subes un escalón si el anterior no basta. Las Skills encajan cuando una capacidad se reutiliza entre equipos y necesita gobierno."],
+  ["Orquestador y subagentes","Un orquestador reparte el trabajo. Cada subagente necesita un objetivo claro, un esquema de salida, sus propias herramientas y límites, y debe devolver los errores de forma explícita. Los fallos aparecen en las fronteras (trabajo duplicado o huecos), en el control de flujo (tareas dependientes lanzadas en paralelo, sin reintentos) y en la síntesis (fuentes o contradicciones que se pierden)."],
+  ["Decisiones por valor","Primero respeta el techo: coste por transacción o SLA. Después maximiza lo que mide el sponsor: eficiencia, transformación del proceso, productividad, coste de la solución o rendimiento."],
+  ["Superficie y runtime","Superficies: la API de Anthropic (las novedades llegan primero), Amazon Bedrock, Google Vertex AI y Microsoft Foundry (los datos se quedan en la nube del cliente; algunas funciones llegan más tarde). Runtimes: tu propio bucle con la Messages API, el Agent SDK o Claude Code headless (tú custodias sesión, sandbox y datos), o Claude Managed Agents (lo aloja Anthropic). Si hay residencia de datos con certificaciones ya existentes en una nube, esa restricción manda."]],
+ dec:[
+  ["Los pasos se conocen de antemano","Workflow, no agente."],
+  ["El camino es imprevisible","Agente con presupuesto de iteraciones y trazas."],
+  ["La acción es irreversible o tiene responsabilidad legal","Decide una persona; Claude prepara la recomendación."],
+  ["Los datos deben quedarse en la nube del cliente","Bedrock, Vertex AI o Foundry, aceptando el retraso de funciones."],
+  ["Te preguntan qué falla primero","El cuello de botella de escala o de seguridad, no el modelo."]],
+ terms:[["augmented LLM","Una sola llamada enriquecida con recuperación, herramientas o memoria."],["prompt chaining","Encadenar llamadas: la salida de una es la entrada de la siguiente."],["routing","Clasificar la entrada y mandarla al flujo adecuado."],["orchestrator-workers","Un orquestador divide la tarea y reparte a trabajadores."],["evaluator-optimizer","Un paso genera y otro evalúa y pide mejoras."],["surface","Dónde se consume Claude: API de Anthropic, Bedrock, Vertex AI, Foundry."],["runtime","Quién ejecuta el bucle del agente: tú o Anthropic."],["attestation","Certificación de cumplimiento (SOC 2, ISO…) ya obtenida en una nube."],["accountability","Responsabilidad; no se delega en un modelo."]],
+ check:[
+  ["Un banco quiere que Claude apruebe préstamos de hasta 50.000 €. ¿Qué parte delegas?","Claude prepara el análisis y la recomendación. La aprobación, irreversible y con responsabilidad regulatoria, la firma una persona, y se registran las dos cosas por separado."],
+  ["Extraer cinco campos fijos de facturas: ¿agente o workflow?","Ninguno de los dos: basta una sola llamada con salida estructurada. Es el escalón más bajo que funciona."],
+  ["¿Por qué zero data retention no resuelve una exigencia de residencia en la UE?","Porque ZDR controla cuánto tiempo se guardan los datos, no dónde se procesan. La residencia se resuelve eligiendo superficie y región."]],
+ lesson:"#l-1-0"},
+
+{id:"d2", tag:"D2", n:2, c:"var(--d2)", title:"Modelos, prompting y contexto", w:"13%", short:"Modelos",
+ gist:"El modelo más barato y el contexto más ligero que cumplen todas las restricciones; lo estable primero para que se cachee.",
+ why:"Son las preguntas de afinado: qué modelo poner en cada paso, por qué un prompt da respuestas inconsistentes, qué técnica arregla un fallo concreto, cómo bajar el coste en tokens y cómo gestionar agentes que trabajan durante horas.",
+ flow:["Elegir el tier","Diagnosticar el prompt","Elegir la técnica","Componer el contexto","Cachear","Gestionar el ciclo de vida"],
+ flowCap:"De qué modelo uso a cómo mantengo el contexto limpio.",
+ ideas:[
+  ["Tiers de modelo","Haiku: rápido y barato, para tareas acotadas y de mucho volumen. Sonnet: el equilibrio, la opción por defecto en producción. Opus: el razonamiento más difícil y las tareas largas. Se mezclan por paso: clasificar con Haiku, redactar con Sonnet, el paso crítico con Opus. En el examen debes poder decir por qué los otros tiers no sirven."],
+  ["Diagnosticar el system prompt","Si las respuestas son inconsistentes, casi siempre falta algo: alcance, criterios de decisión, formato de salida o qué hacer ante la duda. Explica el porqué de las reglas, separa instrucciones y datos con etiquetas XML y no restrinjas tanto que bloquees variaciones legítimas. Poner MAYÚSCULAS no arregla un criterio que no existe."],
+  ["Técnica según el fallo","Formato roto → structured outputs o esquema de herramienta. Juicio o estilo inconsistente → de 3 a 5 ejemplos variados (few-shot). Fallos de razonamiento de varios pasos → thinking con el esfuerzo adecuado. Si no hay fallo, no añadas tokens."],
+  ["Economía de tokens","Coste = volumen × tokens por llamada. Haz inventario: system prompt, definiciones de herramientas, documentos, historial y resultados de herramientas. Recorta herramientas que no se usan y resultados viejos. Nunca resumas un texto que la tarea necesita citar literalmente."],
+  ["Prompt caching","Hasta 4 puntos de corte (cache_control). El prefijo va en orden tools → system → messages y debe coincidir exactamente: cualquier cambio antes de un corte invalida lo que hay detrás. Escribir en caché cuesta algo más que la entrada normal; leer de caché, una fracción. Se vigila con cache_creation_input_tokens y cache_read_input_tokens."],
+  ["Ciclo de vida del contexto","Context editing borra resultados de herramientas que ya no sirven. La memory tool guarda información fuera de la ventana para otras sesiones. La compaction resume el historial cuando se acerca al límite. El esfuerzo de razonamiento alto, solo donde la precisión lo necesita."]],
+ dec:[
+  ["Mucho volumen y tarea sencilla","Haiku, no Opus «por si acaso»."],
+  ["JSON mal formado","Structured outputs, no más instrucciones."],
+  ["Tasa de acierto de caché baja","Algo variable (fecha, usuario) está antes del punto de corte."],
+  ["Tiene que recordar entre sesiones","Memory tool, no compaction."],
+  ["Hay que citar un texto","No se resume."]],
+ terms:[["tier","Nivel de modelo: Haiku, Sonnet, Opus."],["few-shot","Dar unos pocos ejemplos de entrada y salida en el prompt."],["structured outputs","Salida que cumple un esquema JSON garantizado."],["extended thinking / effort","Razonamiento interno antes de responder, con nivel de esfuerzo."],["XML tags","Etiquetas para separar instrucciones, datos y ejemplos."],["prompt caching","Reutilizar un prefijo idéntico entre llamadas para ahorrar coste y latencia."],["TTL","Tiempo que vive la caché."],["context editing","Quitar del contexto resultados de herramientas viejos."],["memory tool","Herramienta para guardar y leer información fuera de la ventana."],["compaction","Resumir el historial cerca del límite de contexto."]],
+ check:[
+  ["Un clasificador procesa 2 millones de tickets al día y debe responder en 500 ms. ¿Qué tier?","Haiku, si la evaluación demuestra que alcanza la precisión requerida. Opus incumpliría coste y latencia."],
+  ["El system prompt empieza con la fecha y hora actuales y la caché casi nunca acierta. ¿Por qué?","El prefijo cambia en cada llamada. Hay que mover la parte variable detrás del punto de corte."],
+  ["Un agente de tres horas llena la ventana con resultados de búsqueda antiguos. ¿Qué usas?","Context editing para borrar esos resultados; y compaction si aun así se acerca al límite."]],
+ lesson:"#l-2-0"},
+
+{id:"d3", tag:"D3", n:3, c:"var(--d3)", title:"Integración", w:"21%", short:"Integración",
+ gist:"Mínimo privilegio aplicado en la herramienta, recuperación adecuada al corpus y reintentos que nunca duplican efectos.",
+ why:"Es el dominio que más pesa. Va de conectar Claude con sistemas reales sin abrir agujeros: qué herramientas y permisos darle, cómo autenticar, cómo cumplir la latencia o la precisión, qué monitorizar, cómo recuperar información, con qué mecanismo conectar y cómo aguantar en producción.",
+ flow:["Usuario","Identidad propagada","Agente","Herramientas acotadas","Datos y recuperación","Producción: fiabilidad y monitorización"],
+ flowCap:"El camino de una petición real, de la persona a los sistemas.",
+ ideas:[
+  ["Mínimo privilegio","Quita las herramientas que el rol no necesita. Acota las demás: solo lectura, por tabla, límites de importe, destinos permitidos. Cada subagente con su propio juego mínimo. Si hay docenas de herramientas de endpoint, usa un patrón más eficiente: búsqueda, ejecución de código o tool search. Quitar siempre gana a vigilar."],
+  ["Autenticación y autorización","Peligros: el confused deputy (el agente usa sus permisos para alguien que no los tiene), cuentas de servicio compartidas, credenciales en prompts o logs, reenviar el token del usuario a otras APIs y accesos entre clientes (tenants). Solución: propagar la identidad del usuario, OAuth con permisos mínimos y de vida corta en MCP remoto, gestor de secretos y autorización en la frontera de la herramienta."],
+  ["La restricción de rendimiento que manda","Si manda la latencia: caché, llamadas independientes en paralelo, un tier menor en pasos simples, menos tokens de salida, streaming. Si manda la precisión: mejor recuperación (reranking, contextual retrieval), un tier mayor solo en el paso crítico, ejemplos. Cambia una sola palanca: la que alivia la restricción con menos daño a la otra."],
+  ["Monitorización semántica","La CPU y los errores HTTP no ven respuestas malas. Hace falta una traza por paso (herramienta, parámetros, resultado, tokens, latencia), muestreo de calidad con evaluadores calibrados y alertas sobre señales silenciosas: recuperaciones vacías, errores de herramientas, bucles, escalados, cambios de esquema, rechazos y coste por tarea."],
+  ["Arquitectura de recuperación","Corpus pequeño y estable → todo en el contexto con caché. Corpus grande, preguntas concretas y latencia ajustada → RAG híbrido (embeddings + BM25), contextual retrieval, reranking, filtros de permisos en la consulta y plan B. Código o datos muy cambiantes con preguntas exploratorias → búsqueda agéntica."],
+  ["Mecanismo de conexión","MCP para capacidades que reutilizan varias apps y equipos, con descubrimiento estándar. API o CLI directa para una integración fija, controlada y sensible a la latencia. Handoff entre agentes cuando el otro lado necesita su propio razonamiento, contexto o dueño."],
+  ["Descubrimiento progresivo o carga completa","Pocas piezas, estables y que se usan siempre → cárgalas de entrada y cachéalas. Muchas piezas que se usan de vez en cuando → descubrimiento progresivo (Skills, tool search, documentos bajo demanda), aceptando algún turno extra."],
+  ["Fiabilidad en producción","Error 429 → respeta retry-after, espera exponencial con jitter y reintentos limitados. Error 529 → espera o usa un fallback. Herramientas con efectos (pagos, envíos) → claves de idempotencia. Caídas → otra región, superficie o tier. Picos → colas y circuit breakers. Trabajo que puede esperar → Batch API."]],
+ dec:[
+  ["Una herramienta sobra","Quitarla, no vigilarla."],
+  ["El agente actúa para un usuario","Con la identidad y los permisos de ese usuario."],
+  ["Cobros duplicados al reintentar","Clave de idempotencia, no tocar timeouts."],
+  ["El corpus cabe en el contexto y cambia poco","Sin RAG: contexto completo y caché."],
+  ["Muchos equipos necesitan la misma integración","MCP."]],
+ terms:[["least privilege","Mínimo privilegio: solo las capacidades necesarias."],["confused deputy","El agente hace con sus permisos algo que el usuario no podría."],["OAuth scopes","Permisos concretos que concede un token."],["hybrid search / BM25","Búsqueda que combina embeddings y palabras clave."],["reranking","Reordenar resultados con un modelo más preciso."],["contextual retrieval","Añadir contexto a cada fragmento antes de indexarlo."],["tool search","Buscar herramientas bajo demanda en lugar de cargarlas todas."],["idempotency key","Clave que hace que repetir una petición no repita el efecto."],["circuit breaker","Deja de llamar a un servicio que está fallando."],["Batch API","Procesamiento asíncrono con descuento para trabajo no urgente."]],
+ check:[
+  ["El agente de soporte usa una cuenta de servicio con acceso a todos los clientes. ¿Riesgo y solución?","Confused deputy y acceso entre clientes. Hay que propagar la identidad del usuario y autorizar cada llamada en la herramienta."],
+  ["La latencia p95 no se cumple y la precisión va sobrada. ¿Qué palanca tocas?","Tier menor en los pasos simples, caché, paralelizar o reducir la salida. Nunca un modelo mayor."],
+  ["Las respuestas empeoran pero los dashboards siguen en verde. ¿Qué falta?","Monitorización semántica: trazas por paso, muestreo de calidad y alertas sobre señales silenciosas."]],
+ lesson:"#l-3-0"},
+
+{id:"d4", tag:"D4", n:4, c:"var(--d4)", title:"Evaluación, pruebas y optimización", w:"17%", short:"Evaluación",
+ gist:"Medir antes de cambiar: por segmento, con jueces calibrados, experimentos pareados y trazas leídas en orden.",
+ why:"Te enseña a no fiarte de la intuición: dónde tiene huecos una evaluación, cómo diseñarla a partir del negocio, cómo usar un LLM como juez sin que te engañe, cómo comparar dos configuraciones, cómo encontrar la causa raíz, cómo bajar coste y latencia y cómo migrar de versión de modelo.",
+ flow:["Criterio de negocio","Conjunto de evaluación","Jueces calibrados","Experimento pareado","Lectura de trazas","Despliegue con puertas"],
+ flowCap:"Del resultado que importa al negocio a un despliegue seguro.",
+ ideas:[
+  ["Huecos de cobertura","Relaciona el fallo de producción con la dimensión que faltaba en la evaluación: precisión, groundedness, latencia, coste, seguridad (safety) o seguridad informática (security). O con el objetivo mal elegido: se puntuaba la respuesta final, pero no las citas ni las llamadas a herramientas."],
+  ["Evaluaciones a partir del negocio","El criterio de éxito sale del resultado de negocio (importe correcto, ticket resuelto), no de una métrica cómoda. Cubre la distribución real: segmentos, idiomas, tipos de documento y casos límite. Combina comprobaciones por código, un juez LLM con rúbrica y revisión humana. Si el requisito es por segmento, mide por segmento."],
+  ["LLM como juez","Tiene sesgos con solución propia: posición (intercambia el orden y promedia), verbosidad (rúbrica concreta y control de longitud), autopreferencia (juez de otra familia o calibración humana) y deriva (fija el modelo y el prompt del juez y recalibra). Siempre se comprueba su acuerdo con personas."],
+  ["Diseño de experimentos","Comparación pareada sobre los mismos casos, varias ejecuciones por caso porque el modelo no es determinista, rúbrica fija, conjunto reservado, primero offline y después A/B online, y significancia estadística antes de desplegar."],
+  ["Causa raíz en orden","El documento no se recuperó → recuperación. Se recuperó pero la respuesta lo contradice → alucinación. Instrucción ambigua seguida al pie de la letra → prompt. Error tragado o parámetros erróneos → herramienta o subagente. Razonamiento por encima de lo que da el tier → modelo. Siempre en ese orden."],
+  ["Coste y latencia","Mira dónde se concentra el gasto: caché con poca tasa de acierto, tiers sobredimensionados para pasos simples, latencia dominada por la salida o trabajo offline que debería ir a batch. Comprueba siempre que no bajas del mínimo de calidad."],
+  ["Migración de versión","Fija la versión actual, pasa la batería de regresión con la candidata, reajusta los prompts donde empeora y vuelve a fijar la línea base de las evaluaciones. Aplazar solo vale dentro del plazo de retirada. Orden de puertas: regresión → evaluación por segmentos → significancia → canario → despliegue completo con rollback."]],
+ dec:[
+  ["La media sube pero un segmento baja","No se despliega si el requisito es por segmento."],
+  ["El juez prefiere respuestas largas","Rúbrica, control de longitud y calibración humana."],
+  ["Se comparó con una sola ejecución","Repetir varias veces sobre los mismos casos."],
+  ["Respuesta incorrecta","Leer la traza en orden antes de tocar el modelo."],
+  ["Hay fecha de retirada","Migrar antes, corrigiendo lo que empeora."]],
+ terms:[["eval set","Conjunto de casos con criterio de acierto."],["groundedness","Que lo dicho esté respaldado por las fuentes."],["rubric","Criterios concretos de puntuación."],["LLM-as-judge","Usar un modelo para puntuar respuestas."],["position / verbosity / self-preference bias","Sesgos del juez: orden, longitud y preferir su propia familia."],["paired comparison","Comparar dos configuraciones con los mismos casos."],["held-out set","Casos reservados que no se usaron para ajustar."],["significance","Que la diferencia no sea fruto del azar."],["regression suite","Batería que detecta qué empeora con un cambio."],["canary","Desplegar primero a un pequeño porcentaje del tráfico."]],
+ check:[
+  ["Un prompt nuevo sube la precisión global del 91% al 94%, pero los PDF escaneados bajan del 90% al 82%. El contrato exige un 88% por tipo. ¿Despliegas?","No. Incumple el requisito en un segmento. Primero hay que arreglar los escaneados."],
+  ["El juez puntúa mejor la respuesta que aparece primero. ¿Qué haces?","Intercambiar el orden, promediar las dos puntuaciones y calibrar con etiquetas humanas."],
+  ["El agente responde mal y la traza muestra que una herramienta devolvió un error que el agente ignoró. ¿Causa raíz?","La gestión de errores de la herramienta o del subagente, no el modelo."]],
+ lesson:"#l-4-0"},
+
+{id:"d5", tag:"D5", n:5, c:"var(--d5)", title:"Gobernanza, seguridad y riesgo", w:"16%", short:"Gobernanza",
+ gist:"Controles deterministas antes que el juicio del modelo: cerrar la vía de abuso concreta, poner puertas según la reversibilidad y dejar evidencia de cada obligación.",
+ why:"Trata de qué control poner y dónde: guardrails, inyección de prompts, priorización de riesgos, humanos en el bucle, cumplimiento normativo y sesgo. Las opciones malas suelen confiar en el prompt o en la confianza del modelo; las buenas cambian la arquitectura.",
+ flow:["Entrada","Validación","System prompt","Permisos de herramientas","Filtro de salida","Revisión humana"],
+ flowCap:"Las capas donde puede ir un control. Elige la que cierra la vía concreta.",
+ ideas:[
+  ["Guardrails en capas","Validación de entrada, system prompt, permisos de herramientas, filtrado de salida y revisión humana. Elige la capa que cierra la vía de abuso concreta y deja intacto el uso legítimo. Bloquearlo todo no es una respuesta válida."],
+  ["Inyección de prompts","Enumera cada canal no fiable: emails, páginas web, documentos recuperados, respuestas de herramientas y servidores MCP, Skills de terceros. No pongas herramientas peligrosas en contextos que leen contenido no fiable. Usa allowlists de herramientas y destinos, confirmación para acciones sensibles, y verifica y fija las versiones de Skills y servidores MCP. Marcar el contenido como datos ayuda, pero nunca basta por sí solo."],
+  ["Priorizar riesgos","Exposición = probabilidad × impacto × alcance. Repasa la superficie de ataque, los modos de fallo, el agotamiento de tokens y cuotas (presupuestos, máximo de iteraciones, límites por usuario) y la cadena de suministro (dependencias fijadas, servidores verificados). Gana el riesgo más expuesto en ese escenario, no el más dramático."],
+  ["Humano en el bucle","Puertas deterministas antes de ejecutar acciones irreversibles o de alto impacto. Lo reversible se ejecuta y se audita después. Sin puertas en lecturas, sin umbrales de confianza del modelo y sin una puerta en cada paso, porque eso produce fatiga de aprobación."],
+  ["Controles de cumplimiento","Residencia → superficie o región. Retención → mínima o ZDR. Datos sensibles → detectar y enmascarar PII antes del modelo y de los logs. Trazabilidad → auditoría que separa la recomendación del modelo y la decisión humana. Multi-cliente → aislar datos, índices, cachés y credenciales. Elige el conjunto que deja evidencia de la obligación."],
+  ["Sesgo","De datos → reequilibrar o ampliar los datos. De redacción del prompt → neutralizar redacción y ejemplos, con pruebas contrafactuales. De diseño de la evaluación → corregir el conjunto o la métrica. Mide la disparidad por grupo. Quitar el atributo protegido no basta, porque quedan variables sustitutas."]],
+ dec:[
+  ["Lee contenido no fiable y puede actuar","Separar privilegios."],
+  ["La acción es irreversible","Puerta previa determinista."],
+  ["Hay que demostrarlo al auditor","El control que deja evidencia, no una política escrita."],
+  ["Residencia o retención","Son cosas distintas: región frente a tiempo."],
+  ["Hay sesgo","Corregir en el origen y medir por grupo."]],
+ terms:[["guardrail","Control que limita lo que el sistema puede hacer o decir."],["indirect prompt injection","Instrucciones maliciosas escondidas en contenido que el agente lee."],["allowlist","Lista de lo permitido; todo lo demás se deniega."],["exfiltration","Sacar datos hacia un destino no autorizado."],["supply chain","Dependencias de terceros: Skills, servidores MCP, librerías."],["human-in-the-loop","Una persona aprueba antes de que se ejecute la acción."],["approval fatigue","Aprobar sin mirar por exceso de peticiones."],["PII redaction","Enmascarar datos personales."],["audit trail","Rastro de auditoría de quién decidió qué."],["counterfactual testing","Cambiar solo el atributo sensible y comparar resultados."]],
+ check:[
+  ["Un agente lee las webs de los proveedores y puede emitir pedidos. Una web esconde instrucciones. ¿Control principal?","Separar el agente que navega del que puede comprar, o quitar la capacidad de compra en ese contexto, con confirmación y allowlist de destinos."],
+  ["Un flujo lee facturas, propone pagos y los ejecuta. ¿Dónde pones la revisión humana?","Justo antes de ejecutar el pago, que es irreversible. Leer y proponer no necesitan puerta."],
+  ["Un modelo de scoring muestra disparidad entre grupos y alguien propone quitar el campo de género. ¿Es suficiente?","No. Las variables sustitutas mantienen el sesgo. Hay que medir por grupo y corregir en los datos o en el diseño."]],
+ lesson:"#l-5-0"},
+
+{id:"d6", tag:"D6", n:6, c:"var(--d6)", title:"Stakeholders y ciclo de vida", w:"7%", short:"Stakeholders",
+ gist:"Nunca prometer certezas sobre un sistema probabilístico; dejar por escrito los trade-offs, el riesgo residual y el runbook de las 3 de la mañana.",
+ why:"Pocas preguntas, pero fáciles de ganar: detectar compromisos imposibles en requisitos o SLAs, redactar bien una decisión de arquitectura (ADR) y entregar el sistema a operaciones sin dejar huecos.",
+ flow:["Requisito","Compromiso medible","Decisión documentada (ADR)","Traspaso a operaciones"],
+ flowCap:"De lo que pide el cliente a lo que puede operar otro equipo.",
+ ideas:[
+  ["Compromisos insostenibles","100% de precisión, determinismo, cero alucinaciones o latencias que el tier no alcanza. Sustitúyelos por precisión medida por segmento sobre un conjunto acordado, una ruta de escalado humano para los fallos y un método de medición en producción pactado."],
+  ["ADR: decisiones de arquitectura","Contexto, decisión, alternativas consideradas, consecuencias, riesgo residual y disparadores de revisión. Nombra la restricción del stakeholder y cómo la trata la decisión. Usa lenguaje medido («observado en la evaluación»), nunca garantías sobre el comportamiento del modelo."],
+  ["Traspaso completo","Runbooks (429, caída, fallback, rollback de prompt o modelo, kill switch), umbrales de alerta, versiones de modelo fijadas y calendario de retiradas, cuotas, rotación de secretos, dependencias MCP, supuestos de volumen y distribución, y dueños de evaluaciones, prompts y escalados."]],
+ dec:[
+  ["«Guarantee», «100%», «never» sobre el modelo","Reformular como medido por segmento + escalado humano."],
+  ["Un ADR sin trade-off","Le falta lo esencial: alternativas, consecuencias y riesgo residual."],
+  ["Entrega a operaciones","Que puedan operar sin el equipo original a las 3 de la mañana."]],
+ terms:[["SLA","Acuerdo de nivel de servicio."],["ADR","Architecture Decision Record: registro de una decisión de arquitectura."],["residual risk","Riesgo que queda después de los controles."],["review trigger","Condición que obliga a revisar la decisión."],["runbook","Manual de operación ante incidencias."],["kill switch","Interruptor para parar el sistema rápidamente."],["on-call","Guardia de operaciones."],["owner","Dueño responsable de una pieza."]],
+ check:[
+  ["El cliente quiere «cero alucinaciones» en el contrato. ¿Qué propones?","Precisión medida por segmento en un conjunto acordado, citas verificables y escalado humano para los fallos."],
+  ["¿Qué le falta a un ADR que solo dice «elegimos Opus porque es el mejor»?","Alternativas, trade-offs (coste y latencia), riesgo residual, la restricción del stakeholder y cuándo revisarlo."],
+  ["Operaciones recibe el sistema. ¿Qué tres cosas no pueden faltar?","El runbook de incidencias (429, caída, rollback, kill switch), las versiones fijadas con su calendario de retiradas y dueños claros."]],
+ lesson:"#l-6-0"},
+
+{id:"d7", tag:"D7", n:7, c:"var(--d7)", title:"Productividad de desarrollo", w:"8%", short:"Dev",
+ gist:"Seguridad central, comodidad local: managed settings y hooks imponen, y una persona responde de cada línea que se fusiona.",
+ why:"Trata de cómo una organización despliega Claude Code a muchos equipos: empaquetar y distribuir flujos de trabajo, configurar permisos y CI, y mantener la responsabilidad humana sobre el código generado.",
+ flow:["Plugin","Marketplace","Managed settings","Proyecto y usuario","CI headless","PR con revisión humana"],
+ flowCap:"De cómo se distribuye una forma de trabajar a cómo se fusiona el código.",
+ ideas:[
+  ["Empaquetar y distribuir","Un plugin agrupa skills, hooks, subagentes, comandos y configuración MCP. Un marketplace lo distribuye y lo versiona. Los managed settings imponen lo que debe cumplirse siempre: permisos denegados, hooks obligatorios, marketplaces permitidos. Las preferencias se quedan en cada equipo."],
+  ["Precedencia de configuración","Managed > línea de comandos > proyecto local > proyecto compartido > usuario. Lo que impone la organización no lo puede saltar nadie."],
+  ["Modos de permisos","default (pregunta), acceptEdits (aprueba ediciones), plan (solo lectura), auto (aprueba un clasificador), dontAsk (deniega lo que no está preaprobado; ideal en CI) y bypassPermissions (solo en un sandbox aislado). Los hooks PreToolUse bloquean acciones de forma determinista."],
+  ["CI desatendido","Claude Code sin interfaz (claude -p) con una lista de herramientas permitidas y credenciales acotadas."],
+  ["Responsabilidad sobre el código","Una persona con nombre revisa y aprueba cada cambio. La revisión de PR, los tests y la CI se aplican igual que siempre. La revisión con IA complementa, no sustituye. Los estándares compartidos viven en configuración versionada (CLAUDE.md, .claude/settings.json)."]],
+ dec:[
+  ["Debe cumplirse siempre en todos los equipos","Managed settings, no un README."],
+  ["CI desatendido","dontAsk + herramientas permitidas + hooks; nunca bypassPermissions en una máquina compartida."],
+  ["Código generado por IA","Lo aprueba una persona."]],
+ terms:[["plugin","Paquete de skills, hooks, subagentes, comandos y MCP."],["marketplace","Catálogo desde el que se instalan y versionan plugins."],["managed settings","Configuración de la organización con máxima precedencia."],["permission modes","Cómo decide Claude Code si ejecutar una acción."],["PreToolUse hook","Script que se ejecuta antes de usar una herramienta y puede bloquearla."],["headless","Sin interfaz, por ejemplo en CI."],["allowed tools","Lista de herramientas permitidas."],["CLAUDE.md","Instrucciones de proyecto versionadas."]],
+ check:[
+  ["Seguridad quiere que ningún desarrollador use un servidor MCP no aprobado. ¿Dónde se configura?","En los managed settings, con una lista de servidores o marketplaces permitidos. Tienen la máxima precedencia."],
+  ["¿Qué modo de permisos usas en un pipeline nocturno?","dontAsk con una lista de herramientas permitidas, y hooks para bloquear lo prohibido."],
+  ["Un equipo quiere fusionar automáticamente los PR que aprueba la revisión de Claude. ¿Qué respondes?","Que no: una persona debe revisar y aprobar. La revisión con IA complementa."]],
+ lesson:"#l-7-0"}
+];
+
+const view = document.getElementById("view"), mini = document.getElementById("mini");
+const nRead = () => P.filter(p => RD[p.id]).length;
+
+function drawMini(cur) {
+  mini.innerHTML = P.map(p => `<a href="#${p.id}" style="--c:${p.c}" class="${p.id === cur ? "on" : ""} ${RD[p.id] ? "dn" : ""}" aria-label="${esc(p.title)}">${esc(p.tag)}</a>`).join("");
+}
+
+function home() {
+  drawMini("");
+  view.innerHTML = `<section class="band in">
+   <h1>Primera lectura del temario</h1>
+   <p class="lede">Ocho páginas cortas, una por bloque, para entender de qué va cada parte antes de estudiar las lecciones completas. Cada una tiene la idea central, lo esencial explicado sin jerga, un esquema mental, las reglas de decisión que pregunta el examen, el vocabulario y tres preguntas para comprobar que lo has entendido.</p>
+   <div class="route">${P.map(p => `<a class="stn ${RD[p.id] ? "dn" : ""}" href="#${p.id}" style="--c:${p.c}"><i>${esc(p.tag)}</i><span><b>${esc(p.short)}</b><small>${esc(p.w)}</small></span></a>`).join("")}</div>
+   <p style="color:var(--mut)">Has leído ${nRead()} de ${P.length} páginas.</p>
+   <div class="howto">
+    <div><b>Orden.</b> De izquierda a derecha: los fundamentos primero, luego los dominios del 1 al 7. Este orden va de lo general a lo concreto; el de la guía de trucos va por peso en el examen.</div>
+    <div><b>Tiempo.</b> Entre 10 y 15 minutos por página. Todo el recorrido cabe en dos tardes.</div>
+    <div><b>Cómo leer.</b> Primero la idea central y el esquema; después las ideas clave. Al final, intenta responder las tres preguntas antes de abrirlas.</div>
+    <div><b>Después.</b> Cada página enlaza a la lección completa del portal (en inglés) y a la guía de trucos para entrenar.</div>
+   </div>
+   <div class="nav"><span></span><a class="btn pri" href="#f">Empezar por los fundamentos →</a></div>
+  </section>`;
+}
+
+function page(i) {
+  const p = P[i], prev = P[i - 1], next = P[i + 1];
+  drawMini(p.id);
+  view.innerHTML = `<article class="band in hd" style="--c:${p.c}">
+   <div class="kick"><span class="w">${esc(p.tag)} · ${esc(p.w)}</span><span>Página ${i + 1} de ${P.length}</span></div>
+   <h1 style="margin-top:12px">${esc(p.title)}</h1>
+   <p class="gist">${esc(p.gist)}</p>
+   <p>${esc(p.why)}</p>
+   <div class="flow" role="img" aria-label="${esc(p.flowCap)}">${p.flow.map(x => `<div>${esc(x)}</div>`).join("<span>→</span>")}</div>
+   <p style="color:var(--mut);font-size:15px">${esc(p.flowCap)}</p>
+   <h2>Lo esencial</h2>
+   <div class="ideas">${p.ideas.map((x, k) => `<div class="idea"><i>${k + 1}</i><div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div></div>`).join("")}</div>
+   <h2>Lo que el examen quiere que decidas</h2>
+   <div class="scroll"><table class="dec"><thead><tr><th>Si el escenario dice…</th><th></th><th>La respuesta va hacia…</th></tr></thead><tbody>${p.dec.map(d => `<tr><td>${esc(d[0])}</td><td>→</td><td><b>${esc(d[1])}</b></td></tr>`).join("")}</tbody></table></div>
+   <h2>Vocabulario</h2>
+   <div class="scroll"><table class="stack"><thead><tr><th>Término</th><th>Qué significa</th></tr></thead><tbody>${p.terms.map(t => `<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td></tr>`).join("")}</tbody></table></div>
+   <h2>Comprueba que lo has entendido</h2>
+   <p style="color:var(--mut)">Piensa tu respuesta antes de abrir cada pregunta.</p>
+   ${p.check.map(c => `<details><summary>${esc(c[0])}</summary><p>${esc(c[1])}</p></details>`).join("")}
+   <div class="links"><a href="${PORTAL}${p.lesson}" target="_blank" rel="noopener">Lección completa en el portal ↗</a><a href="${GUIDE}" target="_blank" rel="noopener">Entrenar con la guía de trucos ↗</a></div>
+   <label class="done"><input type="checkbox" id="rd" ${RD[p.id] ? "checked" : ""}> He leído y entendido esta página</label>
+   <div class="nav">${prev ? `<a class="btn" href="#${prev.id}">← ${esc(prev.title)}</a>` : `<a class="btn" href="#inicio">← Inicio</a>`}${next ? `<a class="btn pri" href="#${next.id}">${esc(next.title)} →</a>` : `<a class="btn pri" href="#inicio">Volver al recorrido</a>`}</div>
+  </article>`;
+}
+
+function render() {
+  const h = (location.hash || "#inicio").slice(1);
+  const i = P.findIndex(p => p.id === h);
+  if (i >= 0) page(i); else home();
+}
+view.addEventListener("change", e => { if (e.target.id === "rd") { const h = (location.hash || "").slice(1); RD[h] = e.target.checked; save(); drawMini(h); } });
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+render();
+}
+</script>
+</body>
+</html>

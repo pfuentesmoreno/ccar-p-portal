@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-P official syllabus (offline)</title>
+<link rel="stylesheet" href="assets/viewer.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu" id="menuBtn" aria-label="Show navigation" aria-expanded="false">☰</button>
+  <a class="brand" href="#home"><span>CCAR-P</span> Official syllabus</a>
+  <form class="search" id="searchForm" role="search">
+    <input id="q" type="search" placeholder="Search the syllabus…" aria-label="Search the syllabus" autocomplete="off">
+    <label class="ft"><input type="checkbox" id="fulltext"> full text</label>
+  </form>
+  <a class="back" href="../index.html">← Portal</a>
+  <button class="theme" id="themeBtn" aria-label="Toggle theme">◐</button>
+</header>
+<div class="layout">
+  <aside class="side" id="side">
+    <nav class="srcs" id="srcs" aria-label="Sources"></nav>
+    <input class="filter" id="filter" type="search" placeholder="Filter titles…" aria-label="Filter page titles">
+    <div class="tree" id="tree"></div>
+  </aside>
+  <main class="main" id="main" tabindex="-1"><p>Loading…</p></main>
+  <aside class="toc" id="toc" aria-label="On this page"></aside>
+</div>
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="assets/viewer.js"></script>
+<script src="nav.js" onerror="document.getElementById('main').innerHTML='<p><code>nav.js</code> is missing: run <code>python -I tools/build_temario.py</code>.</p>'"></script>
+<script>TEMARIO.start();</script>
+</body>
+</html>

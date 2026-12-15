@@ -1,0 +1,246 @@
+<svg width="848" height="552" viewBox="0 0 848 552" xmlns="http://www.w3.org/2000/svg" lang="en" role="group" aria-label="Enterprise Frontier Safeguards (EFS), Anthropic managed, and Legacy ZDR compared. EFS and Anthropic managed both offer Claude's most capable models and automated safety monitoring, run by Anthropic. With EFS, Sealed Safety Data goes to your bucket and your team reviews Safety Cases. On Anthropic managed, it goes to Anthropic-managed storage and a small, specialized team at Anthropic can review what automated safety monitoring finds. You can use your own key with both, and Anthropic strongly recommends one with EFS. On Claude Platform, Enterprise Data Controls lets you turn off Anthropic Human Review on Anthropic managed, so that your team reviews Safety Cases instead. Your own key on Anthropic managed is also part of Enterprise Data Controls. EFS and Legacy ZDR are both Zero Data Retention. Legacy ZDR has limited model and capability access, data not retained, and no automated safety monitoring.">
+<style>
+/* Type: the page's fonts when the page inlines this diagram; the listed fallbacks otherwise */
+.sans { font-family: var(--cds-font-sans, "Anthropic Sans", system-ui, -apple-system, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif); }
+.label.mono, .mono, .label code { font-family: var(--cds-font-mono, ui-monospace, Menlo, monospace); }
+.title { font-size: 15px; }
+.sub { font-size: 13.5px; }
+.small { font-size: 12.5px; }
+.bold { font-weight: 600; font-variation-settings: var(--cds-font-wght-bold, normal); }
+.medium { font-weight: 500; font-variation-settings: var(--cds-font-wght-medium, normal); }
+/* Colors: the docs theme's variables, with the light values as fallbacks. Orange = the Enterprise Frontier Safeguards column. */
+.primary { fill: var(--cds-text-primary, #0b0b0b); }
+.secondary { fill: var(--cds-text-secondary, #52514e); }
+.accent { fill: var(--cds-text-tint-orange, #863311); }
+.label.primary { color: var(--cds-text-primary, #0b0b0b); }
+.label.secondary { color: var(--cds-text-secondary, #52514e); }
+.label.accent { color: var(--cds-text-tint-orange, #863311); }
+.line { fill: none; stroke: var(--cds-border-stronger, #9c9c9b); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.zone { fill: var(--cds-alpha-1, #f0f0ef); stroke: none; }
+.yours-zone { fill: var(--cds-bg-tint-orange-opaque, #f7d8cb); fill-opacity: 0.38; stroke: none; }
+/* Labels are HTML text in an area, so that a longer translation wraps inside it */
+:where(foreignObject) { overflow: visible; }
+.area { box-sizing: border-box; width: 100%; height: 100%; display: flex; align-items: center; padding: 4px 6px; }
+.area.center { justify-content: center; text-align: center; }
+.area.start { justify-content: flex-start; text-align: start; }
+.area.end { justify-content: flex-end; text-align: end; }
+.area.top { align-items: flex-start; }
+.area.pad-0 { padding: 0; }
+/* labels stacked in one area: the alignment classes swap axes */
+.area.column { flex-direction: column; gap: 2px; justify-content: center; }
+.area.column.start { align-items: flex-start; }
+.area.column.center { align-items: center; }
+.area.column.end { align-items: flex-end; }
+.area.column.top { justify-content: flex-start; }
+.label { line-height: 1.3; overflow-wrap: anywhere; }
+.label:not(:lang(en)) { hyphens: auto; hyphenate-limit-chars: 10 5 5; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; }
+.label:not(:lang(en)):not(.balance) { text-wrap: pretty; }
+@supports not (text-wrap: pretty) { .label:not(:lang(en)) { hyphens: manual; } .label:not(:lang(en)):not(.balance) { text-wrap: balance; } }
+.label .mono, .label .code, .label code { hyphens: none; overflow-wrap: normal; }
+.label code { color: inherit; background: none; border: 0; border-radius: 0; padding: 0; white-space: inherit; font-size: 0.92em; }
+.label:is(:lang(ja), :lang(ko), :lang(zh)) { word-break: keep-all; }
+:is(:lang(ja), :lang(ko), :lang(zh)) { font-style: normal !important; }
+.balance { text-wrap: balance; }
+
+.quiet { fill: none; stroke: var(--cds-border, #e4e4e3); stroke-width: 1; }
+.rule { fill: none; stroke: var(--cds-border, #e4e4e3); stroke-width: 1; }
+.rule.efs { stroke: var(--cds-clay, #d97757); stroke-opacity: 0.3; }
+.efs-edge { fill: none; stroke: var(--cds-clay, #d97757); stroke-opacity: 0.55; stroke-width: 1; }
+.pill { border: 1px solid var(--cds-border-strong, #cfcfce); border-radius: 11px; padding: 1px 10px; }
+.pill.accent { border-color: var(--cds-clay, #d97757); }
+.dashed { stroke-dasharray: 4 3; stroke: var(--cds-border-stronger, #9c9c9b); }
+</style>
+<g aria-hidden="true">
+<rect class="yours-zone" x="174" y="6" width="218" height="540" rx="14"/>
+<rect class="efs-edge" x="174.5" y="6.5" width="217" height="539" rx="13.5"/>
+<rect class="zone" x="400" y="6" width="218" height="540" rx="14"/>
+<rect class="quiet" x="626.5" y="6.5" width="217" height="539" rx="13.5"/>
+<path class="rule" d="M4 98.5H168"/>
+<path class="rule efs" d="M184 98.5H382"/>
+<path class="rule" d="M410 98.5H608"/>
+<path class="rule" d="M636 98.5H834"/>
+<path class="rule" d="M4 162.5H168"/>
+<path class="rule efs" d="M184 162.5H382"/>
+<path class="rule" d="M410 162.5H608"/>
+<path class="rule" d="M636 162.5H834"/>
+<path class="rule" d="M4 270.5H168"/>
+<path class="rule efs" d="M184 270.5H382"/>
+<path class="rule" d="M410 270.5H608"/>
+<path class="rule" d="M636 270.5H834"/>
+<path class="rule" d="M4 342.5H168"/>
+<path class="rule efs" d="M184 342.5H382"/>
+<path class="rule" d="M636 342.5H834"/>
+<path class="rule" d="M4 446.5H168"/>
+<path class="rule efs" d="M184 446.5H382"/>
+<path class="rule" d="M636 446.5H834"/>
+<path class="quiet dashed" d="M595 346.5H599.5a10 10 0 0 1 10 10V526.5a10 10 0 0 1 -10 10H418.5a10 10 0 0 1 -10 -10V356.5a10 10 0 0 1 10 -10H423"/>
+<path class="rule" d="M422 446.5H596"/>
+</g>
+<g role="list" aria-label="The three cards">
+<g role="listitem">
+<foreignObject x="180" y="18" width="206" height="42">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans title bold balance accent">Enterprise Frontier Safeguards</span>
+  </div>
+</foreignObject>
+<foreignObject x="180" y="60" width="206" height="26">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans small pill accent medium">ZDR</span>
+  </div>
+</foreignObject>
+</g>
+<g role="listitem">
+<foreignObject x="406" y="18" width="206" height="42">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans title bold balance primary">Anthropic managed</span>
+  </div>
+</foreignObject>
+<foreignObject x="406" y="60" width="206" height="26">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans small pill secondary">Default</span>
+  </div>
+</foreignObject>
+</g>
+<g role="listitem">
+<foreignObject x="632" y="18" width="206" height="42">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans title bold balance secondary">Legacy ZDR</span>
+  </div>
+</foreignObject>
+</g>
+</g>
+<g role="list" aria-label="How the cards differ">
+<g role="listitem">
+<g aria-hidden="true">
+<path class="secondary" transform="translate(4 121) scale(0.5625)" d="M13.92 30.4L14.368 28.416L14.88 25.856L15.296 23.808L15.68 21.28L15.904 20.448L15.872 20.384L15.712 20.416L13.792 23.04L10.88 26.976L8.576 29.408L8.032 29.632L7.072 29.152L7.168 28.256L7.712 27.488L10.88 23.424L12.8 20.896L14.048 19.456L14.016 19.264H13.952L5.504 24.768L4 24.96L3.328 24.352L3.424 23.36L3.744 23.04L6.272 21.28L12.576 17.76L12.672 17.44L12.576 17.28H12.256L11.2 17.216L7.616 17.12L4.512 16.992L1.472 16.832L0.704 16.672L0 15.712L0.064 15.232L0.704 14.816L1.632 14.88L3.648 15.04L6.688 15.232L8.896 15.36L12.16 15.712H12.672L12.736 15.488L12.576 15.36L12.448 15.232L9.28 13.12L5.888 10.88L4.096 9.568L3.136 8.896L2.656 8.288L2.464 6.944L3.328 5.984L4.512 6.08L4.8 6.144L5.984 7.072L8.512 9.024L11.84 11.488L12.32 11.872L12.544 11.744V11.648L12.32 11.296L10.528 8.032L8.608 4.704L7.744 3.328L7.52 2.496C7.43467 2.208 7.392 1.888 7.392 1.536L8.384 0.192001L8.928 0L10.272 0.192001L10.816 0.672001L11.648 2.56L12.96 5.536L15.04 9.568L15.648 10.784L15.968 11.872L16.096 12.224H16.32V12.032L16.48 9.728L16.8 6.944L17.12 3.36L17.216 2.336L17.728 1.12L18.72 0.480001L19.488 0.832001L20.128 1.76L20.032 2.336L19.68 4.8L18.912 8.672L18.432 11.296H18.72L19.04 10.944L20.352 9.216L22.56 6.464L23.52 5.376L24.672 4.16L25.408 3.584H26.784L27.776 5.088L27.328 6.656L25.92 8.448L24.736 9.952L23.04 12.224L22.016 14.048L22.112 14.176H22.336L26.144 13.344L28.224 12.992L30.656 12.576L31.776 13.088L31.904 13.6L31.456 14.688L28.832 15.328L25.76 15.936L21.184 17.024L21.12 17.056L21.184 17.152L23.232 17.344L24.128 17.408H26.304L30.336 17.696L31.392 18.4L32 19.232L31.904 19.904L30.272 20.704L28.096 20.192L22.976 18.976L21.248 18.56H20.992V18.688L22.464 20.128L25.12 22.528L28.48 25.632L28.64 26.4L28.224 27.04L27.776 26.976L24.832 24.736L23.68 23.744L21.12 21.6H20.96V21.824L21.536 22.688L24.672 27.392L24.832 28.832L24.608 29.28L23.776 29.568L22.912 29.408L21.056 26.848L19.168 23.936L17.632 21.344L17.472 21.472L16.544 31.136L16.128 31.616L15.168 32L14.368 31.392L13.92 30.4Z"/>
+</g>
+<foreignObject x="28" y="102" width="140" height="56">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area start pad-0">
+    <span class="label sans sub primary medium balance">Models</span>
+  </div>
+</foreignObject>
+<foreignObject x="180" y="102" width="206" height="56">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans sub balance bold primary">Claude's most capable models</span>
+  </div>
+</foreignObject>
+<foreignObject x="406" y="102" width="206" height="56">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans sub balance primary">Claude's most capable models</span>
+  </div>
+</foreignObject>
+<foreignObject x="632" y="102" width="206" height="56">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans sub balance secondary">Limited model and capability access</span>
+  </div>
+</foreignObject>
+</g>
+<g role="listitem">
+<g aria-hidden="true">
+<path class="secondary" transform="translate(4 207) scale(0.75)" d="M18.57 4.3Q19.4 4.54 19.9 5.23Q20.4 5.91 20.4 6.74V11.4Q20.4 13.38 19.71 14.93Q19.02 16.49 17.88 17.7Q16.73 18.9 15.29 19.84Q13.85 20.78 12.33 21.52Q12 21.7 11.67 21.52Q10.15 20.78 8.71 19.84Q7.27 18.9 6.12 17.7Q4.98 16.49 4.29 14.93Q3.6 13.38 3.6 11.4V6.74Q3.6 5.91 4.1 5.23Q4.6 4.54 5.43 4.3L11.79 2.43Q12 2.36 12.21 2.43ZM18.15 5.73 11.79 3.86Q12 3.93 12.21 3.86L5.85 5.73Q5.52 5.82 5.32 6.11Q5.11 6.4 5.11 6.74V11.4Q5.11 13.02 5.65 14.31Q6.18 15.6 7.16 16.64Q8.14 17.68 9.47 18.55Q10.79 19.42 12.33 20.19Q12 20.01 11.67 20.19Q13.21 19.42 14.53 18.55Q15.86 17.68 16.84 16.64Q17.82 15.6 18.35 14.31Q18.89 13.02 18.89 11.4V6.74Q18.89 6.4 18.68 6.11Q18.48 5.82 18.15 5.73ZM12.9 13.14 13.98 12.06 15.83 13.93Q16.05 14.14 16.05 14.46Q16.05 14.78 15.82 14.98Q15.62 15.21 15.3 15.21Q14.98 15.21 14.77 14.99ZM15.09 10.44Q15.09 11.49 14.57 12.35Q14.05 13.21 13.19 13.73Q12.32 14.25 11.28 14.25Q10.23 14.25 9.37 13.73Q8.51 13.21 7.99 12.35Q7.47 11.48 7.47 10.44Q7.47 9.39 7.99 8.53Q8.51 7.67 9.37 7.15Q10.24 6.63 11.28 6.63Q12.33 6.63 13.19 7.15Q14.05 7.67 14.57 8.53Q15.09 9.4 15.09 10.44ZM13.59 10.44Q13.59 9.81 13.28 9.28Q12.98 8.75 12.45 8.44Q11.92 8.13 11.28 8.13Q10.65 8.13 10.12 8.44Q9.59 8.74 9.28 9.27Q8.97 9.8 8.97 10.44Q8.97 11.07 9.28 11.6Q9.58 12.13 10.11 12.44Q10.64 12.75 11.28 12.75Q11.91 12.75 12.44 12.44Q12.97 12.14 13.28 11.61Q13.59 11.08 13.59 10.44Z"/>
+</g>
+<foreignObject x="28" y="166" width="140" height="100">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area start pad-0">
+    <span class="label sans sub primary medium balance">Checked by</span>
+  </div>
+</foreignObject>
+<foreignObject x="180" y="166" width="206" height="100">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0 column">
+    <span class="label sans sub balance bold primary">Automated safety monitoring, run by Anthropic</span>
+  </div>
+</foreignObject>
+<foreignObject x="406" y="166" width="206" height="100">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0 column">
+    <span class="label sans sub balance primary">Automated safety monitoring, run by Anthropic</span>
+  </div>
+</foreignObject>
+<foreignObject x="632" y="166" width="206" height="100">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans sub balance secondary">No automated safety monitoring</span>
+  </div>
+</foreignObject>
+</g>
+<g role="listitem">
+<g aria-hidden="true">
+<path class="secondary" transform="translate(4 297) scale(0.75)" d="M18.89 7.2Q18.89 6.89 19.12 6.67Q19.35 6.46 19.66 6.46Q19.96 6.46 20.18 6.67Q20.4 6.89 20.4 7.2Q20.4 7.67 20.16 8.1Q19.93 8.53 19.54 8.87Q19.18 9.21 18.68 9.46Q18.19 9.71 17.68 9.91Q16.55 10.34 15.09 10.57Q13.64 10.8 12 10.8Q10.36 10.8 8.91 10.57Q7.45 10.34 6.32 9.91Q5.81 9.71 5.32 9.46Q4.82 9.21 4.46 8.87Q4.07 8.53 3.84 8.1Q3.6 7.67 3.6 7.2Q3.6 6.89 3.82 6.67Q4.04 6.46 4.35 6.46Q4.65 6.46 4.88 6.67Q5.11 6.89 5.11 7.2Q5.11 7.29 5.18 7.42Q5.24 7.55 5.46 7.74Q5.67 7.93 6.01 8.13Q6.36 8.33 6.86 8.52Q7.81 8.86 9.14 9.08Q10.47 9.29 12 9.29Q13.53 9.29 14.86 9.08Q16.19 8.86 17.14 8.52Q17.65 8.33 17.99 8.13Q18.33 7.93 18.54 7.74Q18.76 7.55 18.82 7.42Q18.89 7.29 18.89 7.2ZM20.4 7.2Q20.4 7.51 20.18 7.73Q19.96 7.94 19.65 7.94Q19.35 7.94 19.12 7.73Q18.89 7.51 18.89 7.2Q18.89 7.11 18.82 6.98Q18.76 6.85 18.54 6.66Q18.33 6.47 17.99 6.27Q17.64 6.07 17.14 5.88Q16.19 5.54 14.86 5.32Q13.53 5.11 12 5.11Q10.47 5.11 9.14 5.32Q7.81 5.54 6.86 5.88Q6.35 6.07 6.01 6.27Q5.67 6.47 5.46 6.66Q5.24 6.85 5.18 6.98Q5.11 7.11 5.11 7.2Q5.11 7.51 4.88 7.73Q4.65 7.94 4.34 7.94Q4.04 7.94 3.82 7.73Q3.6 7.51 3.6 7.2Q3.6 6.73 3.84 6.3Q4.07 5.87 4.46 5.53Q4.82 5.19 5.32 4.94Q5.81 4.69 6.32 4.49Q7.45 4.06 8.91 3.83Q10.36 3.6 12 3.6Q13.64 3.6 15.09 3.83Q16.55 4.06 17.68 4.49Q18.19 4.69 18.68 4.94Q19.18 5.19 19.54 5.53Q19.93 5.87 20.16 6.3Q20.4 6.73 20.4 7.2ZM18.89 7.2Q18.89 6.89 19.12 6.67Q19.35 6.46 19.66 6.46Q19.96 6.46 20.18 6.67Q20.4 6.89 20.4 7.2V16.79Q20.4 17.27 20.16 17.7Q19.93 18.13 19.54 18.47Q19.18 18.81 18.68 19.06Q18.19 19.31 17.68 19.51Q16.55 19.94 15.09 20.17Q13.64 20.4 12 20.4Q10.36 20.4 8.91 20.17Q7.45 19.94 6.32 19.51Q5.81 19.31 5.32 19.06Q4.82 18.81 4.46 18.47Q4.07 18.13 3.84 17.7Q3.6 17.27 3.6 16.79V7.2Q3.6 6.89 3.82 6.67Q4.04 6.46 4.35 6.46Q4.65 6.46 4.88 6.67Q5.11 6.89 5.11 7.2V16.8Q5.11 16.89 5.18 17.02Q5.24 17.15 5.46 17.34Q5.67 17.53 6.01 17.73Q6.36 17.93 6.86 18.12Q7.81 18.46 9.14 18.68Q10.47 18.89 12 18.89Q13.53 18.89 14.86 18.68Q16.19 18.46 17.14 18.12Q17.65 17.93 17.99 17.73Q18.33 17.53 18.54 17.34Q18.76 17.15 18.82 17.02Q18.89 16.89 18.89 16.8ZM3.6 12H5.11Q5.11 12.09 5.18 12.22Q5.24 12.35 5.46 12.54Q5.67 12.73 6.01 12.93Q6.36 13.13 6.86 13.32Q7.81 13.66 9.14 13.88Q10.47 14.09 12 14.09Q13.53 14.09 14.86 13.88Q16.19 13.66 17.14 13.32Q17.65 13.13 17.99 12.93Q18.33 12.73 18.54 12.54Q18.76 12.35 18.82 12.22Q18.89 12.09 18.89 12H20.4Q20.4 12.47 20.16 12.9Q19.93 13.33 19.54 13.67Q19.18 14.01 18.68 14.26Q18.19 14.51 17.68 14.71Q16.55 15.14 15.09 15.37Q13.64 15.6 12 15.6Q10.36 15.6 8.91 15.37Q7.45 15.14 6.32 14.71Q5.81 14.51 5.32 14.26Q4.82 14.01 4.46 13.67Q4.07 13.33 3.84 12.9Q3.6 12.47 3.6 12Z"/>
+</g>
+<foreignObject x="28" y="274" width="140" height="64">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area start pad-0 column">
+    <span class="label sans small secondary">Sealed Safety Data</span>
+    <span class="label sans sub primary medium">Stored in</span>
+  </div>
+</foreignObject>
+<foreignObject x="180" y="274" width="206" height="64">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0 column">
+    <span class="label sans sub balance bold primary">Your bucket</span>
+    <span class="label sans small balance secondary">In your cloud account</span>
+  </div>
+</foreignObject>
+<foreignObject x="406" y="274" width="206" height="64">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans sub balance primary">Anthropic-managed storage</span>
+  </div>
+</foreignObject>
+<foreignObject x="632" y="274" width="206" height="64">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans sub balance secondary">Not retained</span>
+  </div>
+</foreignObject>
+</g>
+<g role="listitem">
+<g aria-hidden="true">
+<path class="secondary" transform="translate(4 385) scale(0.75)" d="M12 7.2Q12 8.17 11.51 9Q11.03 9.83 10.2 10.31Q9.37 10.8 8.4 10.8Q7.43 10.8 6.6 10.31Q5.77 9.83 5.29 9Q4.8 8.17 4.8 7.2Q4.8 6.23 5.29 5.4Q5.77 4.57 6.6 4.09Q7.43 3.6 8.4 3.6Q9.37 3.6 10.2 4.09Q11.03 4.57 11.51 5.4Q12 6.23 12 7.2ZM10.51 7.2Q10.51 6.63 10.22 6.15Q9.93 5.67 9.44 5.38Q8.96 5.09 8.4 5.09Q7.83 5.09 7.35 5.38Q6.87 5.67 6.58 6.16Q6.29 6.64 6.29 7.2Q6.29 7.77 6.58 8.25Q6.87 8.73 7.36 9.02Q7.84 9.31 8.4 9.31Q8.97 9.31 9.45 9.02Q9.93 8.73 10.22 8.24Q10.51 7.76 10.51 7.2ZM5.44 20.4 4.41 20.37 3.95 20.27 3.5 20.08 3.16 19.83 2.89 19.54 2.67 19.22 2.5 18.85 2.4 18.39V17.95L2.57 17.11Q2.96 15.48 3.78 14.35Q4.6 13.21 5.79 12.6Q6.97 12 8.4 12Q9.83 12 11.01 12.61Q12.2 13.21 13.02 14.35Q13.84 15.48 14.23 17.1L14.4 17.95V18.39L14.3 18.83L14.13 19.22L13.91 19.54L13.64 19.84L13.32 20.08L12.85 20.28L12.39 20.37L11.9 20.4ZM5.45 18.89 12.23 18.87 12.55 18.8 12.73 18.62 12.87 18.37 12.89 18.1 12.77 17.44Q12.35 15.63 11.23 14.56Q10.12 13.49 8.4 13.49Q6.68 13.49 5.57 14.56Q4.45 15.63 4.03 17.44L3.91 18.1L3.93 18.39L4.07 18.62L4.27 18.8L4.57 18.87ZM19.2 7.8Q19.2 8.63 18.8 9.31Q18.4 9.99 17.71 10.4Q17.03 10.8 16.2 10.8Q15.37 10.8 14.69 10.4Q14.01 10 13.6 9.31Q13.2 8.63 13.2 7.8Q13.2 6.97 13.6 6.29Q14 5.61 14.69 5.2Q15.37 4.8 16.2 4.8Q17.03 4.8 17.71 5.2Q18.39 5.6 18.8 6.29Q19.2 6.97 19.2 7.8ZM17.71 7.8Q17.71 7.19 17.26 6.74Q16.8 6.29 16.2 6.29Q15.59 6.29 15.14 6.74Q14.69 7.2 14.69 7.8Q14.69 8.41 15.14 8.86Q15.6 9.31 16.2 9.31Q16.81 9.31 17.26 8.86Q17.71 8.4 17.71 7.8ZM14.98 13.54Q14.67 13.56 14.43 13.37Q14.19 13.18 14.16 12.87Q14.11 12.56 14.32 12.32Q14.52 12.07 14.83 12.05L15.6 12Q17.03 12 18.21 12.6Q19.4 13.21 20.22 14.35Q21.04 15.48 21.43 17.1L21.6 17.95V18.39L21.5 18.83L21.33 19.22L21.11 19.54L20.84 19.84L20.52 20.08L20.05 20.28L19.59 20.37L16.97 20.4Q16.66 20.4 16.44 20.18Q16.22 19.96 16.22 19.63Q16.22 19.33 16.44 19.11Q16.66 18.89 16.97 18.89L19.43 18.87L19.75 18.8L19.93 18.62L20.07 18.37L20.09 18.1L19.97 17.44Q19.55 15.63 18.43 14.56Q17.32 13.49 15.6 13.49Z"/>
+</g>
+<foreignObject x="28" y="346" width="140" height="96">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area start pad-0">
+    <span class="label sans sub primary medium balance">Who reviews Safety Cases</span>
+  </div>
+</foreignObject>
+<foreignObject x="180" y="346" width="206" height="96">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans sub balance bold primary">Your team</span>
+  </div>
+</foreignObject>
+<foreignObject x="423" y="336.5" width="172" height="20">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0">
+    <span class="label sans small secondary medium" translate="no">Enterprise Data Controls</span>
+  </div>
+</foreignObject>
+<foreignObject x="414" y="352" width="190" height="90">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0 column">
+    <span class="label sans sub balance primary">A small, specialized team at Anthropic</span>
+    <span class="label sans small balance secondary">or your team</span>
+  </div>
+</foreignObject>
+<g aria-hidden="true">
+<path class="line" d="M729 394h12"/>
+</g>
+</g>
+<g role="listitem">
+<g aria-hidden="true">
+<path class="secondary" transform="translate(4 481) scale(0.75)" d="M19.5 14.62Q18.51 15.62 17.25 16.15Q15.99 16.68 14.66 16.72Q13.34 16.75 12.06 16.31Q12.52 16.47 12.85 16.14L11.14 17.84Q10.91 18.07 10.61 18.07H8.26Q8.56 18.07 8.78 17.85Q9 17.63 9 17.33V19.68Q9 19.99 8.79 20.19L7.59 21.37Q7.39 21.6 7.08 21.6H3.14Q2.84 21.6 2.62 21.38Q2.4 21.16 2.4 20.86V16.92Q2.4 16.61 2.63 16.41L7.86 11.15Q7.53 11.49 7.69 11.94Q7.25 10.66 7.29 9.33Q7.32 8.01 7.85 6.75Q8.39 5.49 9.38 4.5Q10.44 3.44 11.74 2.92Q13.05 2.4 14.44 2.4Q15.83 2.4 17.14 2.92Q18.46 3.44 19.5 4.5Q20.56 5.54 21.08 6.86Q21.6 8.17 21.6 9.56Q21.6 10.95 21.08 12.26Q20.56 13.56 19.5 14.62ZM18.45 13.55Q19.28 12.74 19.7 11.71Q20.11 10.67 20.11 9.57Q20.11 8.46 19.7 7.42Q19.28 6.39 18.45 5.55Q17.61 4.72 16.58 4.31Q15.54 3.91 14.44 3.91Q13.33 3.91 12.29 4.31Q11.26 4.72 10.45 5.55Q9.64 6.36 9.22 7.35Q8.81 8.34 8.78 9.39Q8.76 10.43 9.11 11.43Q9.27 11.87 8.94 12.22L3.68 17.46Q3.91 17.23 3.91 16.92V20.86Q3.91 20.55 3.68 20.32Q3.45 20.09 3.14 20.09H7.08Q6.77 20.09 6.54 20.32L7.72 19.14Q7.51 19.37 7.51 19.68V17.33Q7.51 17 7.73 16.78Q7.95 16.56 8.26 16.56H10.61Q10.3 16.56 10.07 16.79L11.78 15.06Q12.13 14.73 12.57 14.89Q13.57 15.24 14.61 15.22Q15.66 15.19 16.65 14.78Q17.64 14.36 18.45 13.55ZM17.04 8.04Q17.04 8.66 16.6 9.11Q16.15 9.55 15.53 9.55Q14.9 9.55 14.47 9.11Q14.04 8.66 14.04 8.04Q14.04 7.42 14.47 6.98Q14.9 6.55 15.53 6.55Q16.15 6.55 16.6 6.98Q17.04 7.42 17.04 8.04Z"/>
+</g>
+<foreignObject x="28" y="450" width="140" height="80">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area start pad-0">
+    <span class="label sans sub primary medium balance">Encrypted using</span>
+  </div>
+</foreignObject>
+<foreignObject x="180" y="450" width="206" height="80">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0 column">
+    <span class="label sans sub balance bold primary">Your key</span>
+    <span class="label sans small balance secondary">(Recommended)</span>
+    <span class="label sans small balance secondary">or Anthropic-managed key</span>
+  </div>
+</foreignObject>
+<foreignObject x="414" y="450" width="190" height="80">
+  <div xmlns="http://www.w3.org/1999/xhtml" class="area center pad-0 column">
+    <span class="label sans sub balance primary">Anthropic-managed key</span>
+    <span class="label sans small balance secondary">or your key</span>
+  </div>
+</foreignObject>
+<g aria-hidden="true">
+<path class="line" d="M729 490h12"/>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,90 @@
+<svg lang="en" width="800" height="336" viewBox="0 0 800 336" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Sequence diagram: the person approves your app at auth.claude.com, then your back end exchanges the one-time code">
+  <desc>Three participants side by side: the customer's browser, your back end, and auth.claude.com, with time running down. The person clicks the link button, and the browser sends the click to your back end. Your back end redirects the browser to Claude's approval page. In the browser, the person signs in to auth.claude.com and approves your app. Then, auth.claude.com redirects the browser back with a one-time code, and the browser delivers the code to your back end. Your back end sends the code to auth.claude.com in the code exchange and gets back the connection ID and OAuth tokens.</desc>
+  <style>
+    /* Type: the page's fonts when the page inlines this diagram; the listed fallbacks otherwise */
+    .sans { font-family: var(--cds-font-sans, "Anthropic Sans", system-ui, -apple-system, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif); }
+    .t13 { font-size: 13px; } .t14 { font-size: 14px; } .t12 { font-size: 12px; }
+    /* Bold text sets its weight axis too: in dark mode the page sets "wght" 360, which overrides font-weight */
+    .bold { font-weight: 600; font-variation-settings: var(--cds-font-wght-bold, normal); }
+    /* Colors: the docs theme's CSS variables when the page inlines this diagram; the light values otherwise */
+    .canvas { fill: var(--cds-surface-1, #fcfcfb); }
+    /* A band is the canvas tinted 3% toward the text color and 4% toward clay: a warm shade darker in light mode, a shade lighter in dark mode */
+    .band { fill: var(--cds-alpha-1, rgba(11, 11, 11, 0.05)); }
+    .who { fill: var(--cds-surface-2, #ffffff); stroke: var(--cds-border-strong, #c8c3b5); stroke-width: 1; }
+    .who-claude { fill: var(--cds-bg-tint-orange-opaque, #f7d8cb); stroke: var(--cds-clay, #d97757); stroke-width: 1.25; }
+    .lifeline { fill: none; stroke: var(--cds-border-strong, #c8c3b5); stroke-width: 1; stroke-dasharray: 1.5 4; stroke-linecap: round; }
+    .lifeline-claude { stroke: var(--cds-clay, #d97757); stroke-opacity: .6; }
+    .arrow { fill: none; stroke: var(--cds-text-secondary, #5e5d59); stroke-width: 1.25; }
+    /* A reply is dashed, so the direction of each exchange does not rest on the arrowhead alone */
+    .reply { stroke-dasharray: 4 3.5; }
+    .arrow-head { fill: none; stroke: var(--cds-text-secondary, #5e5d59); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: var(--cds-surface-2, #ffffff); stroke: var(--cds-text-secondary, #5e5d59); stroke-width: 1.25; }
+    .num { fill: var(--cds-bg-tint-orange-opaque, #f7d8cb); }
+        /* Labels are HTML text in an area, so that a longer translation wraps inside it */
+    :where(foreignObject) { overflow: visible; }
+    .label { line-height: 1.3; overflow-wrap: anywhere; }
+    /* Only translations hyphenate, and only words of 10 or more letters, with 5 on each side of the hyphen. They also try to avoid a single word on their last line. A translated copy has its language on the root. */
+    .label:not(:lang(en)) { hyphens: auto; hyphenate-limit-chars: 10 5 5; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; }
+    .label:not(:lang(en)):not(.balance) { text-wrap: pretty; }
+    /* Firefox has no text-wrap: pretty. There a translation balances its lines instead, which also keeps a single word off its last line, and has no automatic hyphens. */
+    @supports not (text-wrap: pretty) { .label:not(:lang(en)) { hyphens: manual; } .label:not(:lang(en)):not(.balance) { text-wrap: balance; } }
+    .label .mono, .label .code, .label code { hyphens: none; overflow-wrap: normal; }
+    .label code { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; white-space: inherit; }
+    /* Chinese, Japanese and Korean labels break lines only at spaces and punctuation, and at the zero-width spaces that the docs translator adds to Chinese and Japanese text */
+    .label:is(:lang(ja), :lang(ko), :lang(zh)) { word-break: keep-all; }
+    /* Chinese, Japanese and Korean fonts have no italics, so the browser would slant the glyphs. This overrides the diagram's italic classes. */
+    :is(:lang(ja), :lang(ko), :lang(zh)) { font-style: normal !important; }
+    .label.primary { color: var(--cds-text-primary, #0b0b0b); }
+    .label.secondary { color: var(--cds-text-secondary, #52514e); }
+    /* A label that names an English button in quotes: its translations do not hyphenate, so the name stays whole */
+    .area { box-sizing: border-box; width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+    .area.note { justify-content: flex-start; text-align: start; align-items: center; }
+    .area.note.end { justify-content: flex-end; text-align: end; }
+    .area.phase { justify-content: flex-start; text-align: start; align-items: flex-start; }
+    .label { line-height: 1.35; overflow-wrap: anywhere; }
+    .label code, .label .mono { font-family: var(--cds-font-mono, "Anthropic Mono", ui-monospace, monospace); font-size: 12.5px; color: inherit; background: none; border: 0; padding: 0; }
+    .label.primary { color: var(--cds-text-primary, #141413); }
+    .label.secondary { color: var(--cds-text-secondary, #5e5d59); }
+    /* Behind a label that crosses a lifeline, in the band's color, so the lifeline breaks for the words */
+    /* A label over a band hides the lifelines under it: the page's background, then the band's tint on top, so it matches the band */
+    .label.bg { background: var(--cds-surface-1, #fcfcfb); }
+    .label.bg .tint { display: inline-block; background: var(--cds-alpha-1, rgba(11, 11, 11, 0.05)); padding: 0 6px; }
+    .n { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; align-items: center; justify-content: center; background: var(--cds-bg-tint-orange-opaque, #f7d8cb); margin-inline-end: 10px; flex: none; line-height: 1; }
+    .phase .title { padding-top: 1px; text-wrap: balance; }
+    /* Vertically centred label areas; last, so that it wins over the other .area rules */
+    .area.vcenter { align-items: center; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow-head" d="M3 1.5 L9 5 L3 8.5"/></marker>
+  </defs>
+  <rect class="canvas" width="800" height="336" rx="8" aria-hidden="true"/>
+  <g aria-hidden="true">
+    <rect class="band" x="12" y="50" width="776" height="276" rx="10"/>
+    <path class="lifeline" d="M132 44 V326"/>
+    <path class="lifeline" d="M410 44 V326"/>
+    <path class="lifeline lifeline-claude" d="M664 44 V326"/>
+  </g>
+  <g role="list" aria-label="Participants">
+    <g role="listitem">
+      <rect class="who" x="48" y="10" width="168" height="32" rx="16"/>
+      <foreignObject x="48" y="10" width="168" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="area vcenter"><span class="label sans t14 bold primary">Customer’s browser</span></div></foreignObject>
+    </g>
+    <g role="listitem">
+      <rect class="who" x="337" y="10" width="146" height="32" rx="16"/>
+      <foreignObject x="337" y="10" width="146" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="area vcenter"><span class="label sans t14 bold primary">Your back end</span></div></foreignObject>
+    </g>
+    <g role="listitem">
+      <rect class="who-claude" x="588" y="10" width="152" height="32" rx="16"/>
+      <foreignObject x="588" y="10" width="152" height="32"><div xmlns="http://www.w3.org/1999/xhtml" class="area vcenter"><span class="label sans t14 bold primary">auth.claude.com</span></div></foreignObject>
+    </g>
+  </g>
+  <g role="list" aria-label="Steps">
+        <g role="listitem"><path class="arrow" d="M133.5 84 H408.5" marker-end="url(#head)" aria-hidden="true"/><foreignObject x="138" y="54" width="266" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="area"><span class="label sans t13 primary">Clicks the link button</span></div></foreignObject></g>
+        <g role="listitem"><path class="arrow reply" d="M408.5 130 H133.5" marker-end="url(#head)" aria-hidden="true"/><foreignObject x="138" y="88" width="266" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="area"><span class="label sans t13 primary">Redirects to Claude’s approval page</span></div></foreignObject></g>
+        <g role="listitem"><path class="arrow" d="M133.5 168 H662.5" marker-end="url(#head)" aria-hidden="true"/><foreignObject x="138" y="126" width="520" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="area"><span class="label sans t13 primary bg"><span class="tint">Signs in and approves your app</span></span></div></foreignObject></g>
+        <g role="listitem"><path class="arrow reply" d="M662.5 206 H133.5" marker-end="url(#head)" aria-hidden="true"/><foreignObject x="138" y="164" width="520" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="area"><span class="label sans t13 primary bg"><span class="tint">Redirects back with a one-time code</span></span></div></foreignObject></g>
+        <g role="listitem"><path class="arrow" d="M133.5 244 H408.5" marker-end="url(#head)" aria-hidden="true"/><foreignObject x="138" y="202" width="266" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="area"><span class="label sans t13 primary">Delivers the code</span></div></foreignObject></g>
+        <g role="listitem"><path class="arrow" d="M411.5 282 H662.5" marker-end="url(#head)" aria-hidden="true"/><foreignObject x="416" y="240" width="242" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="area"><span class="label sans t13 primary">Exchanges the code</span></div></foreignObject></g>
+        <g role="listitem"><path class="arrow reply" d="M662.5 310 H411.5" marker-end="url(#head)" aria-hidden="true"/><foreignObject x="416" y="268" width="242" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="area"><span class="label sans t13 primary">Connection ID and OAuth tokens</span></div></foreignObject></g>
+  </g>
+</svg>

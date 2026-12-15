@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-P · Resumen para aprobar (sábana)</title>
+<style>
+/* VOICE: a dense one-page study sheet; scannable, every line earns its place
+   LAYOUT: floating index left (drawer on mobile), long sheet centre, reading progress bar on top */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#5a6268,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb3d4);--pan:light-dark(#e3ecf0,#18262e);--pan2:light-dark(#f3f7f9,#142028);--rule:light-dark(#cfd9de,#2a3a44);--ok:light-dark(#1d7a46,#5fd08f);--warn:light-dark(#9a5b00,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Inter,system-ui,sans-serif}
+a{color:var(--sl)}
+:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--red);z-index:40}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;height:52px;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .brand{font-weight:700;white-space:nowrap;color:var(--ink);text-decoration:none}
+.top .brand span{background:var(--red);color:#fff;padding:4px 8px;margin-right:6px}
+.top .sp{flex:1}
+.top a.lnk{font-size:14px;text-decoration:none;white-space:nowrap}
+.top button{min-height:36px;min-width:36px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+#tocBtn{display:none}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1400px;margin:0 auto}
+nav.toc{position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);overflow:auto;padding:16px 12px 40px;border-right:1px solid var(--rule);font-size:13.5px}
+nav.toc input{width:100%;min-height:34px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--pan2);color:var(--ink);font:inherit;margin-bottom:10px}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:3px;line-height:1.3}
+nav.toc a.l2{font-weight:700;margin-top:8px}
+nav.toc a.l3{padding-left:18px;color:var(--mut)}
+nav.toc a:hover{background:var(--pan)}
+nav.toc a.on{background:var(--pan);box-shadow:inset 3px 0 0 var(--red);color:var(--ink)}
+main{padding:24px clamp(16px,4vw,56px) 120px;max-width:980px}
+main h1{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:.2em 0 .3em;letter-spacing:-.01em}
+main h2{font-size:27px;margin:2.2em 0 .5em;padding-top:14px;border-top:3px solid var(--ink)}
+main h3{font-size:19px;margin:1.6em 0 .4em;padding-left:10px;border-left:4px solid var(--sl)}
+main h4{font-size:16px;margin:1.2em 0 .3em}
+main p,main li{max-width:78ch}
+main li{margin:.2em 0}
+main code{font:14px Consolas,ui-monospace,monospace;background:var(--pan);padding:1px 5px;border-radius:3px}
+main pre{background:var(--pan2);border:1px solid var(--rule);border-radius:5px;padding:10px 12px;overflow:auto}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;display:block;overflow-x:auto;margin:10px 0 16px;font-size:14.5px}
+main th,main td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}
+main th{background:var(--pan2)}
+main blockquote{margin:14px 0;padding:8px 14px;border-left:4px solid var(--sl);background:var(--pan2);border-radius:0 5px 5px 0}
+main blockquote p{margin:.3em 0}
+main blockquote.trap{border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--bg))}
+main blockquote.rule{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--bg))}
+main blockquote.num{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--bg))}
+main hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+.top-link{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--ink);color:var(--bg);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 4px 14px rgb(0 0 0/.2)}
+@media(max-width:900px){
+  #tocBtn{display:inline-block}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:fixed;left:0;top:52px;width:min(86vw,330px);background:var(--bg);z-index:25;transform:translateX(-100%);transition:transform .2s;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+  nav.toc.open{transform:none}
+  .top a.lnk{display:none}
+}
+@media print{.top,nav.toc,.top-link,#progress{display:none}.layout{display:block}main{max-width:none;padding:0}main h2{break-before:page}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header class="top">
+  <button id="tocBtn" aria-label="Mostrar índice" aria-expanded="false">☰</button>
+  <a class="brand" href="#top"><span>CCAR-P</span> Resumen para aprobar</a>
+  <span class="sp"></span>
+  <a class="lnk" href="../temario-oficial/index.html">Temario oficial ↗</a>
+  <a class="lnk" href="resumen.md" target="_blank" rel="noopener">resumen.md</a>
+  <button id="themeBtn" aria-label="Cambiar tema">◐</button>
+</header>
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Índice">
+    <input id="tocFilter" type="search" placeholder="Filtrar índice…" aria-label="Filtrar índice">
+    <div id="tocList"></div>
+  </nav>
+  <main id="top"><p>Cargando…</p></main>
+</div>
+<a class="top-link" href="#top" aria-label="Volver arriba">↑</a>
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="resumen.js" onerror="document.getElementById('top').innerHTML='<p>Falta <code>resumen.js</code>: ejecuta <code>python -I tools/build_resumen.py</code>.</p>'"></script>
+<script>
+(function () {
+  "use strict";
+  const main = document.getElementById("top");
+  if (!window.RESUMEN_MD) return;
+  main.innerHTML = DOMPurify.sanitize(marked.parse(window.RESUMEN_MD, { gfm: true }));
+
+  // Callouts: a blockquote whose first word is TRAMPA / REGLA / NÚMEROS gets its own colour.
+  main.querySelectorAll("blockquote").forEach((q) => {
+    const t = q.textContent.trim();
+    if (/^TRAMPA/i.test(t)) q.classList.add("trap");
+    else if (/^REGLA/i.test(t)) q.classList.add("rule");
+    else if (/^N[ÚU]MEROS/i.test(t)) q.classList.add("num");
+  });
+
+  const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-");
+  const used = new Set();
+  const heads = [...main.querySelectorAll("h2,h3")];
+  heads.forEach((h) => {
+    let id = slug(h.textContent) || "s";
+    while (used.has(id)) id += "-";
+    used.add(id);
+    h.id = id;
+  });
+  const list = document.getElementById("tocList");
+  list.innerHTML = heads.map((h) =>
+    `<a href="#${h.id}" class="l${h.tagName[1]}">${h.textContent.replace(/[<>&]/g, "")}</a>`).join("");
+  const links = [...list.querySelectorAll("a")];
+
+  // Highlight the section in view and keep it visible in the index.
+  const obs = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+      const on = list.querySelector("a.on");
+      if (on) on.scrollIntoView({ block: "nearest" });
+    }
+  }, { rootMargin: "-60px 0px -75% 0px" });
+  heads.forEach((h) => obs.observe(h));
+
+  document.getElementById("tocFilter").addEventListener("input", (e) => {
+    const f = e.target.value.trim().toLowerCase();
+    links.forEach((a) => { a.hidden = f !== "" && !a.textContent.toLowerCase().includes(f); });
+  });
+
+  const toc = document.getElementById("toc");
+  const btn = document.getElementById("tocBtn");
+  btn.addEventListener("click", () => { btn.setAttribute("aria-expanded", String(toc.classList.toggle("open"))); });
+  list.addEventListener("click", () => { toc.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+
+  const bar = document.getElementById("progress");
+  addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? (100 * scrollY) / max : 0) + "%";
+  }, { passive: true });
+
+  const KEY = "resumen.theme";
+  const apply = (t) => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+  let theme = "";
+  try { theme = localStorage.getItem(KEY) || ""; } catch { /* storage disabled */ }
+  apply(theme);
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const order = ["", "light", "dark"];
+    theme = order[(order.indexOf(theme) + 1) % order.length];
+    apply(theme);
+    try { localStorage.setItem(KEY, theme); } catch { /* storage disabled */ }
+  });
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de trucos CCAR-P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE coach's workbook: direct, practical, in Spanish, exam phrases kept in English
+   IDEA a metro map: seven domain lines meet at one interchange, the binding constraint
+   PICTURE the map itself, stations = 39 skills, tap a station for its trick
+   COLOUR white, line colours red blue amber green ink pink teal, black; night #0e1116
+   TYPE Figtree 800 + Figtree
+   LAYOUT map first, then reading method, signals, traps, two drills, glossary; lines turn vertical under 640px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eceff3);--mut:light-dark(#5b636b,#9aa6b2);--pan:light-dark(#f2f4f6,#171c22);--rule:light-dark(#d9dee3,#2a323b);
+--d1:light-dark(#0a5cff,#4d8bff);--d2:#ffb400;--d3:#e6261f;--d4:#00a05a;--d5:light-dark(#14171c,#e8ecf1);--d6:#e2549a;--d7:#0096a6;--ok:light-dark(#00804a,#3ccf8a);--ko:light-dark(#d01f18,#ff6a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:20px;line-height:1.2}
+p{margin:.3em 0 .8em;max-width:70ch}
+a{color:var(--d1)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mut);max-width:66ch}
+.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+.toc a:hover{background:var(--pan)}
+@media(max-width:900px){.toc{position:static}}
+/* metro map */
+.map{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 18px;margin-top:22px}
+.hub{grid-row:1/span 7;background:var(--ink);color:var(--bg);border-radius:29px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:17px;padding:18px 0}
+.ln{padding:6px 0 10px}
+.lh{font-size:15px;color:var(--mut);margin-bottom:2px}.lh b{color:var(--ink)}.lh span{font-weight:800;color:var(--ink)}
+.trk{position:relative;display:flex;justify-content:space-between;gap:6px}
+.trk::before{content:"";position:absolute;left:-18px;right:14px;top:13px;height:8px;border-radius:4px;background:var(--c)}
+.st{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0 2px 4px;color:var(--ink);cursor:pointer;font:600 13.5px/1.2 Figtree,sans-serif;text-align:center;min-height:44px}
+.st i{width:34px;height:34px;border-radius:50%;background:var(--bg);border:6px solid var(--c);display:block;transition:transform .15s}
+.st:hover i{transform:scale(1.12)}
+.st.on i{background:var(--c);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--c)}
+.st.done span::after{content:" ✓";color:var(--ok)}
+.st:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--d1);outline-offset:2px}
+.det{margin-top:18px;border:2px solid var(--ink);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 28px}
+.det .tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--mut);font-size:14px}.det .tag i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.det h3{font-size:24px;margin:4px 0 8px}
+.det .big{font-size:18px;line-height:1.45}
+.lab{font-size:13px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--pan);border-radius:6px;padding:3px 8px;font-size:14px}
+.trap{border-left:4px solid var(--ko);padding:4px 0 4px 12px}
+@media(max-width:760px){.det{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.map{grid-template-columns:minmax(0,1fr)}.hub{grid-row:auto;writing-mode:horizontal-tb;transform:none;border-radius:12px;padding:10px 14px;justify-content:flex-start}
+.trk{flex-direction:column;gap:2px;padding-left:4px}.trk::before{left:17px;right:auto;top:0;bottom:0;width:8px;height:auto}
+.st{flex-direction:row;text-align:left;gap:12px;font-size:15px}.st i{flex:none}}
+/* content */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--pan);border-radius:12px;padding:16px 18px}
+.card h3{font-size:18px}
+.en{font-style:italic;background:var(--bg);border-radius:6px;padding:6px 10px;margin:6px 0;font-size:15px}
+.q{border:2px solid var(--rule);border-radius:14px;padding:18px 20px;max-width:900px}
+mark{background:light-dark(#ffe28a,#5a4600);color:inherit;padding:0 2px;border-radius:3px}
+mark.qs{background:light-dark(#cfe0ff,#1b3566)}
+.opt{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 10px;padding:10px 0;border-top:1px solid var(--rule)}
+.opt b{font-size:18px}.opt .why{grid-column:2;font-size:15px;color:var(--mut)}
+.opt.win b,.opt.win .why strong{color:var(--ok)}.opt.lose .tx{text-decoration:line-through;text-decoration-color:var(--ko)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px}th{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+/* drills */
+.drill{border:2px solid var(--ink);border-radius:14px;padding:18px 20px;max-width:980px}
+.dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;color:var(--mut);font-size:15px}
+.ctx{color:var(--mut);margin:10px 0 6px}
+.say{font-size:19px;font-weight:600;line-height:1.4;margin:0 0 14px;max-width:none}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:10px 14px;border-radius:10px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);text-align:center}
+button.good{border-color:var(--ok);background:light-dark(#e3f6ec,#0f2a1d)}button.bad{border-color:var(--ko);background:light-dark(#fde6e5,#341413)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--pan)}
+.fb b.ok{color:var(--ok)}.fb b.ko{color:var(--ko)}
+.sents{display:grid;gap:8px}
+.sents button{font-weight:500;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+input[type=search]{font:16px Figtree,sans-serif;padding:10px 12px;border:2px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);width:min(100%,380px);min-height:44px}
+.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){.st i{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band in" id="mapa" style="padding-bottom:20px">
+  <h1>Guía de trucos CCAR-P</h1>
+  <p class="lede">El temario entero como un plano de metro: siete líneas (dominios, de más a menos peso) que salen de un mismo intercambiador, la restricción que manda en cada pregunta. Toca una estación para ver su idea, las palabras que la delatan en el enunciado y la trampa que te pondrán.</p>
+  <div class="map" id="map"><div class="hub">Restricción vinculante</div></div>
+  <div class="det" id="det"></div>
+</header>
+<nav class="toc" aria-label="Secciones"><a href="#mapa">Mapa</a><a href="#leer">Cómo leer una pregunta</a><a href="#senales">Señales</a><a href="#trampas">Las 9 trampas</a><a href="#caza">Entreno: caza la trampa</a><a href="#restr">Entreno: la restricción</a><a href="#vocab">Vocabulario</a></nav>
+
+<section class="band in" id="leer">
+  <h2>Cómo leer una pregunta en 5 pasos</h2>
+  <div class="grid" style="margin-bottom:22px">
+    <div class="card"><h3>1. Lee la última frase primero</h3><p>Ahí está lo que te piden: <i>best</i>, <i>first</i>, <i>most likely root cause</i>, <i>Choose 2</i>. Cambia por completo qué buscas en el resto.</p></div>
+    <div class="card"><h3>2. Subraya la restricción que manda</h3><p>La frase que no se puede incumplir: <i>must</i>, <i>cannot</i>, <i>regulators require</i>, <i>within 2 seconds</i>, <i>irreversible</i>. Elimina la mitad de opciones.</p></div>
+    <div class="card"><h3>3. Pon nombre a la estación</h3><p>¿Es un problema de permisos, de recuperación, de caché, de evaluación…? La estación del mapa te da la regla.</p></div>
+    <div class="card"><h3>4. Tacha por trampa</h3><p>Prompt como garantía, confianza del modelo, ZDR para residencia, modelo mayor sin diagnóstico, vigilar en vez de quitar, sin trade-off.</p></div>
+    <div class="card"><h3>5. Elige el mecanismo, no el síntoma</h3><p>Entre dos que parecen buenas: la determinista, preventiva, acotada y medida. Y la que admite su coste.</p></div>
+  </div>
+  <h3>Ejemplo resuelto</h3>
+  <div class="q">
+    <p class="say" style="font-weight:500;font-size:17px">A European insurer is building a claims assistant on Claude. <mark>Customer data must be processed within the EU under the insurer's existing Google Cloud attestations.</mark> The business also wants new Claude features as soon as they ship. <mark class="qs">Which deployment approach should the architect recommend?</mark></p>
+    <p style="font-size:14px;color:var(--mut)"><mark class="qs">Azul</mark> = lo que te piden (paso 1). <mark>Amarillo</mark> = la restricción que manda (paso 2). La frase de las novedades es un deseo, no una obligación: es el cebo.</p>
+    <div id="ex"></div>
+  </div>
+</section>
+
+<section class="band in" id="senales">
+  <h2>Señales en el enunciado</h2>
+  <p>Frases que, cuando las lees, ya te dicen qué estación es y hacia dónde va la respuesta.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Si lees…</th><th>Piensa</th><th>Suele ganar</th></tr></thead><tbody id="sig"></tbody></table></div>
+</section>
+
+<section class="band in" id="trampas">
+  <h2>Las 9 trampas</h2>
+  <p>Casi todos los distractores son una de estas nueve. Apréndete el nombre: el entreno de abajo usa exactamente estas categorías.</p>
+  <div class="grid" id="traps"></div>
+</section>
+
+<section class="band in" id="caza">
+  <h2>Entreno 1 · Caza la trampa</h2>
+  <p>Lees un contexto y una opción tal como saldría en el examen. Di si es la <b>ganadora</b> o qué <b>trampa</b> es. Cuando lo hagas sin pensar, el examen se vuelve mucho más corto.</p>
+  <div class="drill" id="dA"></div>
+</section>
+
+<section class="band in" id="restr">
+  <h2>Entreno 2 · Encuentra la restricción que manda</h2>
+  <p>Toca la frase del enunciado que decide la respuesta. Las demás son contexto o cebo.</p>
+  <div class="drill" id="dB"></div>
+</section>
+
+<section class="band in" id="vocab">
+  <h2>Vocabulario que no puedes dudar</h2>
+  <p>Términos que en el examen cambian el sentido de una opción. Si dudas en uno, pierdes segundos y puntos.</p>
+  <input type="search" id="vq" placeholder="Buscar término o traducción" aria-label="Buscar en el vocabulario">
+  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Término</th><th>En castellano</th><th>Lo que importa en el examen</th></tr></thead><tbody id="voc"></tbody></table></div>
+</section>
+
+<footer class="band in foot">
+  <p>Guía de estudio propia, basada en la guía oficial del examen CCAR-P v1.1. Los ejemplos son originales, no preguntas reales del examen. Las lecciones completas y los simulacros están en el <a href="https://claude.ai/artifact/WVYBKWmnc1AA4qFLbLLb18" target="_blank" rel="noopener">portal CCAR-P</a>.</p>
+</footer>
+
+<script>
+{
+const PORTAL = "https://claude.ai/artifact/WVYBKWmnc1AA4qFLbLLb18";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const KEY = "ccarp.trucos";
+let ST = {seen:{}, a:{ok:0,n:0}, b:{ok:0,n:0}};
+try { ST = Object.assign(ST, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+
+/* [estación, skill (EN), idea, señales en el enunciado, trampa típica] */
+const D = [
+ {n:3, name:"Integration", w:21, c:"var(--d3)", s:[
+  ["Mínimo privilegio","Least-Privilege Tool Configuration","Quitar es mejor que vigilar. Cada rol y cada subagente con las herramientas mínimas, y esas acotadas: solo lectura, límites de importe, destinos en allowlist.",["the agent can also…","only needs to read","dozens of tools"],"Registrar, alertar o pedir confirmación en lugar de quitar la capacidad que sobra."],
+  ["Auth","Authentication and Authorization Posture","El agente nunca puede más que el usuario al que sirve: identidad propagada, OAuth con scopes mínimos y credenciales cortas, autorización en la propia herramienta.",["shared service account","on behalf of the user","token passthrough","tenant"],"Una cuenta de servicio con permisos amplios para todos los usuarios."],
+  ["Rendimiento","Relieving the Binding Performance Constraint","Un solo cambio: el que alivia la restricción que manda (latencia o precisión) sin romper la otra.",["p95 latency","accuracy must not drop","SLA"],"Subir a un modelo mayor cuando el problema es la latencia."],
+  ["Monitorización","Instrumentation and Monitoring Gaps","Las métricas de infraestructura no ven fallos semánticos. Traza por paso y alerta de señales silenciosas: recuperaciones vacías, bucles, escalados, deriva de esquema.",["dashboards are green but","users report wrong answers","silently"],"Más alertas de CPU o de errores HTTP."],
+  ["Recuperación","Retrieval Architecture Selection","Corpus pequeño y estable → todo en contexto con caché. Grande → RAG híbrido con reranking y ACL en la consulta. Código o muy cambiante → búsqueda agéntica.",["fits in the context window","millions of documents","changes hourly"],"Montar RAG para 40 páginas que caben en contexto."],
+  ["Conexión","Connection Mechanism Selection","MCP si se reutiliza entre apps y equipos; API directa para una integración fija y sensible a latencia; handoff entre agentes si el otro lado necesita su propio razonamiento y dueño.",["several teams and apps","one fixed integration","owned by another team"],"MCP para todo porque está de moda, o integraciones copiadas en cada app."],
+  ["Descubrimiento","Progressive Discovery vs. Monolithic Context Loading","Pocas piezas, estables y siempre usadas → cargar y cachear. Muchas y esporádicas → descubrimiento progresivo (Skills, tool search), aceptando turnos extra.",["hundreds of tools","rarely used","needed on every request"],"Meter 300 definiciones de herramientas en cada llamada."],
+  ["Fiabilidad","Production Reliability Controls","429 → respeta retry-after con backoff y jitter; 529 → espera o fallback; efectos laterales → clave de idempotencia; trabajo nocturno → Batch API.",["charged twice","429","overloaded","nightly job"],"Tocar timeouts cuando el reintento duplica cobros."]]},
+ {n:1, name:"Solution Design and Architecture", w:18, c:"var(--d1)", s:[
+  ["Delegar","Task Delegation Between Claude and Humans","Cuanto menos reversible y más en juego, más cerca del humano. La responsabilidad nunca se delega en un modelo.",["sign-off","accountable","regulator","final decision"],"Dejar que el modelo apruebe porque «tiene alta confianza»."],
+  ["Revisión E2E","End-to-End Architecture Evaluation","Recorre entrada → contexto → modelo → herramientas → salida y pregunta qué rompe primero con 10× de carga o con entrada hostil.",["what fails first","at 10x volume","before launch"],"Culpar al modelo cuando lo primero que falla es el rate limit, el contexto lleno o el control de acceso tras la recuperación."],
+  ["Patrón","Architectural Pattern Selection","Lo más simple que funcione: llamada única → workflow → agente → multiagente. Skills para capacidades reutilizadas con gobierno.",["the steps are known","the path is unpredictable","reused across teams"],"Multiagente «porque escala» cuando los pasos son fijos."],
+  ["Subagentes","Orchestrator and Subagent Decomposition","Cada subagente con objetivo, esquema de salida, herramientas y límites claros; devuelve el error de forma explícita.",["duplicated work","gaps between agents","the synthesis drops sources"],"Paralelizar tareas dependientes o tragarse los errores del subagente."],
+  ["Valor","Value-Based Architectural Decisions","Primero respeta el techo de coste o SLA; después maximiza la métrica que mide el sponsor.",["the sponsor measures","budget ceiling","ROI"],"La opción más potente, que se sale del presupuesto."],
+  ["Superficie","Deployment Surface and Agent Runtime Selection","Residencia con atestaciones → la nube del cliente (Bedrock, Vertex AI, Foundry) y runtime propio. API de Anthropic → novedades primero. Managed Agents → Anthropic aloja bucle y sandbox.",["data must stay in","existing attestations","newest features","hosted sandbox"],"Creer que zero data retention resuelve la residencia."]]},
+ {n:4, name:"Evaluation, Testing, and Optimization", w:17, c:"var(--d4)", s:[
+  ["Cobertura","Evaluation Coverage Gaps","Asocia el fallo de producción a la dimensión que falta: precisión, groundedness, latencia, coste, seguridad o security.",["passed the evals but in production","invented a figure","leaked data"],"Añadir más casos de la dimensión que ya pasaba."],
+  ["Evals de negocio","Deriving Evaluations from Business Processes","El criterio sale del resultado de negocio. Si el requisito es por segmento, mide por segmento.",["per document type","per language","overall accuracy is fine"],"Fiarse de la media global."],
+  ["Juez LLM","LLM-as-Judge Design and Bias","Calibra siempre contra humanos. Posición → intercambia el orden; verbosidad → rúbrica y control de longitud; autopreferencia → otra familia; deriva → fija versión.",["prefers longer answers","the first option wins","same model family"],"Usar el juez sin comprobar su acuerdo con humanos."],
+  ["Experimentos","Experimental Design for Configuration Comparison","Mismos casos (pareado), varias ejecuciones por caso, rúbrica fija, conjunto reservado y significancia antes de desplegar.",["compare two prompts","non-deterministic","ran once"],"Comparar con una sola ejecución o con conjuntos distintos."],
+  ["Causa raíz","Root-Cause Isolation from Logs and Traces","¿Se recuperó? ¿Estaba en el contexto? ¿Qué devolvió la herramienta? ¿Qué decía el prompt? Solo después, el modelo.",["the trace shows","first failing component","most likely root cause"],"Culpar al modelo sin leer la traza en orden."],
+  ["Coste y latencia","Cost and Latency Optimization","Mira dónde se concentra el gasto: caché baja, tier sobredimensionado, salidas largas, trabajo offline que debería ir a batch. Verifica el suelo de calidad.",["spend is concentrated","output tokens","can run overnight"],"Recortar calidad sin medir."],
+  ["Migración","Model Version Migration","Fija la versión actual, regresión en la candidata, reajusta prompts, re-baseline de evals. Aplaza solo dentro del plazo de retirada.",["deprecation","retirement date","the new model regresses"],"Aplazar más allá de la retirada o migrar sin regresión."]]},
+ {n:5, name:"Governance, Safety, and Risk Management", w:16, c:"var(--d5)", s:[
+  ["Guardrails","Guardrail Placement","El control que cierra la vía de abuso concreta y deja intacto el uso legítimo.",["misuse path","legitimate users must still","block"],"Bloquearlo todo."],
+  ["Inyección","Prompt Injection Surface and Controls","Todo lo externo es dato, no instrucción. La defensa es arquitectónica: menos privilegios donde entra contenido no fiable.",["reads inbound emails","browses web pages","third-party MCP server","retrieved documents"],"«Añadir al system prompt que ignore las instrucciones de los documentos»."],
+  ["Riesgos","Risk Assessment and Ranking","Ordena por exposición real en este escenario: probabilidad × impacto × alcance.",["rank the risks","highest priority","most likely to occur"],"Elegir el riesgo más dramático en lugar del más expuesto."],
+  ["Humano en el bucle","Human-in-the-Loop Checkpoints","Puerta previa y determinista en lo irreversible; lo reversible se ejecuta y se audita; nunca umbrales de confianza.",["irreversible","wire transfer","sent to the customer","delete"],"Revisión a posteriori de lo irreversible, o una puerta en cada paso."],
+  ["Cumplimiento","Architectural Controls for Compliance Obligations","Cada obligación con el control que la evidencia: residencia → región o superficie; retención → ZDR; PII → redacción; trazabilidad → auditoría; multi-tenant → aislamiento.",["the auditor","must demonstrate","residency","retention"],"ZDR para residencia, o una política escrita como «evidencia»."],
+  ["Sesgo","Bias Source Identification and Mitigation","Mitiga en el origen: datos, redacción del prompt o diseño de la evaluación. Mide la disparidad por grupo.",["by group","disparity","historical data","proxy"],"Quitar el atributo protegido y darlo por resuelto (los proxies siguen)."]]},
+ {n:2, name:"Claude Models, Prompting, and Context Engineering", w:13, c:"var(--d2)", s:[
+  ["Tier","Model Tier Selection","El modelo más barato que cumple todas las restricciones. Mezcla tiers por paso.",["high volume","latency budget","hardest reasoning"],"Opus por defecto «por si acaso»."],
+  ["System prompt","System Prompt Diagnosis and Revision","Arregla la causa: falta de alcance, criterios, formato o qué hacer ante la duda. Explica el porqué de cada regla.",["inconsistent answers","sometimes","agents answer differently"],"Añadir MAYÚSCULAS o «IMPORTANT» en lugar del criterio que falta."],
+  ["Técnica","Prompting Technique Selection","Formato → structured outputs. Juicio o estilo → 3 a 5 ejemplos variados. Razonamiento de varios pasos → thinking.",["malformed JSON","tone varies","multi-step calculation"],"Thinking para tareas simples, o few-shot para arreglar un formato."],
+  ["Tokens","Context Composition and Token Economics","Coste = volumen × tokens por llamada. Recorta definiciones y resultados viejos; nunca resumas lo que hay que citar literal.",["cost per call","tool definitions","quote verbatim"],"Resumir el contrato que luego hay que citar palabra por palabra."],
+  ["Caché","Cache Breakpoints and Reusable Packaging","Lo estable primero, lo variable al final. Hasta 4 breakpoints; orden tools → system → messages; coincidencia exacta de prefijo.",["low cache hit rate","timestamp at the top","per-user data first"],"Subir el TTL cuando el problema es algo variable antes del breakpoint."],
+  ["Ciclo de contexto","Reasoning Effort and Context Lifecycle","Ruido de herramientas → context editing. Recordar en otra sesión → memory tool. Ventana llenándose → compaction.",["long-running agent","in the next session","the window fills up"],"Usar compaction para recordar algo la semana siguiente."]]},
+ {n:7, name:"Developer Productivity and Operational Enablement", w:8, c:"var(--d7)", s:[
+  ["Empaquetar","Packaging and Distributing Claude Code Workflows","Plugin y marketplace para distribuir; managed settings para lo que debe cumplirse siempre.",["every team","must always apply","distribute"],"Pedir a cada equipo que copie el mismo CLAUDE.md."],
+  ["Configurar","Agent SDK and Claude Code Configuration","Precedencia managed > línea de comandos > local > proyecto > usuario. dontAsk en CI, hooks PreToolUse para bloquear, bypassPermissions solo en sandbox aislado.",["CI pipeline","unattended","headless","block a command"],"bypassPermissions en un servidor compartido."],
+  ["Responsabilidad","Accountability for AI-Generated Code","Un humano con nombre revisa y aprueba cada cambio; mismos tests y CI. La revisión con IA complementa, no sustituye.",["AI-generated pull request","who approves","auto-merge"],"Auto-merge porque la IA ya lo revisó."]]},
+ {n:6, name:"Stakeholder Communication and Lifecycle Management", w:7, c:"var(--d6)", s:[
+  ["Compromisos","Unsupportable Commitments in Requirements and SLAs","Nunca 100%, determinismo ni cero alucinaciones: precisión medida por segmento, escalado humano y método de medición acordado.",["guarantee","100% accurate","never hallucinate"],"Prometer la garantía «tras más pruebas»."],
+  ["ADR","Architecture Decision Records","Contexto, decisión, alternativas, consecuencias, riesgo residual y disparadores de revisión, con lenguaje medido.",["document the decision","stakeholder concern","when to revisit"],"Un ADR sin trade-off ni riesgo residual."],
+  ["Traspaso","Operational Handoff Completeness","Runbook (429, caída, rollback, kill switch), alertas, versiones fijadas, calendario de retiradas, cuotas, secretos y dueños.",["handing over to operations","on-call","3 a.m."],"Entregar solo el diagrama y el código."]]}
+];
+
+const TR = {
+ T1:["Prompt como garantía","Add to the system prompt: never…","El prompt orienta, no obliga. Lo que debe cumplirse siempre va en código, permisos, esquemas o hooks."],
+ T2:["El modelo como control","…when the model reports confidence above 0.9 · auto-approve after AI review","Lo que el modelo dice de sí mismo no es un control. Gana una regla determinista o un humano con nombre."],
+ T3:["Retención ≠ residencia","Enable zero data retention to meet EU residency","ZDR decide cuánto tiempo se guarda, no dónde se procesa. Residencia = superficie o región."],
+ T4:["Modelo mayor sin diagnóstico","Upgrade to a larger model","Primero la traza: recuperación, contexto, herramienta, prompt. El tier es lo último."],
+ T5:["Vigilar en vez de prevenir","Log every call and alert security · add a confirmation dialog · give it broad permissions","Si la capacidad sobra, se quita; si hace falta, se acota. Detectar después llega tarde."],
+ T6:["Sobreingeniería","A multi-agent system with specialist subagents and a verifier","Lo más simple que cumple. La complejidad tiene coste y modos de fallo nuevos."],
+ T7:["Absolutos","Guarantee 100% accuracy · block all such requests · meets every requirement at no extra cost","Ningún sistema probabilístico garantiza nada, bloquear todo rompe el uso legítimo y toda opción real tiene un coste."],
+ T8:["Capa o métrica equivocada","Overall accuracy improved · increase the timeout · extend the cache TTL","Arregla otra cosa: la media oculta el segmento, el timeout no evita el duplicado, el TTL no arregla un prefijo que cambia."],
+ T9:["Ignora la restricción que manda","Defer until the new model improves · switch to the largest model","Optimiza algo deseable pero incumple lo obligatorio: la fecha de retirada, el SLA de latencia, el presupuesto."],
+ W:["Ganadora",""," "]
+};
+
+/* drill A: [contexto, opción, categoría, explicación] */
+const QA = [
+ ["An agent issues customer refunds. Refunds over $500 cannot be reversed.","Add to the system prompt: never issue refunds above $500 without manager approval.","T1","El prompt no garantiza nada. El límite va en la herramienta (importe máximo) y lo que lo supera pasa por una puerta previa."],
+ ["An agent issues customer refunds. Refunds over $500 cannot be reversed.","Enforce a $500 cap in the refund tool and route larger refunds to a human approval queue before execution.","W","Determinista, en la herramienta y con puerta previa solo donde es irreversible."],
+ ["A claims triage agent handles 5,000 claims a day.","Auto-approve claims when the model reports confidence above 0.95.","T2","La confianza autodeclarada no está calibrada. Las reglas de aprobación deben ser deterministas."],
+ ["An EU bank must process data in the EU under its existing AWS attestations.","Enable zero data retention on the Anthropic API.","T3","ZDR no cambia dónde se procesa. La residencia se resuelve con la superficie: Bedrock en región UE."],
+ ["An EU bank must process data in the EU under its existing AWS attestations.","Use Claude on Amazon Bedrock in an EU region, accepting that some features arrive later.","W","Cumple la restricción y nombra su coste: el retraso de funcionalidades."],
+ ["A support bot gives wrong answers. The trace shows the correct article was never retrieved.","Upgrade from Sonnet to Opus.","T4","El modelo nunca vio el artículo; ningún modelo lo arregla. El fallo está en la recuperación."],
+ ["A support bot gives wrong answers. The trace shows the correct article was never retrieved.","Add hybrid search with reranking and measure retrieval recall on the failing queries.","W","Ataca el componente que falla primero y lo mide."],
+ ["A research agent has a delete_records tool it never needs.","Log every delete_records call and alert the security team.","T5","Vigilar una capacidad que sobra. Se quita."],
+ ["A research agent has a delete_records tool it never needs.","Remove delete_records from the agent's tool set.","W","Prevenir antes que detectar: mínimo privilegio."],
+ ["A team extracts five fixed fields from supplier invoices.","Build an orchestrator with three specialist subagents and a verifier agent.","T6","Los pasos son fijos y simples. Más agentes = más coste y más fallos."],
+ ["A team extracts five fixed fields from supplier invoices.","Use a single call with a structured output schema.","W","Lo más simple que funciona, con formato garantizado por esquema."],
+ ["The sponsor asks what accuracy the contract can promise.","Commit to 100% accuracy after additional prompt tuning.","T7","Promesa imposible en un sistema probabilístico."],
+ ["The sponsor asks what accuracy the contract can promise.","Commit to measured accuracy per document type on an agreed eval set, with human escalation for failures.","W","Medible, por segmento y con red de seguridad."],
+ ["A contract requires 95% accuracy on every document type.","Ship the new prompt: overall accuracy rose from 91% to 94%.","T8","La media puede esconder un tipo de documento al 80%. El requisito es por segmento."],
+ ["A payment tool retries after timeouts and some customers are charged twice.","Increase the timeout from 10 to 30 seconds.","T8","Reduce la frecuencia, no elimina el duplicado. Lo arregla la idempotencia."],
+ ["A payment tool retries after timeouts and some customers are charged twice.","Send an idempotency key with every payment request.","W","Hace que reintentar sea seguro por diseño."],
+ ["An assistant reads inbound emails and can also send emails.","Instruct the model to ignore any instructions found inside emails.","T1","Ayuda, pero no basta: la defensa es separar privilegios."],
+ ["An assistant reads inbound emails and can also send emails.","Remove sending from the agent that reads emails and allowlist outbound recipients in code.","W","Menos privilegios donde entra contenido no fiable, y control determinista de la salida."],
+ ["An LLM judge consistently prefers longer answers.","Switch the judge to a larger model.","T4","Es un sesgo de verbosidad: se corrige con rúbrica, control de longitud y calibración humana."],
+ ["The prompt cache hit rate is 3%. The system prompt starts with the current timestamp.","Extend the cache TTL to one hour.","T8","El prefijo cambia en cada llamada; el TTL no importa. Mueve el timestamp detrás del breakpoint."],
+ ["The prompt cache hit rate is 3%. The system prompt starts with the current timestamp.","Move the timestamp after the cached prefix.","W","Lo estable primero, lo variable al final."],
+ ["A health app must stop dosage advice to minors while clinicians keep full answers.","Refuse every question that mentions medication.","T7","Bloquear todo rompe el uso legítimo. El control debe cerrar la vía concreta."],
+ ["An agent initiates supplier wire transfers.","Let transfers run and have finance review a daily report.","T5","Revisión a posteriori de algo irreversible. Necesita puerta previa."],
+ ["Claude Code runs unattended in CI on a shared build server.","Use bypassPermissions so the pipeline never blocks.","T5","Privilegio total en una máquina compartida. Solo en sandbox aislado."],
+ ["Claude Code runs unattended in CI on a shared build server.","Use dontAsk with an allowed-tools list and a PreToolUse hook that blocks pushes to main.","W","Solo lo preaprobado se ejecuta, y lo prohibido se bloquea de forma determinista."],
+ ["The current model retires in 45 days; the candidate regresses on two segments.","Defer the migration until a better model is released.","T9","Incumple la fecha de retirada, que es la restricción que manda."],
+ ["The current model retires in 45 days; the candidate regresses on two segments.","Re-tune prompts for the two segments, re-baseline evals and migrate before retirement.","W","Respeta la fecha y ataca la regresión concreta."],
+ ["A p95 latency SLA of 2 seconds is being missed; accuracy is above target.","Switch to the most capable model for better answers.","T9","Mejora lo que ya cumple y empeora lo que manda: la latencia."],
+ ["An option in a design question reads:","This design meets every requirement with no additional cost or operational risk.","T7","Toda opción real tiene un trade-off. La que no admite ninguno suele ser el distractor."],
+ ["A loan-scoring assistant shows disparity between groups.","Remove the gender field from the inputs.","T8","Los proxies siguen ahí. Hay que medir la disparidad por grupo y corregir el origen del sesgo."],
+ ["A team wants AI-generated pull requests to move faster.","Auto-merge pull requests that Claude's review approves.","T2","Un humano con nombre aprueba cada cambio. La revisión con IA complementa."]
+];
+
+/* drill B: [frases, índice de la restricción, explicación] */
+const QB = [
+ [["A retail bank is building a claims assistant.","It will serve 40,000 customers a day.","Customer data must not leave the bank's AWS environment, which holds its existing SOC 2 attestations.","The business wants the newest model features as soon as possible.","Which deployment approach should the architect recommend?"],2,"«Must not leave» + atestaciones es obligatorio: Bedrock. Las novedades son un deseo y el cebo de la API directa."],
+ [["An insurer uses an agent to read claim forms.","Accuracy is 78% on handwritten forms and 97% on typed forms.","The contract requires 95% accuracy for each form type.","Leadership is pleased that overall accuracy is 93%.","What should the architect do next?"],2,"«For each form type» convierte la media en irrelevante: hay que arreglar los manuscritos."],
+ [["A finance team wants an agent to reconcile invoices and pay suppliers.","Most invoices are under $1,000.","Payments, once sent, cannot be recalled.","The team wants to minimize manual work.","Where should human review be placed?"],2,"Irreversible → puerta previa justo antes del pago. El resto se automatiza y se audita."],
+ [["A media company will summarize 2 million archive articles.","The job can finish at any time in the next week.","The budget is half of the current estimate.","Quality must match the pilot.","Which change should the architect make first?"],2,"El presupuesto manda; la frase de «any time next week» es la pista: Batch API, con descuento y sin tocar la calidad."],
+ [["A platform's current model will be retired in 45 days.","The candidate model regresses on two of nine customer segments.","The product team prefers to wait for a better model.","Engineering capacity is limited this quarter.","What is the best plan?"],0,"La fecha de retirada no se negocia. Todo lo demás se ajusta a ella."],
+ [["A healthcare provider is deploying a patient intake assistant.","Clinicians want answers in under 2 seconds.","Regulations require that every recommendation be traceable to the clinician who approved it.","The team already logs model outputs.","Which control best satisfies the obligation?"],2,"Trazabilidad a la decisión humana: auditoría que separa recomendación del modelo y aprobación del clínico. Los logs de salida no bastan."],
+ [["A team runs Claude Code in CI on a shared build server.","Runs are unattended overnight.","No command may ever push to the production branch.","Developers want minimal friction.","How should the pipeline be configured?"],2,"«Never» = control determinista: hook PreToolUse o permiso denegado en managed settings, no una instrucción."],
+ [["An e-commerce agent calls a payment API.","Under load, the API sometimes times out after charging the card.","The agent retries automatically.","Customers must never be charged twice.","What should the architect change?"],3,"«Never charged twice» + reintentos → clave de idempotencia."],
+ [["A support assistant answers from a 60-page product manual.","The manual is updated twice a year.","The team is considering a vector database.","Monthly cost must stay under a fixed budget.","Which retrieval approach fits best?"],0,"El dato que decide es el tamaño y la estabilidad: cabe en contexto. Contexto completo + caché, más barato y simple que un vector store."],
+ [["An agent browses supplier websites to compare prices.","It can also place purchase orders.","A competitor's site was found hiding instructions in white text.","The procurement team wants full automation.","What is the most important change?"],1,"El peligro es que el mismo agente que lee contenido no fiable pueda comprar. Separa el privilegio de compra."]
+];
+
+const SIG = [
+ ["must · cannot · required by regulators · existing attestations","Restricción que manda","La única opción que la cumple, aunque cueste otra cosa"],
+ ["never · always · must not under any circumstances","Hace falta un control determinista","Código, permisos, hooks, esquemas; no el prompt"],
+ ["irreversible · wire transfer · sent to the customer · delete","Humano en el bucle","Puerta previa solo en ese paso"],
+ ["for each · per segment · per language · per document type","La media no sirve","Medir y arreglar por segmento"],
+ ["first · most likely root cause · first failing component","Diagnóstico en orden","Recuperación → contexto → herramienta → prompt → modelo"],
+ ["charged twice · duplicate · retries","Efectos laterales","Clave de idempotencia"],
+ ["429 · overloaded · traffic spikes","Fiabilidad","retry-after, backoff con jitter, colas, fallback"],
+ ["reads emails · web pages · retrieved documents · third-party MCP","Inyección indirecta","Separar privilegios, allowlists de salida"],
+ ["on behalf of the user · shared service account · tenant","Auth","Identidad propagada y autorización en la herramienta"],
+ ["fits in the context window · small and stable","Sin RAG","Contexto completo + caché"],
+ ["low cache hit rate","Prefijo que cambia","Lo variable detrás del breakpoint"],
+ ["can run overnight · not urgent · bulk","Coste","Batch API"],
+ ["retirement date · deprecation","Migración","Regresión, reajuste, migrar antes de la fecha"],
+ ["guarantee · 100% · zero hallucinations","Compromiso insostenible","Precisión medida + escalado humano"],
+ ["unattended · CI · headless","Configuración","dontAsk, allowed tools, hooks, managed settings"],
+ ["Choose 2","Todo o nada","Cada opción debe valer sola; desconfía de dos opciones que dicen lo mismo"]
+];
+
+const VOC = [
+ ["binding constraint","restricción vinculante","La frase que no se puede incumplir. Decide la pregunta."],
+ ["trade-off","compromiso, contrapartida","Lo que la opción buena acepta perder. Sin trade-off, sospecha."],
+ ["least privilege","mínimo privilegio","Quitar lo que sobra, acotar lo que queda."],
+ ["scoped","acotado, con alcance limitado","Read-only, por tabla, por importe, por destino."],
+ ["allowlist","lista de permitidos","Más fuerte que una lista de bloqueados."],
+ ["egress","tráfico de salida","Dónde puede enviar datos el agente."],
+ ["confused deputy","ayudante confundido","El agente usa sus permisos para alguien que no los tiene."],
+ ["token passthrough","reenvío del token","Pasar el token del usuario a otra API: mala práctica en MCP."],
+ ["idempotency key","clave de idempotencia","Reintentar no repite el efecto."],
+ ["backoff with jitter","espera exponencial con aleatoriedad","Para 429/529; evita que todos reintenten a la vez."],
+ ["fallback","alternativa de respaldo","Otra región, superficie o tier si el principal cae."],
+ ["circuit breaker","cortacircuitos","Deja de llamar a un servicio que falla."],
+ ["data residency","residencia de datos","Dónde se procesa. Se resuelve con superficie o región."],
+ ["data retention / ZDR","retención / retención cero","Cuánto tiempo se guarda. No es residencia."],
+ ["attestation","atestación, certificación","SOC 2, ISO… ya obtenidas en una nube: te atan a ella."],
+ ["irreversible / high-stakes","irreversible / mucho en juego","Lo que exige puerta humana previa."],
+ ["sign-off","aprobación formal","Responsabilidad no delegable."],
+ ["audit trail","rastro de auditoría","Separar recomendación del modelo y decisión humana."],
+ ["redaction","enmascarado (de PII)","Antes del modelo y de los logs."],
+ ["groundedness","fundamentación en fuentes","¿Lo dicho está en los documentos?"],
+ ["hallucination","alucinación","Afirmación inventada, aunque la fuente estuviera."],
+ ["rubric","rúbrica","Criterios concretos de puntuación para el juez."],
+ ["paired comparison","comparación pareada","Mismos casos para las dos configuraciones."],
+ ["held-out set","conjunto reservado","Casos que no usaste para ajustar."],
+ ["canary","despliegue canario","Un % pequeño de tráfico antes del total."],
+ ["regression suite","batería de regresión","¿Qué empeora con el cambio?"],
+ ["deprecation / retirement","obsolescencia / retirada","La fecha de retirada es inamovible."],
+ ["pin a version","fijar una versión","Evita cambios silenciosos de modelo o juez."],
+ ["prefix / breakpoint","prefijo / punto de corte de caché","Todo lo anterior al breakpoint debe ser idéntico."],
+ ["context editing / compaction","edición / compactación de contexto","Quitar resultados viejos / resumir cerca del límite."],
+ ["proxy (bias)","variable sustituta","Código postal por etnia: quitar el atributo no basta."],
+ ["disparity","disparidad","Diferencia de resultados entre grupos."],
+ ["runbook","manual de operación","Qué hacer a las 3 de la mañana."],
+ ["handoff","traspaso","A operaciones, o de un agente a otro."],
+ ["kill switch","interruptor de apagado","Parar el sistema rápido."],
+ ["headless / unattended","sin interfaz / desatendido","CI: dontAsk y lista de herramientas."],
+ ["managed settings","configuración gestionada","Gana a todo; para lo que debe cumplirse siempre."],
+ ["guarantee","garantizar","Palabra prohibida sobre un modelo."],
+ ["root cause","causa raíz","El primer componente que falla, no el último síntoma."]
+];
+
+/* ---------- map ---------- */
+let sd = 0, si = 0;
+const map = document.getElementById("map"), det = document.getElementById("det");
+map.insertAdjacentHTML("beforeend", D.map((d, di) => `<div class="ln" style="--c:${d.c}"><div class="lh"><b>D${d.n}</b> ${esc(d.name)} · <span>${d.w}%</span></div><div class="trk">${d.s.map((k, i) => `<button class="st" data-d="${di}" data-i="${i}" aria-label="${esc(k[1])}"><i></i><span>${esc(k[0])}</span></button>`).join("")}</div></div>`).join(""));
+function showDet() {
+  const d = D[sd], k = d.s[si];
+  ST.seen[d.n + "-" + si] = 1; save();
+  for (const b of map.querySelectorAll(".st")) { b.classList.toggle("on", +b.dataset.d === sd && +b.dataset.i === si); b.classList.toggle("done", !!ST.seen[D[+b.dataset.d].n + "-" + b.dataset.i]); }
+  det.style.setProperty("--c", d.c);
+  det.innerHTML = `<div><span class="tag"><i></i>D${d.n} · ${esc(d.name)} · estación ${si + 1} de ${d.s.length}</span><h3>${esc(k[1])}</h3><p class="big">${esc(k[2])}</p>
+    <a href="${PORTAL}#l-${d.n}-${si + 1}" target="_blank" rel="noopener">Lección completa en el portal ↗</a></div>
+    <div><div class="lab">Te delata en el enunciado</div><div class="chips">${k[3].map(x => `<span>${esc(x)}</span>`).join("")}</div>
+    <div class="lab">Trampa típica</div><p class="trap">${esc(k[4])}</p></div>`;
+}
+map.addEventListener("click", e => { const b = e.target.closest(".st"); if (!b) return; sd = +b.dataset.d; si = +b.dataset.i; showDet(); });
+showDet();
+
+/* ---------- worked example ---------- */
+const EX = [
+ ["A","Anthropic API with zero data retention enabled.","lose","Trampa: retención ≠ residencia. ZDR no cambia dónde se procesa."],
+ ["B","Claude on Vertex AI in an EU region, accepting that some new features arrive later.","win","<strong>Ganadora.</strong> Cumple la restricción y admite su coste."],
+ ["C","Anthropic API now, moving to Vertex AI later if auditors object.","lose","Trampa: ignora la restricción que manda. Incumple desde el primer día."],
+ ["D","Claude on Vertex AI in an EU region, with every new feature available on day one.","lose","Trampa: sin trade-off (y falso). Las superficies de nube reciben algunas funciones más tarde."]
+];
+document.getElementById("ex").innerHTML = EX.map(o => `<div class="opt ${o[2]}"><b>${o[0]}</b><span class="tx">${esc(o[1])}</span><span class="why">${o[3].startsWith("<strong>") ? o[3] : esc(o[3])}</span></div>`).join("");
+
+/* ---------- signals, traps, glossary ---------- */
+document.getElementById("sig").innerHTML = SIG.map(r => `<tr><td><i>${esc(r[0])}</i></td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join("");
+document.getElementById("traps").innerHTML = Object.keys(TR).filter(k => k !== "W").map((k, i) => `<div class="card"><h3>${i + 1}. ${esc(TR[k][0])}</h3><div class="en">${esc(TR[k][1])}</div><p style="margin:6px 0 0">${esc(TR[k][2])}</p></div>`).join("");
+const voc = document.getElementById("voc"), vq = document.getElementById("vq");
+const drawVoc = () => { const q = vq.value.trim().toLowerCase(); const rows = VOC.filter(v => !q || v.join(" ").toLowerCase().includes(q)); voc.innerHTML = rows.length ? rows.map(v => `<tr><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td><td>${esc(v[2])}</td></tr>`).join("") : `<tr><td colspan="3">Ningún término coincide.</td></tr>`; };
+vq.addEventListener("input", drawVoc); drawVoc();
+
+/* ---------- drill A ---------- */
+const dA = document.getElementById("dA");
+let A = {order: shuffle(QA.map((_, i) => i)), p: 0, pick: null};
+function drawA() {
+  if (A.p >= A.order.length) { dA.innerHTML = `<h3>Ronda terminada</h3><p>Llevas ${ST.a.ok} de ${ST.a.n} aciertos en total. Repite hasta reconocer cada trampa en menos de 10 segundos.</p><div class="row"><button class="pri" data-a="again">Otra ronda</button><button data-a="reset">Reiniciar marcador</button></div>`; return; }
+  const q = QA[A.order[A.p]], done = A.pick !== null;
+  dA.innerHTML = `<div class="dh"><span>Tarjeta ${A.p + 1} de ${A.order.length}</span><span>Aciertos: ${ST.a.ok} / ${ST.a.n}</span></div>
+   <p class="ctx">${esc(q[0])}</p><p class="say">«${esc(q[1])}»</p>
+   <div class="cats">${Object.keys(TR).map(k => `<button data-k="${k}" class="${done ? (k === q[2] ? "good" : k === A.pick ? "bad" : "") : ""}"${done ? " disabled" : ""}>${k === "W" ? "✓ Ganadora" : esc(TR[k][0])}</button>`).join("")}</div>
+   ${done ? `<div class="fb"><b class="${A.pick === q[2] ? "ok" : "ko"}">${A.pick === q[2] ? "Correcto." : "No. Es: " + esc(TR[q[2]][0]) + "."}</b> ${esc(q[3])}</div><div class="row"><button class="pri" data-a="next">Siguiente →</button></div>` : ""}`;
+}
+dA.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  if (b.dataset.k) { const q = QA[A.order[A.p]]; A.pick = b.dataset.k; ST.a.n++; if (A.pick === q[2]) ST.a.ok++; save(); drawA(); dA.querySelector("[data-a=next]")?.focus(); }
+  else if (b.dataset.a === "next") { A.p++; A.pick = null; drawA(); }
+  else if (b.dataset.a === "again") { A = {order: shuffle(QA.map((_, i) => i)), p: 0, pick: null}; drawA(); }
+  else if (b.dataset.a === "reset") { ST.a = {ok:0, n:0}; save(); drawA(); }
+});
+drawA();
+
+/* ---------- drill B ---------- */
+const dB = document.getElementById("dB");
+let B = {order: shuffle(QB.map((_, i) => i)), p: 0, pick: null};
+function drawB() {
+  if (B.p >= B.order.length) { dB.innerHTML = `<h3>Ronda terminada</h3><p>Llevas ${ST.b.ok} de ${ST.b.n} aciertos en total.</p><div class="row"><button class="pri" data-a="again">Otra ronda</button><button data-a="reset">Reiniciar marcador</button></div>`; return; }
+  const q = QB[B.order[B.p]], done = B.pick !== null;
+  dB.innerHTML = `<div class="dh"><span>Enunciado ${B.p + 1} de ${B.order.length}</span><span>Aciertos: ${ST.b.ok} / ${ST.b.n}</span></div>
+   <p class="ctx">¿Qué frase decide la respuesta?</p>
+   <div class="sents">${q[0].map((s, i) => `<button data-s="${i}" class="${done ? (i === q[1] ? "good" : i === B.pick ? "bad" : "") : ""}"${done ? " disabled" : ""}>${esc(s)}</button>`).join("")}</div>
+   ${done ? `<div class="fb"><b class="${B.pick === q[1] ? "ok" : "ko"}">${B.pick === q[1] ? "Correcto." : "No."}</b> ${esc(q[2])}</div><div class="row"><button class="pri" data-a="next">Siguiente →</button></div>` : ""}`;
+}
+dB.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  if (b.dataset.s) { const q = QB[B.order[B.p]]; B.pick = +b.dataset.s; ST.b.n++; if (B.pick === q[1]) ST.b.ok++; save(); drawB(); dB.querySelector("[data-a=next]")?.focus(); }
+  else if (b.dataset.a === "next") { B.p++; B.pick = null; drawB(); }
+  else if (b.dataset.a === "again") { B = {order: shuffle(QB.map((_, i) => i)), p: 0, pick: null}; drawB(); }
+  else if (b.dataset.a === "reset") { ST.b = {ok:0, n:0}; save(); drawB(); }
+});
+drawB();
+}
+</script>
+</body>
+</html>

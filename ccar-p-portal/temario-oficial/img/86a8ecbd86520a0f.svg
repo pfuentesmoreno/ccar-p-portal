@@ -1,0 +1,83 @@
+<svg lang="en" width="1024" height="576.5" viewBox="0 0 1024 576.5" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Simple SKILL.md file showing YAML frontmatter and markdown body">
+  <style>
+    /* Type: the page's fonts when the page inlines this diagram; the listed fallbacks otherwise, for example in a code review */
+    .sans { font-family: var(--cds-font-sans, "Anthropic Sans", system-ui, -apple-system, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif); }
+    .mono { font-family: var(--cds-font-mono, "Anthropic Mono", ui-monospace, SFMono-Regular, Menlo, monospace); }
+    /* Heavier text sets its weight axis too: in dark mode the page sets "wght" 360, which this text inherits and which overrides font-weight */
+    .title { font-size: 35.4px; font-weight: 600; font-variation-settings: var(--cds-font-wght-bold, normal); text-anchor: middle; }
+    .file-name { font-size: 16.6px; font-weight: 500; font-variation-settings: var(--cds-font-wght-medium, normal); }
+    .heading { font-size: 13px; font-weight: 500; font-variation-settings: var(--cds-font-wght-medium, normal); }
+    .code { font-size: 11.15px; }
+    /* Colors: the docs theme's CSS variables when the page inlines this diagram; the light values otherwise */
+    .canvas { fill: var(--cds-surface-1, #fcfcfb); }
+    .panel { fill: var(--cds-surface-2, #ffffff); stroke: var(--cds-border, #e4e4e3); stroke-width: 1; }
+    .primary { fill: var(--cds-text-primary, #0b0b0b); }
+    .secondary { fill: var(--cds-text-secondary, #52514e); }
+    .text-blue { fill: var(--cds-text-accent, #184f95); }
+    .box-blue { fill: var(--cds-bg-accent, #cde2fb); stroke: var(--cds-fill-accent, #2a78d6); stroke-width: 1.25; }
+    .pale { fill-opacity: 0.5; }
+    /* Labels are HTML text in an area, so that a longer translation wraps inside it */
+    :where(foreignObject) { overflow: visible; }
+    .area { box-sizing: border-box; width: 100%; height: 100%; display: flex; align-items: center; padding: 4px 6px; }
+    .area.center { justify-content: center; text-align: center; }
+    .area.start { justify-content: flex-start; text-align: start; }
+    .label { line-height: 1.3; overflow-wrap: anywhere; }
+    /* Only translations hyphenate, and only words of 10 or more letters, with 5 on each side of the hyphen. They also try to avoid a single word on their last line. A translated copy has its language on the root. */
+    .label:not(:lang(en)) { hyphens: auto; hyphenate-limit-chars: 10 5 5; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; }
+    .label:not(:lang(en)):not(.balance) { text-wrap: pretty; }
+    /* Firefox has no text-wrap: pretty. There a translation balances its lines instead, which also keeps a single word off its last line, and has no automatic hyphens. */
+    @supports not (text-wrap: pretty) { .label:not(:lang(en)) { hyphens: manual; } .label:not(:lang(en)):not(.balance) { text-wrap: balance; } }
+    .label .mono, .label .code { hyphens: none; overflow-wrap: normal; }
+    /* Chinese, Japanese and Korean labels break lines only at spaces and punctuation, and at the zero-width spaces that the docs translator adds to Chinese and Japanese text */
+    .label:is(:lang(ja), :lang(ko), :lang(zh)) { word-break: keep-all; }
+    /* Chinese, Japanese and Korean fonts have no italics, so the browser would slant the glyphs. This overrides the diagram's italic classes. */
+    :is(:lang(ja), :lang(ko), :lang(zh)) { font-style: normal !important; }
+    .label.primary { color: var(--cds-text-primary, #0b0b0b); }
+    .label.secondary { color: var(--cds-text-secondary, #52514e); }
+  </style>
+  <!-- Drawing only: hidden from screen readers -->
+  <g aria-hidden="true">
+    <rect class="canvas" width="1024" height="576.5"/>
+    <rect class="panel" x="18.5" y="90" width="985.5" height="467.5" rx="16"/>
+  </g>
+  <foreignObject x="18.5" y="5" width="986" height="81">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="area center">
+      <span class="label sans title primary">A simple SKILL.md file</span>
+    </div>
+  </foreignObject>
+  <g role="group" aria-label="File">
+    <text class="sans file-name text-blue" x="37.2" y="116.5">pdf/SKILL.md</text>
+    <g role="list" aria-label="Parts of the file, from top to bottom">
+      <g role="listitem">
+        <path class="box-blue" d="M36.9 239.8 V143.4 a7 7 0 0 1 7 -7 H978.7 a7 7 0 0 1 7 7 V239.8 Z"/>
+        <foreignObject x="49.6" y="145" width="932.1" height="26">
+          <div xmlns="http://www.w3.org/1999/xhtml" class="area start">
+            <span class="label sans heading secondary">YAML Frontmatter</span>
+          </div>
+        </foreignObject>
+        <text class="mono code secondary" x="55.6" y="184.2" xml:space="preserve" translate="no">---</text>
+        <text class="mono code secondary" x="55.6" y="197.6" xml:space="preserve" translate="no">name: PDF Processing</text>
+        <text class="mono code secondary" x="55.6" y="210.9" xml:space="preserve" translate="no">description: Comprehensive PDF toolkit for extracting text and tables, merging/splitting documents, and filling-out forms.</text>
+        <text class="mono code secondary" x="55.6" y="224.3" xml:space="preserve" translate="no">---</text>
+      </g>
+      <g role="listitem">
+        <path class="box-blue pale" d="M36.9 239.8 H985.7 V531.8 a7 7 0 0 1 -7 7 H43.9 a7 7 0 0 1 -7 -7 Z"/>
+        <text class="sans heading secondary" x="55.6" y="267">Markdown</text>
+        <text class="mono code secondary" x="55.6" y="292.5" xml:space="preserve" translate="no">## Overview</text>
+        <text class="mono code secondary" x="55.6" y="319.2" xml:space="preserve" translate="no">This guide covers essential PDF processing operations using Python libraries and command-line tools. For advanced features, JavaScript</text>
+        <text class="mono code secondary" x="55.6" y="332.6" xml:space="preserve" translate="no">libraries, and detailed examples, see ./reference.md. If you need to fill out a PDF form, read ./forms.md and follow its instructions.</text>
+        <text class="mono code secondary" x="55.6" y="359.4" xml:space="preserve" translate="no">## Quick Start</text>
+        <text class="mono code secondary" x="55.6" y="386.1" xml:space="preserve" translate="no">```python</text>
+        <text class="mono code secondary" x="55.6" y="399.5" xml:space="preserve" translate="no">from pypdf import PdfReader, PdfWriter</text>
+        <text class="mono code secondary" x="55.6" y="426.2" xml:space="preserve" translate="no"># Read a PDF</text>
+        <text class="mono code secondary" x="55.6" y="439.6" xml:space="preserve" translate="no">reader = PdfReader("document.pdf")</text>
+        <text class="mono code secondary" x="55.6" y="452.9" xml:space="preserve" translate="no">print(f"Pages: {len(reader.pages)}")</text>
+        <text class="mono code secondary" x="55.6" y="479.7" xml:space="preserve" translate="no"># Extract text</text>
+        <text class="mono code secondary" x="55.6" y="493.1" xml:space="preserve" translate="no">text = ""</text>
+        <text class="mono code secondary" x="55.6" y="506.4" xml:space="preserve" translate="no">for page in reader.pages:</text>
+        <text class="mono code secondary" x="55.6" y="519.8" xml:space="preserve" translate="no">    text += page.extract_text()</text>
+        <text class="mono code secondary" x="55.6" y="533.2" xml:space="preserve" translate="no">```</text>
+      </g>
+    </g>
+  </g>
+</svg>
