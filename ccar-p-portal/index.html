@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Look: navy to turquoise header with a green to cyan strip, light grey page, white cards,
+/* Look: navy to turquoise header with a light to dark blue strip, light grey page, white cards,
    Poppins for titles, navigation and buttons, system font for reading.
    --fill   exam weight and secondary buttons      --hi   you: accuracy, progress, active tab
    --cta    main action of each screen             --red  only warnings: traps, flags, little time left */
@@ -26,8 +26,8 @@
 --rule:light-dark(#dfe6ec,#25455a);--pan:light-dark(#e7ecf1,#1d3e53);--pan2:light-dark(#f6f8fa,#18364a);--tint:light-dark(#e3f8fa,#17424f);
 --sl:light-dark(#3a5c74,#8fc3d8);--fill:light-dark(#3a5c74,#3a6f88);--hi:light-dark(#1fb5bf,#35d5df);
 --cta:light-dark(#0a7f88,#35d5df);--cta-ink:light-dark(#ffffff,#0c1c27);
---red:light-dark(#c93a3a,#f08080);--ok:light-dark(#4a760c,#a4d13c);--bad:var(--red);
---strip:linear-gradient(90deg,#94c12e,#00b0e5);
+--red:light-dark(#c93a3a,#f08080);--ok:light-dark(#1c7a4a,#5fd39a);--bad:var(--red);
+--s1:#8fdcee;--s2:light-dark(#1d5f8a,#3b8fbd);--strip:linear-gradient(90deg,var(--s1),var(--s2));
 --head:Poppins,"Segoe UI",system-ui,sans-serif;--body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
 --r:6px;--rc:12px;--shadow:0 1px 2px light-dark(rgb(17 42 72/.05),rgb(0 0 0/.25)),0 6px 18px light-dark(rgb(17 42 72/.05),rgb(0 0 0/.18));--tabs:0px}
 :root[data-theme=light]{color-scheme:light}
@@ -43,7 +43,7 @@ a{color:var(--sl)}
 p{margin:.3em 0 .8em;max-width:70ch}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
 /* header */
-header{position:sticky;top:0;z-index:5;background:#133449;background-image:linear-gradient(90deg,#133449,#3a5c74 65%,#2a9aa8);color:#fff;padding-top:env(safe-area-inset-top)}
+header{position:sticky;top:0;z-index:5;background:#133449;background-image:linear-gradient(90deg,#133449,#3a5c74 65%,#217f8c);color:#fff;padding-top:env(safe-area-inset-top)}
 header::after{content:"";display:block;height:4px;background:var(--strip)}
 .bar{display:flex;align-items:center;gap:20px;padding-block:10px}
 .tab{display:flex;align-items:center;gap:10px;color:#fff;font:600 17px/1 var(--head);text-decoration:none;white-space:nowrap}
@@ -102,7 +102,7 @@ th{font:600 12.5px/1.4 var(--head);color:var(--mut);background:var(--pan2)}
 .scroll{overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:var(--rc)}
 .scroll tr:last-child td{border-bottom:0}
 .sec-h{margin-top:40px;padding-left:14px;position:relative}
-.sec-h::before{content:"";position:absolute;left:0;top:.1em;bottom:.1em;width:5px;border-radius:3px;background:linear-gradient(#94c12e,#00b0e5)}
+.sec-h::before{content:"";position:absolute;left:0;top:.1em;bottom:.1em;width:5px;border-radius:3px;background:linear-gradient(var(--s1),var(--s2))}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--pan);white-space:nowrap}
 .chip.r{background:color-mix(in srgb,var(--red) 13%,var(--card));color:var(--ink);white-space:normal;border-radius:12px;font-weight:500}
