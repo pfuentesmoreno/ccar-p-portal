@@ -2,6 +2,7 @@
 import { D, docsIndex, guides } from "./data.js";
 import { listenBtn } from "./learn.js";
 import { courseHtml, decorate, lessonHtml, richHtml } from "./md.js";
+import { anchored } from "./material.js";
 import { save, stamp, store } from "./store.js";
 import { $, $$, badge, each, esc, icon, norm, when } from "./ui.js";
 
@@ -9,6 +10,7 @@ const tile = ([href, title, text, small]) => `<a class="tile" href="${href}"><h2
 
 export async function library() {
   const [g, nav] = await Promise.all([guides(), docsIndex()]);
+  const [anch, matTotal] = anchored();
   const count = (src) => nav.pages.filter((p) => p.src === src).length;
   const read = (src) => Object.keys(store.s.docs).filter((id) => id.startsWith(`${src}/`)).length;
   const es = [
@@ -18,6 +20,7 @@ export async function library() {
     ...g.modules.filter((m) => m.id.startsWith("M")).map((m) => [`#/curso/${m.id}`, esc(m.title.replace(/^Módulo (\d) · /, "Curso M$1: ")), "Apuntes del curso de preparación.", store.s.read[`course:${m.id}`] ? "Leído" : ""]),
     ["#/curso/00", "Índice y cobertura del curso", "Qué pantallas cubre cada módulo."],
     ["#/curso/01", "Cruce con el examen", "Cada skill del blueprint con su parte del curso."],
+    ["#/material", "Material propio", "Importa apuntes y preguntas tuyas y ve cuánta práctica queda anclada en ellos.", `${anch}/${matTotal} estaciones ancladas`],
   ];
   const en = [
     ["#/maestro", "Mapa maestro", "Las 15 leyes, la esencia de cada dominio y el resumen maestro."],

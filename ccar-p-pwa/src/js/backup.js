@@ -51,6 +51,48 @@ function settings(raw) {
   };
 }
 
+/** Material propio: apuntes y preguntas importadas. Se reconstruye con los mismos
+    topes que la importación, así una copia grande o dañada no puede colarse. */
+const MAT = { title: 200, docText: 150_000, stem: 4_000, option: 1_000, why: 4_000, docs: 200, questions: 1_000 };
+const matId = (v, seen) => (typeof v === "string" && /^[\w.-]{1,64}$/.test(v) && !seen.has(v) ? (seen.add(v), v) : "");
+const matLv = (v) => (Number.isFinite(v) ? Math.min(3, Math.max(1, Math.round(v))) : 2);
+
+export function cleanMaterial(raw) {
+  const seenD = new Set();
+  const seenQ = new Set();
+  const docs = list(raw?.docs).slice(0, MAT.docs).map((d) => {
+    if (!isObject(d)) return undefined;
+    const id = matId(d.id, seenD);
+    const textDoc = text(d.text, MAT.docText).trim();
+    if (!id || !textDoc) return undefined;
+    return { id, title: text(d.title, MAT.title) || "Documento", text: textDoc };
+  }).filter((d) => d !== undefined);
+  const questions = list(raw?.questions).slice(0, MAT.questions).map((q) => {
+    if (!isObject(q)) return undefined;
+    const id = matId(q.id, seenQ);
+    const o = list(q.o);
+    const a = list(q.a);
+    if (!id) return undefined;
+    const stem = text(q.q, MAT.stem).trim();
+    const why = text(q.e, MAT.why).trim();
+    const s = text(q.s, 300).trim();
+    if (!stem || !why || !s) return undefined;
+    if (o.length < 2 || o.length > 6 || o.some((x) => typeof x !== "string" || !x.trim())) return undefined;
+    if (!a.length || a.some((k) => !Number.isInteger(k) || k < 0 || k >= o.length) || new Set(a).size !== a.length) return undefined;
+    const d = q.d;
+    if (!Number.isInteger(d) || d < 1 || d > 7) return undefined;
+    const out = {
+      id, d, s, t: a.length > 1 ? "multi" : "single", lv: matLv(q.lv),
+      q: stem, o: o.map((x) => x.slice(0, MAT.option)), a, e: why,
+    };
+    if (Array.isArray(q.w) && q.w.length === o.length && q.w.every((x) => typeof x === "string")) {
+      out.w = q.w.map((x) => x.slice(0, MAT.option));
+    }
+    return out;
+  }).filter((q) => q !== undefined);
+  return { docs, questions };
+}
+
 export function cleanState(raw) {
   if (!isObject(raw)) throw new Error("not a backup");
   return {
@@ -67,6 +109,7 @@ export function cleanState(raw) {
     last: text(raw.last),
     drill: { trap: tally(raw.drill?.trap), rule: tally(raw.drill?.rule) },
     set: settings(raw.set),
+    material: cleanMaterial(raw.material),
   };
 }
 

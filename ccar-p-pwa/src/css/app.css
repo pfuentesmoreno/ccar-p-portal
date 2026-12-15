@@ -395,6 +395,16 @@ figcaption{font-size:.92rem;color:var(--mut)}
 .hits small{float:right;margin-left:1rem;font-weight:600;color:var(--mut)}.hits b{display:block}.hits span{color:var(--mut);font-size:.97rem;overflow-wrap:anywhere}
 .sets{display:grid;gap:1rem}.sets section{background:var(--card);border:1px solid var(--rule);border-radius:.9rem;padding:1.25rem}.sets h2{margin:0 0 .6rem}.sets p{max-width:68ch}
 
+/* ---- material propio ---- */
+textarea{display:block;width:100%;min-height:9rem;margin:.5rem 0;padding:.55rem .75rem;border:1.5px solid var(--edge);border-radius:.5rem;background:var(--card);color:inherit;font:inherit;line-height:1.45;resize:vertical}
+.anchored{font-size:1.05rem}.anchored b{font:700 1.6rem/1 var(--sign);font-variant-numeric:tabular-nums}
+.mati{list-style:none;padding:0;margin:0;display:grid}
+.mati li{display:flex;gap:.8rem;align-items:center;justify-content:space-between;padding:.6rem 0;border-top:1px solid var(--rule)}
+.mati li:first-child{border-top:0}
+.mati li>div{min-width:0}
+.mati span{display:block;overflow-wrap:anywhere}
+.mati small{color:var(--mut)}
+
 @media(min-width:34rem){
   .dep{grid-template-columns:auto 1fr auto}.dep .inf{display:block;grid-column:3;min-width:8rem}
   .flaps i{height:1.75rem}

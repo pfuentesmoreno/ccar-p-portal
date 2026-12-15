@@ -1,5 +1,5 @@
 /* Progress and settings, kept in localStorage only on this device. */
-import { cleanExam, cleanState } from "./backup.js";
+import { cleanExam, cleanMaterial, cleanState } from "./backup.js";
 import { D } from "./data.js";
 
 const KEY = "ccarp.metro";
@@ -12,6 +12,7 @@ const blank = () => ({
   v: 1, date: "", plan: {}, read: {}, conf: {}, q: {}, cards: {}, hist: [], docs: {}, days: {},
   last: "", drill: { trap: { ok: 0, n: 0 }, rule: { ok: 0, n: 0 } },
   set: { theme: "auto", size: 1, auto: true, lang: "en" },
+  material: { docs: [], questions: [] },
 });
 
 function parse(key) {
@@ -19,7 +20,11 @@ function parse(key) {
 }
 function withDefaults(saved) {
   const base = blank();
-  return { ...base, ...saved, set: { ...base.set, ...saved?.set }, drill: { ...base.drill, ...saved?.drill } };
+  // material se reconstruye campo a campo, como el resto: un estado dañado no puede colarse.
+  return {
+    ...base, ...saved, set: { ...base.set, ...saved?.set }, drill: { ...base.drill, ...saved?.drill },
+    material: cleanMaterial(saved?.material),
+  };
 }
 
 export const store = { s: withDefaults(parse(KEY)), exam: parse(KEY_EXAM) };

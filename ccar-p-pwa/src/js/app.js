@@ -5,6 +5,7 @@ import { history as examHistory, practiceDomain, practiceSkill, results, run, se
 import { home, plan } from "./home.js";
 import { lesson, line, lines, reference } from "./learn.js";
 import { cheatsheet, course, first, library, master, summary, tips, tricks } from "./library.js";
+import { material, mergeMaterial } from "./material.js";
 import { autoDownload, bag, complete, onBag } from "./offline.js";
 import { dueCards, dueQuestions } from "./progress.js";
 import { cards, drill, review } from "./review.js";
@@ -21,7 +22,7 @@ const ROUTES = {
   repaso: review, tarjetas: cards, entreno: drill,
   biblioteca: library, primera: first, resumen: summary, trucos: tricks, curso: course,
   maestro: master, chuleta: cheatsheet, consejos: tips, fuente: source, doc, pdf: pdfs,
-  buscar: search, ajustes: settings,
+  buscar: search, ajustes: settings, material,
 };
 const TABS = [
   ["home", "#/", "platform", "Andén"], ["lines", "#/lineas", "lines", "Líneas"], ["exam", "#/examen", "ticket", "Examen"],
@@ -247,6 +248,7 @@ paintSignal();
 
 async function boot() {
   await loadCore();
+  mergeMaterial(); // las preguntas propias entran en el banco antes del primer render
   // Shortcut on the app icon: goes straight to a mock exam.
   const direct = new URLSearchParams(location.search).get("ir") === "simulacro";
   if (direct) history.replaceState(null, "", location.pathname);
