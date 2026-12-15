@@ -1,5 +1,6 @@
-/* Search: study material instantly, official docs by title, and their full text in a worker. */
-import { D, docsIndex, guides } from "./data.js";
+/* Search: study material instantly, official docs by title, and their full text — through the
+   precomputed index when the build produced one, with the old page-by-page scan as fallback. */
+import { D, docMarkdown, docsIndex, guides } from "./data.js";
 import { $, debounce, each, esc, icon, norm, when } from "./ui.js";
 
 const MAX = 12;
@@ -53,31 +54,46 @@ const section = (title, list, terms) => when(list.length, `<h2>${title} <small>$
 // ------------------------------------------------------------------ full text
 let worker = null;
 let job = 0;
+let packPromise = null;
+/** Where the precomputed search index lives, when a full build produced one. */
+const searchPack = () => (packPromise ??= fetch("core/search.json")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((pack) => (pack?.index ? new URL(pack.index, document.baseURI).href : null))
+  .catch(() => null));
 
 function deepHtml(found, data, terms) {
   const gaps = data.missing ? `. Faltan ${data.missing} bloques por descargar` : "";
   const status = data.done ? `${found.length} páginas${gaps}` : `Buscando… ${Math.round(data.progress * 100)} %`;
   return `<h2>Dentro de la documentación</h2><p class="muted" role="status">${status}</p><ul class="hits">${each(found.slice(0, MAX_DEEP), hit(terms))}</ul>`;
 }
-/** Scans every downloaded page. Results arrive shard by shard. */
+/** Ranks through the index when there is one, loading text only for the pages shown;
+    otherwise the worker scans every shard, as always. */
 function fullText(terms, nav) {
   worker ??= new Worker("js/search-worker.js");
   job += 1;
   const id = job;
   const found = [];
   $("#deep").innerHTML = `<p class="muted" role="status">Buscando en ${nav.pages.length} páginas…</p>`;
-  worker.onmessage = ({ data }) => {
+  worker.onmessage = async ({ data }) => {
     const box = $("#deep");
-    if (data.id !== id || !box) return;
+    if (data.id !== id || data.id !== job || !box) return;
     for (const r of data.hits) {
       const p = nav.byId.get(r.page);
+      if (!p) continue;
       const inTitle = terms.every((t) => norm(p.t).includes(t));
-      found.push({ kind: p.src, title: p.t, href: `#/doc/${p.id}`, text: r.text, n: r.n + (inTitle ? 1000 : 0) });
+      found.push({ kind: p.src, title: p.t, page: p, href: `#/doc/${p.id}`, text: r.text, n: r.n + (inTitle ? 1000 : 0) });
     }
     found.sort((a, b) => b.n - a.n);
+    if (data.indexed) {
+      const top = found.slice(0, MAX_DEEP).sort((a, b) => a.page.k - b.page.k);
+      for (const e of top) {
+        try { e.text = (await docMarkdown(e.page, nav)) ?? ""; } catch { e.text = ""; }
+        if (data.id !== job) return; // a newer search took over while loading
+      }
+    }
     box.innerHTML = deepHtml(found, data, terms);
   };
-  worker.postMessage({ id, terms, shards: nav.shards.map((s) => new URL(s, document.baseURI).href) });
+  (async () => worker.postMessage({ id, terms, shards: nav.shards.map((s) => new URL(s, document.baseURI).href), index: await searchPack() }))();
 }
 
 async function show(q) {

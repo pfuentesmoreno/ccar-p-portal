@@ -3,7 +3,7 @@
           node tools/build.mjs --shell   only src/ changed: keeps the generated content in dist/
 
    dist/            app shell, precached by the service worker on install
-   dist/core/       lessons, question bank and guides (JSON), precached too
+   dist/core/       lessons, question bank, guides (JSON) and the search index, precached too
    dist/packs/      official docs, split into gzip shards (downloaded in the background)
                     and the offline translator (packs/es-*)
    dist/media|pdf/  images, videos and PDFs (downloaded in the background) */
@@ -15,6 +15,7 @@ import vm from "node:vm";
 import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { translatorFiles } from "./translator.mjs";
+import { buildIndexBuffer } from "./index-docs.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -146,7 +147,26 @@ function buildDocs(mediaMap) {
   flush();
   const index = JSON.stringify({ ...nav, pages, shards: shards.map((s) => s.path) });
   write("core/docs.bin", gzipSync(index, { level: 9 }));
-  return { shards, pages: pages.length, pdfs: nav.pdfs };
+  return { shards, count: pages.length, pages, pdfs: nav.pdfs };
+}
+
+/** The precomputed search index (tools/index-docs.mjs). It needs the portal markdown; without
+    it the build goes on and the app keeps searching with the plain shard scan. */
+function buildSearchIndex() {
+  const mdDir = portalFile("temario-oficial", "md");
+  if (!fs.existsSync(mdDir)) {
+    console.warn("Search index: skipped, no markdown source in the portal");
+    return;
+  }
+  const built = buildIndexBuffer(mdDir);
+  if (!built) {
+    console.warn("Search index: skipped, no markdown pages to index");
+    return;
+  }
+  const bin = gzipSync(built.bin, { level: 9 });
+  const file = write(`core/index.${hashOf(bin)}.bin`, bin);
+  write("core/search.json", JSON.stringify({ v: 1, index: file.path, bytes: file.size, terms: built.terms, pages: built.pages }));
+  console.log(`Search index: ${built.terms} terms over ${built.pages} pages, ${(file.size / 1048576).toFixed(2)} MB gzipped`);
 }
 
 // ------------------------------------------------------------------ media
@@ -218,6 +238,7 @@ fs.rmSync(DIST, { recursive: true, force: true });
 const study = buildStudy();
 const media = buildMedia();
 const docs = buildDocs(media.map);
+buildSearchIndex();
 const pdfs = buildPdfs(docs.pdfs);
 const translator = await buildTranslator();
 const groups = [
@@ -232,6 +253,6 @@ copyShell();
 const sw = buildServiceWorker();
 
 console.log(`Study: ${study.lessons} lessons, ${study.questions} questions, ${study.modules} course files`);
-console.log(`Docs: ${docs.pages} pages in ${docs.shards.length} shards`);
+console.log(`Docs: ${docs.count} pages in ${docs.shards.length} shards`);
 for (const g of groups) console.log(`  ${g.id.padEnd(6)} ${g.files.length} files, ${mb(g.files.reduce((a, f) => a + f.size, 0))}`);
 reportCore(sw);
