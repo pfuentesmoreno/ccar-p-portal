@@ -11,12 +11,8 @@ const INTERVALS = [0, 1, 3, 7, 14, 30];
 const blank = () => ({
   v: 1, date: "", plan: {}, read: {}, conf: {}, q: {}, cards: {}, hist: [], docs: {}, days: {},
   last: "", drill: { trap: { ok: 0, n: 0 }, rule: { ok: 0, n: 0 } },
-<<<<<<< HEAD
-  set: { theme: "auto", size: 1, auto: true },
-  material: { docs: [], questions: [] },
-=======
   set: { theme: "auto", size: 1, auto: true, lang: "en" },
->>>>>>> origin/main
+  material: { docs: [], questions: [] },
 });
 
 function parse(key) {
