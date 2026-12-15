@@ -130,12 +130,14 @@ function wrap(nodes) {
 /** Finds each run of inline content. `pre` holds code, except the exhibits of the questions. */
 function unitsIn(el, out = []) {
   if (el.tagName === "PRE") {
-    if (el.hasAttribute("lang")) out.push({ box: el, exhibit: true, lang: el.lang });
+    if (el.hasAttribute("lang")) out.push({ box: el, exhibit: true, lang: el.lang, es: el.dataset.es });
     return out;
   }
   let run = [];
   const close = () => {
-    if (run.some((n) => n.textContent.trim())) out.push({ box: wrap(run), lang: el.closest("[lang]").lang });
+    // `data-es` (set by the exam view on pilot items) carries the native Spanish:
+    // the unit is painted with it instead of being sent to the engine.
+    if (run.some((n) => n.textContent.trim())) out.push({ box: wrap(run), lang: el.closest("[lang]").lang, es: el.dataset.es });
     run = [];
   };
   for (const node of [...el.childNodes]) {
@@ -254,10 +256,12 @@ function takeBatch(queue) {
   return list;
 }
 async function translateBatch(list) {
-  const texts = list.filter((u) => !u.exhibit);
+  // Units with their own Spanish (data-es) skip the engine entirely; the rest keep
+  // translating exactly as before. `es === undefined` means "needs a translation".
+  const texts = list.filter((u) => !u.exhibit && u.es === undefined);
   const out = texts.length ? await translateBoxes(texts.map((u) => u.box)) : [];
   texts.forEach((u, i) => { u.es = out[i]; });
-  for (const u of list.filter((x) => x.exhibit)) u.es = await translateExhibit(u.box.textContent);
+  for (const u of list.filter((x) => x.exhibit && x.es === undefined)) u.es = await translateExhibit(u.box.textContent);
   for (const u of list) {
     paintUnit(u);
     u.box.classList.remove("wait");

@@ -125,18 +125,24 @@ function optionHtml(q, x, orig, pos, show) {
   const good = q.a.includes(orig);
   const state = `${when(show && good, " good")}${when(show && on && !good, " bad")}`;
   const mark = show && (good || on) ? icon(good ? "check" : "cross") : L[pos];
-  return `<button class="opt${state}" data-act="pick" data-o="${orig}" aria-pressed="${on}"${when(show, ' aria-disabled="true"')}><i>${mark}</i><span>${esc(q.o[orig])}${when(show, `<small>${esc(q.w?.[orig])}</small>`)}</span></button>`;
+  const text = `${esc(q.o[orig])}${when(show, `<small>${esc(q.w?.[orig])}</small>`)}`;
+  // Native Spanish for the pilot items: the translator dialog takes it from data-es
+  // (unitsIn reads it) instead of sending this text to the Bergamot engine.
+  const es = q.es ? `${esc(q.es.o?.[orig] ?? q.o[orig])}${when(show, `<small>${esc(q.es.w?.[orig] ?? q.w?.[orig])}</small>`)}` : "";
+  return `<button class="opt${state}" data-act="pick" data-o="${orig}" aria-pressed="${on}"${when(show, ' aria-disabled="true"')}><i>${mark}</i><span${es ? ` data-es="${esc(es)}"` : ""}>${text}</span></button>`;
 }
 function explain(q, x) {
   const ok = isOk(q, x.ans[q.id]);
   const letters = q.a.map((k) => L[x.ord[q.id].indexOf(k)]).sort((a, b) => a.localeCompare(b)).join(" y ");
   const verdict = ok ? "Correcta" : `Incorrecta. Era la ${letters}`;
-  return `<div class="fb ${ok ? "ok" : "ko"}" role="status"><b>${verdict}</b><p lang="en">${esc(q.e)}</p>
+  return `<div class="fb ${ok ? "ok" : "ko"}" role="status"><b>${verdict}</b><p lang="en"${q.es ? ` data-es="${esc(q.es.e ?? q.e)}"` : ""}>${esc(q.e)}</p>
     ${when(q.trap, `<p lang="en"><b lang="es">Trampa:</b> ${esc(q.trap)}</p>`)}<p><a href="${lessonHref(q.s)}">Ir a la lección: ${esc(shortOf(q))}</a></p></div>`;
 }
 function questionHtml(q, x, show) {
   const rule = q.a.length > 1 ? `Elige ${q.a.length}. Solo puntúa si aciertas todas.` : "Elige una.";
-  return `<p class="stem" lang="en">${esc(q.q)}</p>${when(q.art, `<pre lang="en">${esc(q.art)}</pre>`)}<p class="muted">${rule}</p>
+  const esStem = q.es ? ` data-es="${esc(q.es.q ?? q.q)}"` : "";
+  const esArt = q.es?.art ? ` data-es="${esc(q.es.art)}"` : "";
+  return `<p class="stem" lang="en"${esStem}>${esc(q.q)}</p>${when(q.art, `<pre lang="en"${esArt}>${esc(q.art)}</pre>`)}<p class="muted">${rule}</p>
     <div class="opts" lang="en">${each(x.ord[q.id], (orig, pos) => optionHtml(q, x, orig, pos, show))}</div>${show ? explain(q, x) : ""}`;
 }
 function jumpClass(x, id, i) {
@@ -321,9 +327,12 @@ function ticketHtml(x) {
   const r = x.res;
   const level = levelOf(r.pct);
   const [, word, advice] = VERDICTS[level];
-  return `<section class="ticket" data-v="${level}"><div class="tk1"><p>${esc(x.title)}</p><strong>${r.pct}<small>%</small></strong><p>${r.ok} de ${r.n} bien · ${clock(r.secs)} · ${Math.round(r.secs / r.n)} s por pregunta</p><em>${word}</em></div>
+  // Estimate on the real scale: the official formula is not public, so this linear
+  // reference (100 + 9 per percentage point) is labelled "estimado", never a score.
+  const scaled = Math.round(100 + 9 * r.pct);
+  return `<section class="ticket" data-v="${level}"><div class="tk1"><p>${esc(x.title)}</p><strong>${r.pct}<small>%</small></strong><p>estimado ≈ <b>${scaled}</b><small> / 1.000</small> · corte 720</p><p>${r.ok} de ${r.n} bien · ${clock(r.secs)} · ${Math.round(r.secs / r.n)} s por pregunta</p><em>${word}</em></div>
     <div class="tk2"><ul class="bars">${each(Object.entries(r.dom), ([d, [ok, n]]) => barRow(d, ok, n))}</ul></div></section><p class="lede">${advice}</p>
-    <p class="muted">El examen real puntúa de 100 a 1.000 y se aprueba con 720, con una fórmula que no es pública: este porcentaje no equivale a esa nota. Como referencia, busca un 90 % estable en los simulacros.</p>`;
+    <p class="muted">El examen real puntúa de 100 a 1.000 y se aprueba con 720, con una fórmula que no es pública: la cifra «estimado» es solo una referencia lineal (100 + 9 × tu porcentaje), no una nota oficial. Como referencia, busca un 90 % estable en los simulacros.</p>`;
 }
 const FILTERS = {
   bad: ["Fallos", (x, q) => !isOk(q, x.ans[q.id])],
