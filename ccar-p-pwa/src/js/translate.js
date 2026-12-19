@@ -98,15 +98,25 @@ function copyOf(root) {
   return twin;
 }
 function viewCopy() {
+  // The dialog always starts from the English source: painted units flip to English for
+  // the copy and back to Spanish right away, inside this one synchronous task, so the
+  // screen is never seen in between. Units not painted yet (`es === undefined`) are
+  // already English and paintUnit leaves them alone.
   const main = $("#main");
-  const text = $("article.read", main) ?? $(".runner", main);
-  if (text) return copyOf(text);
-  const box = document.createElement("div");
-  const twin = copyOf(main);
-  box.className = "screen";
-  box.lang = twin.lang;
-  box.append(...twin.childNodes);
-  return box;
+  const painted = pageUnits.filter((u) => $("#main").contains(u.box));
+  try {
+    painted.forEach((u) => paintUnit(u, true));
+    const text = $("article.read", main) ?? $(".runner", main);
+    if (text) return copyOf(text);
+    const box = document.createElement("div");
+    const twin = copyOf(main);
+    box.className = "screen";
+    box.lang = twin.lang;
+    box.append(...twin.childNodes);
+    return box;
+  } finally {
+    painted.forEach((u) => paintUnit(u, false));
+  }
 }
 function selectionCopy(text) {
   const box = document.createElement("div");
@@ -256,44 +266,33 @@ function takeBatch(queue) {
   }
   return list;
 }
-async function translateBatch(list, alive = () => true) {
+async function translateBatch(list, alive = () => true, en = () => false) {
   // Units with their own Spanish (data-es) skip the engine entirely; the rest keep
   // translating exactly as before. `es === undefined` means "needs a translation".
   const texts = list.filter((u) => !u.exhibit && u.es === undefined);
   const out = texts.length ? await translateBoxes(texts.map((u) => u.box)) : [];
   texts.forEach((u, i) => { u.es = out[i]; });
   for (const u of list.filter((x) => x.exhibit && x.es === undefined)) u.es = await translateExhibit(u.box.textContent);
+  // The paint language is explicit: the dialog passes its own toggle, the page keeps
+  // the default (always Spanish), so the dialog's `original` can no longer leak into a page repaint.
   for (const u of list) {
-    if (alive()) paintUnit(u);
+    if (alive()) paintUnit(u, en());
     u.box.classList.remove("wait");
   }
 }
-/** Translates what is in sight or near it, in reading order, until the dialog closes. */
+/** Translates the whole copy in reading order from the moment the dialog opens, not only
+    what comes near the viewport; stops as soon as the dialog closes or is replaced. */
 function follow(units, mine) {
-  const byBox = new Map(units.map((u) => [u.box, u]));
-  const queue = [];
-  let busy = false;
-  const work = async () => {
-    if (busy) return;
-    busy = true;
+  const queue = [...units].sort((a, b) => a.n - b.n);
+  let alive = true;
+  (async () => {
     try {
-      while (queue.length && mine === session) await translateBatch(takeBatch(queue));
+      while (queue.length && mine === session && alive) await translateBatch(takeBatch(queue), () => mine === session && alive, () => original);
     } catch (e) {
       if (mine === session) failed(e);
     }
-    busy = false;
-  };
-  const eye = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      eye.unobserve(target);
-      queue.push(byBox.get(target));
-    }
-    queue.sort((a, b) => a.n - b.n);
-    work();
-  }, { root: $(".trb", dialog()), rootMargin: "700px 0px" });
-  units.forEach((u) => eye.observe(u.box));
-  return () => eye.disconnect();
+  })();
+  return () => { alive = false; };
 }
 function failed(e) {
   console.warn("Translator:", e.message);
