@@ -424,34 +424,24 @@ function pageFailed(e) {
   pageUnits = [];
 }
 
-/** Translates what is in sight or near it, in reading order, until the language changes. */
+/** Translates the whole view in reading order, until the language changes.
+    No observer: units left waiting for a scroll kept `.wait` (opacity .45) and read as a disabled
+    section, both on the page and in the dialog copy taken from it. */
 function pageFollow(units, mine) {
-  const byBox = new Map(units.map((u) => [u.box, u]));
-  const queue = [];
-  let busy = false;
-  const work = async () => {
-    if (busy) return;
-    busy = true;
+  const queue = [...units].sort((a, b) => a.n - b.n);
+  let alive = true;
+  (async () => {
     clearTimeout(engine.idle);
     try {
-      while (queue.length && mine === pageTurn) await translateBatch(takeBatch(queue), () => mine === pageTurn);
+      while (queue.length && mine === pageTurn && alive) {
+        await translateBatch(takeBatch(queue), () => mine === pageTurn && alive);
+      }
     } catch (e) {
       if (mine === pageTurn) pageFailed(e);
     }
-    if (mine === pageTurn) idleOff();
-    busy = false;
-  };
-  const eye = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      eye.unobserve(target);
-      queue.push(byBox.get(target));
-    }
-    queue.sort((a, b) => a.n - b.n);
-    work();
-  }, { rootMargin: "700px 0px" });
-  units.forEach((u) => eye.observe(u.box));
-  return () => eye.disconnect();
+    if (mine === pageTurn && alive) idleOff();
+  })();
+  return () => { alive = false; };
 }
 
 /** Paints the current view in Spanish, in place. Resolves to false when the engine cannot start. */
