@@ -366,7 +366,9 @@ function paintToggle() {
 export function showOriginal(el) {
   original = el.dataset.v === "en";
   paintToggle();
-  dialog().units?.forEach(paintUnit); // only the copy in the dialog follows: the page keeps its language
+  // forEach hands the index as the second argument, which paintUnit reads as `en`:
+  // paint each unit explicitly so the toggle is all-or-nothing.
+  dialog().units?.forEach((u) => paintUnit(u)); // only the copy in the dialog follows: the page keeps its language
 }
 export function closeTranslation() {
   if (dialog().open) dialog().close();
