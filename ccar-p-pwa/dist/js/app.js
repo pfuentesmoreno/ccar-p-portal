@@ -134,9 +134,30 @@ async function translateView() {
   }
 }
 
+/** The other button opens the translation dialog: the copy the person had marked, or the whole view. */
+let marked = "";
+function selectedText() {
+  const selection = getSelection();
+  return selection.rangeCount && main.contains(selection.anchorNode) ? selection.toString() : "";
+}
+// Read before the click, because pressing a button can clear the selection.
+$("#trmodal").addEventListener("pointerdown", () => { marked = selectedText(); });
+async function translateModal() {
+  const text = marked;
+  marked = "";
+  try {
+    const { openTranslation } = await translator();
+    await openTranslation(text);
+  } catch (e) {
+    console.warn("Translator:", e.message);
+    toast("Este navegador no puede usar el traductor.");
+  }
+}
+
 // ------------------------------------------------------------------ actions
 const globalActions = {
   translate: translateView,
+  "translate-modal": translateModal,
   async "translate-retry"() { (await translator()).retryTranslation(); },
   async "translate-mode"(el) { (await translator()).showOriginal(el); },
   "translate-close"() { $("#tr").close(); },
