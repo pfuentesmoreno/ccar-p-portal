@@ -106,9 +106,9 @@ function paintLangButton() {
   const es = store.s.set.lang === "es";
   const b = $("#trbtn");
   b.setAttribute("aria-pressed", String(es));
-  const label = es ? "Ver en inglés" : "Ver en castellano";
-  b.setAttribute("aria-label", label);
-  b.setAttribute("title", `${label} (T)`);
+  // The label is about the page, not about a modal: the next press turns the page.
+  b.setAttribute("aria-label", es ? "Página en inglés" : "Página en castellano");
+  b.setAttribute("title", es ? "Pasar la página a inglés (T)" : "Pasar la página a castellano (T)");
 }
 document.addEventListener("langchange", paintLangButton);
 paintLangButton();

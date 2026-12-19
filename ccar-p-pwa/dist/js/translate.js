@@ -366,9 +366,7 @@ function paintToggle() {
 export function showOriginal(el) {
   original = el.dataset.v === "en";
   paintToggle();
-  setLang(original ? "en" : "es"); // the switch and the page behind the dialog follow
-  applyPageLang().catch(() => {});
-  dialog().units?.forEach(paintUnit);
+  dialog().units?.forEach(paintUnit); // only the copy in the dialog follows: the page keeps its language
 }
 export function closeTranslation() {
   if (dialog().open) dialog().close();
