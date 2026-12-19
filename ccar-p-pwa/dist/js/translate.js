@@ -93,6 +93,10 @@ function copyOf(root) {
   for (const el of $$("*", twin)) {
     for (const name of ["id", "href", "data-act", "tabindex", "role", "aria-live"]) el.removeAttribute(name);
   }
+  // The page switch's own wrappers do not travel into the copy: a unit it has not painted yet
+  // still carries `.wait` (opacity .45), and the dialog only ever removes the class from the
+  // wrapper it makes itself, so Original restored that dim wrapper for good. Cut clean text here.
+  for (const box of $$(".tu", twin)) box.replaceWith(...box.childNodes);
   twin.lang = root.closest("[lang]").lang;
   twin.classList.remove("still");
   return twin;
